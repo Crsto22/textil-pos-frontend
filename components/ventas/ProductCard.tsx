@@ -2,21 +2,28 @@
 
 import { useMemo, useState } from "react"
 import Image from "next/image"
-import { NoSymbolIcon, PlusCircleIcon } from "@heroicons/react/24/outline"
+import { CubeIcon, NoSymbolIcon, PlusCircleIcon } from "@heroicons/react/24/outline"
 
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { formatMonedaPen, formatRangoPrecioPen } from "@/components/productos/productos.utils"
-import type { CatalogVariantItem } from "@/lib/catalog-view"
+import {
+  buildCatalogVariantItems,
+  isCatalogVariantAvailable,
+  type CatalogVariantItem,
+  type SalesSelectionMode,
+} from "@/lib/catalog-view"
 import { ofertaEstaVigente, obtenerPrecioAplicadoOferta, tienePrecioOfertaValido } from "@/lib/oferta-utils"
 import type { ProductoResumen, ProductoResumenTalla } from "@/lib/types/producto"
 import { cn } from "@/lib/utils"
 
 interface ProductCardProps {
   product: ProductoResumen
-  onAdd: (product: ProductoResumen, colorId: number | null) => void
+  onAdd?: (product: ProductoResumen, colorId: number | null, tallaId?: number | null) => void
+  onAddVariant?: (variant: CatalogVariantItem) => void
   variantItem?: CatalogVariantItem
   onAddStock?: () => void
   cartQty?: number
+  selectionMode?: SalesSelectionMode
 }
 
 function normalizeHexColor(code: string | null | undefined): string {
@@ -30,22 +37,6 @@ function getDefaultColorId(product: ProductoResumen): number | null {
   const withImage = product.colores.find((color) => color.imagenPrincipal)
   if (withImage) return withImage.colorId
   return product.colores[0]?.colorId ?? null
-}
-
-function getSkuCount(product: ProductoResumen): number {
-  const skuSet = new Set<string>()
-  product.colores.forEach((color) => {
-    color.tallas.forEach((talla) => {
-      const sku = String(talla.sku ?? "").trim()
-      if (sku) skuSet.add(sku)
-    })
-  })
-  return skuSet.size
-}
-
-function getSingleVariant(product: ProductoResumen): ProductoResumenTalla | null {
-  const allVariants = product.colores.flatMap((color) => color.tallas)
-  return allVariants.length === 1 ? allVariants[0] ?? null : null
 }
 
 function isVariantInStock(talla: ProductoResumenTalla): boolean {
@@ -64,36 +55,34 @@ function getPrecioAplicado(talla: ProductoResumenTalla): number | null {
   return obtenerPrecioAplicadoOferta(talla)
 }
 
-function getVariantStockBadgeClass(talla: ProductoResumenTalla | null) {
-  if (!talla) {
-    return "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-  }
-
-  const estado = String(talla.estado ?? "ACTIVO").trim().toUpperCase()
-  if (estado !== "ACTIVO") {
-    return "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-  }
-
-  const stock = typeof talla.stock === "number" ? talla.stock : null
+function getStockBadgeClass(stock: number | null) {
   if (stock === null) {
-    return "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+    return "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
   }
 
-  if (stock <= 0) {
-    return "bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400"
+  if (stock < 5) {
+    return "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400"
   }
 
-  if (stock <= 5) {
-    return "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
-  }
-
-  return "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
+  return "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400"
 }
 
-export default function ProductCard({ product, onAdd, variantItem, onAddStock, cartQty = 0 }: ProductCardProps) {
+export default function ProductCard({
+  product,
+  onAdd,
+  onAddVariant,
+  variantItem,
+  onAddStock,
+  cartQty = 0,
+  selectionMode = "clasico",
+}: ProductCardProps) {
   const isVariantCard = Boolean(variantItem)
+  const isQuickMode = !isVariantCard && selectionMode === "rapido"
   const [selectedColorId, setSelectedColorId] = useState<number | null>(() =>
     variantItem?.colorId ?? getDefaultColorId(product)
+  )
+  const [selectedTallaId, setSelectedTallaId] = useState<number | null>(
+    () => variantItem?.tallaId ?? null
   )
 
   const selectedColor = useMemo(
@@ -102,6 +91,36 @@ export default function ProductCard({ product, onAdd, variantItem, onAddStock, c
       product.colores[0],
     [product.colores, selectedColorId, variantItem?.colorId]
   )
+
+  const variantMap = useMemo(() => {
+    const map = new Map<string, CatalogVariantItem>()
+    if (isVariantCard) return map
+
+    buildCatalogVariantItems([product]).forEach((variant) => {
+      map.set(`${variant.colorId}-${variant.tallaId}`, variant)
+    })
+
+    return map
+  }, [isVariantCard, product])
+
+  const effectiveSelectedTallaId = useMemo(() => {
+    if (isVariantCard) return variantItem?.tallaId ?? null
+
+    const tallas = selectedColor?.tallas ?? []
+    if (selectedTallaId !== null && tallas.some((talla) => talla.tallaId === selectedTallaId)) {
+      return selectedTallaId
+    }
+
+    const firstAvailable = tallas.find((talla) => isVariantInStock(talla))
+    return firstAvailable?.tallaId ?? tallas[0]?.tallaId ?? null
+  }, [isVariantCard, selectedColor, selectedTallaId, variantItem?.tallaId])
+
+  const selectedVariant = useMemo(() => {
+    if (isVariantCard || selectedColorId === null || effectiveSelectedTallaId === null) {
+      return null
+    }
+    return variantMap.get(`${selectedColorId}-${effectiveSelectedTallaId}`) ?? null
+  }, [effectiveSelectedTallaId, isVariantCard, selectedColorId, variantMap])
 
   const imageUrl =
     selectedColor?.imagenPrincipal?.url ||
@@ -113,19 +132,20 @@ export default function ProductCard({ product, onAdd, variantItem, onAddStock, c
   const outOfStockVariants = Math.max(0, allVariants.length - inStockVariants)
   const allOutOfStock = allVariants.length > 0 && inStockVariants === 0
   const hasPartialStock = inStockVariants > 0 && outOfStockVariants > 0
-  const canAdd = estadoActivo && !allOutOfStock
-
-  const visibleTallas = (selectedColor?.tallas ?? []).slice(0, 4)
-  const hiddenTallas = Math.max(0, (selectedColor?.tallas?.length ?? 0) - visibleTallas.length)
-  const skuCount = getSkuCount(product)
-  const singleVariant = getSingleVariant(product)
-  const showSingleVariantStock = singleVariant !== null
-  const singleVariantStock =
-    typeof singleVariant?.stock === "number" ? singleVariant.stock : null
+  const selectedVariantAvailable =
+    selectedVariant !== null && isCatalogVariantAvailable(selectedVariant)
+  const canAdd = isVariantCard
+    ? estadoActivo && !allOutOfStock
+    : estadoActivo && (isQuickMode ? selectedVariantAvailable : !allOutOfStock)
 
   // Variant-level no-stock detection
   const variantStock = typeof variantItem?.stock === "number" ? variantItem.stock : null
   const variantNoStock = isVariantCard && variantStock !== null && variantStock <= 0
+  const selectedVariantStock =
+    selectedVariant && typeof selectedVariant.stock === "number"
+      ? selectedVariant.stock
+      : null
+  const displayStock = isVariantCard ? variantStock : selectedVariantStock
 
   const selectedColorTallas = selectedColor?.tallas ?? []
   const selectedColorDiscountedRegularPrices = selectedColorTallas
@@ -148,14 +168,35 @@ export default function ProductCard({ product, onAdd, variantItem, onAddStock, c
   const variantDetailColorHex = normalizeHexColor(variantItem?.colorHex ?? selectedColor?.hex)
   const variantSizeLabel = String(variantItem?.tallaName ?? "").trim() || "-"
 
+  const handleCardClick = () => {
+    if (!canAdd) return
+
+    if (isVariantCard) {
+      onAdd?.(product, selectedColorId)
+      return
+    }
+
+    if (isQuickMode) {
+      if (selectedVariant && onAddVariant) {
+        onAddVariant(selectedVariant)
+        return
+      }
+
+      onAdd?.(product, selectedColorId, effectiveSelectedTallaId)
+      return
+    }
+
+    onAdd?.(product, selectedColorId, effectiveSelectedTallaId)
+  }
+
   return (
     <article
-      onClick={() => {
-        if (canAdd) onAdd(product, selectedColorId)
-      }}
+      onClick={handleCardClick}
       className={cn(
         "group overflow-hidden rounded-2xl border bg-card shadow-sm transition-all",
-        canAdd ? "cursor-pointer hover:bg-muted/20" : "cursor-not-allowed opacity-85"
+        canAdd
+          ? "cursor-pointer hover:border-blue-300 hover:bg-muted/20 hover:shadow-md dark:hover:border-blue-500/60"
+          : "cursor-not-allowed opacity-85"
       )}
     >
       <div className="relative h-52 w-full overflow-hidden border-b bg-slate-50 dark:bg-slate-900/40">
@@ -227,39 +268,35 @@ export default function ProductCard({ product, onAdd, variantItem, onAddStock, c
       </div>
 
       <div className="space-y-3 p-4">
-        <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide">
-          <span
-            className={cn(
-              "inline-flex rounded-full px-2 py-0.5",
-              !estadoActivo
-                ? "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
-                : allOutOfStock
-                  ? "bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400"
-                  : hasPartialStock
-                    ? "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
-                    : "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
-            )}
-          >
-            {!estadoActivo
-              ? "Inactivo"
-              : allOutOfStock
-                ? "Agotado"
-                : hasPartialStock
-                  ? "Stock parcial"
-                  : "Activo"}
-          </span>
-          {showSingleVariantStock ? (
-            <span
-              className={cn(
-                "inline-flex rounded-full px-2 py-0.5",
-                getVariantStockBadgeClass(singleVariant)
-              )}
-            >
-              Stock: {singleVariantStock ?? "-"}
+        <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wide">
+          {!estadoActivo ? (
+            <span className="inline-flex rounded-full bg-red-100 px-2 py-0.5 text-red-700 dark:bg-red-900/30 dark:text-red-400">
+              Inactivo
+            </span>
+          ) : allOutOfStock ? (
+            <span className="inline-flex rounded-full bg-rose-100 px-2 py-0.5 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400">
+              Agotado
             </span>
           ) : (
-            <span className="text-muted-foreground">SKUs: {skuCount}</span>
+            <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-muted px-2 py-0.5 text-xs font-bold normal-case tracking-normal text-foreground">
+              <span
+                className="h-3 w-3 shrink-0 rounded-full border border-black/10 dark:border-white/20"
+                style={{ backgroundColor: normalizeHexColor(selectedColor?.hex) }}
+              />
+              <span className="truncate">{selectedColor?.nombre || "Sin color"}</span>
+            </span>
           )}
+          <span
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums",
+              getStockBadgeClass(displayStock)
+            )}
+            title={`Stock: ${displayStock ?? "-"}`}
+            aria-label={`Stock: ${displayStock ?? "-"}`}
+          >
+            <CubeIcon className="h-3.5 w-3.5" />
+            {displayStock ?? "-"}
+          </span>
         </div>
 
         <div>
@@ -282,7 +319,22 @@ export default function ProductCard({ product, onAdd, variantItem, onAddStock, c
               </p>
             </div>
           )}
-          {showSelectedColorDiscount ? (
+          {selectedVariant ? (
+            selectedVariant.displayPrice < selectedVariant.regularPrice ? (
+              <>
+                <p className="mt-1 text-xs font-semibold text-muted-foreground line-through">
+                  {formatMonedaPen(selectedVariant.regularPrice)}
+                </p>
+                <p className="text-lg font-semibold text-emerald-600 dark:text-emerald-400">
+                  {formatMonedaPen(selectedVariant.displayPrice)}
+                </p>
+              </>
+            ) : (
+              <p className="mt-1 text-lg font-semibold text-blue-600 dark:text-blue-400">
+                {formatMonedaPen(selectedVariant.displayPrice)}
+              </p>
+            )
+          ) : showSelectedColorDiscount ? (
             <>
               <p className="mt-1 text-xs font-semibold text-muted-foreground line-through">
                 {formatMonedaPen(selectedColorRegularMin)}
@@ -304,24 +356,27 @@ export default function ProductCard({ product, onAdd, variantItem, onAddStock, c
         </div>
 
         {!isVariantCard && (
-          <div className="flex items-center gap-1">
-            {product.colores.slice(0, 6).map((color, index) => (
+          <div className="flex flex-wrap items-center gap-2">
+            {product.colores.map((color) => (
               <button
                 type="button"
                 key={`${product.idProducto}-${color.colorId}`}
                 onClick={(event) => {
                   event.stopPropagation()
+                  if (color.colorId !== selectedColorId) {
+                    setSelectedTallaId(null)
+                  }
                   setSelectedColorId(color.colorId)
                 }}
                 className={cn(
-                  "h-5 w-5 rounded-full border border-background transition-transform",
+                  "h-6 w-6 rounded-full border border-black/10 shadow-sm transition-transform dark:border-white/20",
                   selectedColorId === color.colorId
                     ? "ring-2 ring-blue-500 ring-offset-1 ring-offset-background"
-                    : "opacity-85 hover:scale-105",
-                  index > 0 && "-ml-1"
+                    : "opacity-90 hover:scale-110"
                 )}
                 style={{ backgroundColor: normalizeHexColor(color.hex) }}
-                aria-label={`Filtrar por color ${color.nombre}`}
+                aria-label={`Seleccionar color ${color.nombre}`}
+                aria-pressed={selectedColorId === color.colorId}
                 title={color.nombre}
               />
             ))}
@@ -329,39 +384,69 @@ export default function ProductCard({ product, onAdd, variantItem, onAddStock, c
         )}
 
         {!isVariantCard && (
-          <div className="flex flex-wrap gap-1.5">
-            {selectedColor && (
-              <span className="rounded-md border px-2 py-0.5 text-[10px] text-muted-foreground">
-                {selectedColor.nombre}
-              </span>
-            )}
-            {visibleTallas.length === 0 ? (
-              <span className="rounded-md border px-2 py-0.5 text-[10px] text-muted-foreground">
-                Sin tallas
-              </span>
-            ) : (
-              <>
-                {visibleTallas.map((talla) => (
-                  <span
-                    key={`${product.idProducto}-${selectedColorId}-${talla.tallaId}`}
-                    className={cn(
-                      "rounded-md border px-2 py-0.5 text-[10px] font-medium",
-                      isVariantInStock(talla)
-                        ? "bg-muted/50 text-foreground"
-                        : "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/40 dark:bg-rose-900/20 dark:text-rose-300"
-                    )}
-                  >
-                    {talla.nombre}
-                    {!isVariantInStock(talla) && " - Agotado"}
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-1">
+              {selectedColorTallas.length === 0 ? (
+                <span className="rounded-full border px-2.5 py-0.5 text-[10px] text-muted-foreground">
+                  Sin tallas
+                </span>
+              ) : (
+                selectedColorTallas.map((talla) => {
+                  const variant = selectedColor
+                    ? variantMap.get(`${selectedColor.colorId}-${talla.tallaId}`) ?? null
+                    : null
+                  const available = variant
+                    ? isCatalogVariantAvailable(variant)
+                    : estadoActivo && isVariantInStock(talla)
+                  const selected = available && talla.tallaId === effectiveSelectedTallaId
+
+                  return (
+                    <button
+                      type="button"
+                      key={`${product.idProducto}-${selectedColorId}-${talla.tallaId}`}
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        setSelectedTallaId(talla.tallaId)
+                      }}
+                      disabled={!available}
+                      aria-pressed={selected}
+                      title={available ? `Talla ${talla.nombre}` : `Talla ${talla.nombre} - Agotado`}
+                      className={cn(
+                        "rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors",
+                        selected
+                          ? "border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/70 dark:bg-blue-500/15 dark:text-blue-200"
+                          : available
+                            ? "border-slate-200 bg-muted/50 text-foreground hover:border-slate-300 hover:bg-muted dark:border-slate-700"
+                            : "cursor-not-allowed border-rose-200 bg-rose-50 text-rose-400 line-through dark:border-rose-900/40 dark:bg-rose-900/20 dark:text-rose-500"
+                      )}
+                    >
+                      {talla.nombre}
+                    </button>
+                  )
+                })
+              )}
+            </div>
+
+            <div className="flex items-center gap-1 pt-0.5 text-[10px] font-medium">
+              {!estadoActivo ? (
+                <span className="text-rose-600 dark:text-rose-400">Producto inactivo</span>
+              ) : isQuickMode ? (
+                selectedVariantAvailable ? (
+                  <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400">
+                    <PlusCircleIcon className="h-3 w-3" />
+                    Toca la card para agregar
                   </span>
-                ))}
-                {hiddenTallas > 0 && (
-                  <span className="rounded-md border px-2 py-0.5 text-[10px] text-muted-foreground">
-                    +{hiddenTallas}
+                ) : (
+                  <span className="text-amber-600 dark:text-amber-400">
+                    Elige una talla con stock
                   </span>
-                )}
-              </>
-            )}
+                )
+              ) : (
+                <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                  Toca la card para abrir el detalle
+                </span>
+              )}
+            </div>
           </div>
         )}
       </div>

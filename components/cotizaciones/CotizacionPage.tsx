@@ -45,6 +45,7 @@ import ProductCard from "@/components/ventas/ProductCard";
 import ProductModal, {
   type SelectedVariant,
 } from "@/components/ventas/ProductModal";
+import SalesModeSettings from "@/components/ventas/SalesModeSettings";
 import { Button } from "@/components/ui/button";
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox";
 import {
@@ -70,14 +71,13 @@ import {
   normalizeCotizacionResponse,
 } from "@/lib/cotizacion";
 import {
-  buildCatalogVariantItems,
   buildCatalogVariantCartSelection,
-  matchesCatalogVariantItem,
   type CatalogVariantItem,
   type CatalogVariantSelection,
 } from "@/lib/catalog-view";
 import { useCatalogoVariantes } from "@/lib/hooks/useCatalogoVariantes";
 import { useCatalogViewMode } from "@/lib/hooks/useCatalogViewMode";
+import { useSalesSelectionMode } from "@/lib/hooks/useSalesSelectionMode";
 import { useClienteCreate } from "@/lib/hooks/useClienteCreate";
 import { useComprobanteOptions } from "@/lib/hooks/useComprobanteOptions";
 import { useProductos } from "@/lib/hooks/useProductos";
@@ -335,6 +335,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
   const isEditing = typeof cotizacionId === "number" && cotizacionId > 0;
   const [catalogViewMode, setCatalogViewMode] = useCatalogViewMode();
   const isVariantView = catalogViewMode === "variantes";
+  const [selectionMode, setSelectionMode] = useSalesSelectionMode();
 
   const [selectedSucursalId, setSelectedSucursalId] = useState<number | null>(
     hasValidSucursalId(user?.idSucursal) ? user.idSucursal : null,
@@ -504,6 +505,15 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
   );
 
   const [cart, setCart] = useState<CartItemData[]>([]);
+  const cartQtyByProduct = useMemo(() => {
+    const quantities = new Map<number, number>();
+
+    cart.forEach((item) => {
+      quantities.set(item.id, (quantities.get(item.id) ?? 0) + item.cantidad);
+    });
+
+    return quantities;
+  }, [cart]);
   const [selectedClient, setSelectedClient] =
     useState<ClientSelection>(DEFAULT_CLIENT);
   const [editClientTarget, setEditClientTarget] = useState<Cliente | null>(null);
@@ -1303,9 +1313,13 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
   }, []);
 
   const openProductModal = useCallback(
-    (producto: ProductoResumen, colorId: number | null = null) => {
+    (
+      producto: ProductoResumen,
+      colorId: number | null = null,
+      tallaId: number | null = null,
+    ) => {
       setModalVariantSelection(
-        colorId !== null ? { colorId, tallaId: 0 } : null,
+        colorId !== null ? { colorId, tallaId: tallaId ?? 0 } : null,
       );
       setModalProduct(producto);
       clearCotizacionError();
@@ -2037,6 +2051,9 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                     key={producto.idProducto}
                     product={producto}
                     onAdd={openProductModal}
+                    onAddVariant={handleSelectCatalogVariant}
+                    selectionMode={selectionMode}
+                    cartQty={cartQtyByProduct.get(producto.idProducto) ?? 0}
                   />
                 ))}
               </div>
@@ -2062,15 +2079,18 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
 
         {/* ─── RIGHT PANEL: cotizacion ─── */}
         <div className="flex w-full min-h-0 flex-col gap-2 sm:min-w-[340px] sm:max-w-[450px] sm:flex-[3.4]">
-          <div className="py-1">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-              {isEditing ? "Editar Cotizacion" : "Cotizacion"}
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              {isEditing
-                ? "Actualiza cliente, sucursal, productos y observaciones."
-                : "Selecciona cliente, sucursal, productos y observaciones."}
-            </p>
+          <div className="flex items-start justify-between gap-2 py-1">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {isEditing ? "Editar Cotizacion" : "Cotizacion"}
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {isEditing
+                  ? "Actualiza cliente, sucursal, productos y observaciones."
+                  : "Selecciona cliente, sucursal, productos y observaciones."}
+              </p>
+            </div>
+            <SalesModeSettings value={selectionMode} onChange={setSelectionMode} />
           </div>
 
           {/* ─── Mobile: Agregar Producto button ─── */}

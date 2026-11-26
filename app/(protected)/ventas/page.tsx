@@ -35,6 +35,7 @@ import CartItem, { type CartItemData } from "@/components/ventas/CartItem"
 import ClientSelect, { type ClientSelection } from "@/components/ventas/ClientSelect"
 import ClientSelectSheetContent from "@/components/ventas/ClientSelectSheetContent"
 import ProductModal, { type SelectedVariant } from "@/components/ventas/ProductModal"
+import SalesModeSettings from "@/components/ventas/SalesModeSettings"
 import PaymentMethod, {
   type PaymentKey,
 } from "@/components/ventas/PaymentMethod"
@@ -61,9 +62,7 @@ import { roleCanManageStock } from "@/lib/auth/roles"
 import ProductCard from "@/components/ventas/ProductCard"
 import { authFetch } from "@/lib/auth/auth-fetch"
 import {
-  buildCatalogVariantItems,
   buildCatalogVariantCartSelection,
-  matchesCatalogVariantItem,
   type CatalogVariantItem,
   type CatalogVariantSelection,
 } from "@/lib/catalog-view"
@@ -73,6 +72,7 @@ import { useClienteCreate } from "@/lib/hooks/useClienteCreate"
 import { useComprobanteOptions } from "@/lib/hooks/useComprobanteOptions"
 import { useMetodosPagoActivos } from "@/lib/hooks/useMetodosPagoActivos"
 import { useProductos } from "@/lib/hooks/useProductos"
+import { useSalesSelectionMode } from "@/lib/hooks/useSalesSelectionMode"
 import { useSucursalOptions } from "@/lib/hooks/useSucursalOptions"
 import { useBarcodeScan } from "@/lib/hooks/useBarcodeScan"
 import { AgregarStockModal } from "@/components/stock/AgregarStockModal"
@@ -386,6 +386,7 @@ export default function VentasPage() {
   const hasMultipleSucursales = !isAdmin && userSucursales.length > 1
   const [catalogViewMode, setCatalogViewMode] = useCatalogViewMode()
   const isVariantView = catalogViewMode === "variantes"
+  const [selectionMode, setSelectionMode] = useSalesSelectionMode()
 
   const [selectedSucursalId, setSelectedSucursalId] = useState<number | null>(
     userHasSucursal ? user.idSucursal : null
@@ -871,10 +872,15 @@ export default function VentasPage() {
     setColorPage((previous) => Math.max(0, previous - 1))
   }, [canGoPrevColorPage])
 
-  const productViewVariantItems = useMemo(
-    () => buildCatalogVariantItems(displayedProductos),
-    [displayedProductos]
-  )
+  const cartQtyByProduct = useMemo(() => {
+    const quantities = new Map<number, number>()
+
+    cart.forEach((item) => {
+      quantities.set(item.id, (quantities.get(item.id) ?? 0) + item.cantidad)
+    })
+
+    return quantities
+  }, [cart])
   const search = isVariantView ? searchVariantes : searchProductos
   const idCategoriaFilter = isVariantView ? idCategoriaFilterVariantes : idCategoriaFilterProductos
   const idColorFilter = isVariantView ? idColorFilterVariantes : idColorFilterProductos
@@ -1272,10 +1278,15 @@ export default function VentasPage() {
     setModalVariantSelection(null)
   }, [])
 
-  const openProductModal = useCallback((producto: ProductoResumen, colorId: number | null = null) => {
-    setModalVariantSelection(colorId !== null ? { colorId, tallaId: 0 } : null)
-    setModalProduct(producto)
-  }, [])
+  const openProductModal = useCallback(
+    (producto: ProductoResumen, colorId: number | null = null, tallaId: number | null = null) => {
+      setModalVariantSelection(
+        colorId !== null ? { colorId, tallaId: tallaId ?? 0 } : null
+      )
+      setModalProduct(producto)
+    },
+    []
+  )
 
   const addVariantToCart = useCallback((variant: SelectedVariant) => {
     if (!hasAvailableStock(variant.stockDisponible)) {
@@ -2010,6 +2021,9 @@ export default function VentasPage() {
                     key={producto.idProducto}
                     product={producto}
                     onAdd={openProductModal}
+                    onAddVariant={handleSelectCatalogVariant}
+                    selectionMode={selectionMode}
+                    cartQty={cartQtyByProduct.get(producto.idProducto) ?? 0}
                   />
                 ))}
               </div>
@@ -2033,11 +2047,14 @@ export default function VentasPage() {
         </div>
 
         <div className="flex min-h-0 w-full sm:min-w-[340px] sm:max-w-[450px] sm:flex-[3.4] flex-col gap-2">
-          <div className="flex shrink-0 items-center justify-between py-1">
+          <div className="flex shrink-0 items-center justify-between gap-2 py-1">
             <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
               Panel de Venta
             </h2>
-            <LiveClock />
+            <div className="flex items-center gap-2">
+              <LiveClock />
+              <SalesModeSettings value={selectionMode} onChange={setSelectionMode} />
+            </div>
           </div>
 
           {/* ─── Selectores MOBILE — filas tapeables ─── */}

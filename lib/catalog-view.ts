@@ -8,6 +8,8 @@ import type { VentaLineaPrecioOption, VentaLineaPrecioTipo } from "@/lib/types/v
 
 export type CatalogViewMode = "productos" | "variantes"
 
+export type SalesSelectionMode = "rapido" | "clasico"
+
 export interface CatalogVariantSelection {
   colorId: number
   tallaId: number
