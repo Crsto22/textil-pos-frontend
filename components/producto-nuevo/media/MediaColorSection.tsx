@@ -24,7 +24,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 export function MediaColorSection({
@@ -46,7 +46,7 @@ export function MediaColorSection({
       className={cn(
         "space-y-4 rounded-2xl border bg-card p-4 transition-colors",
         focused
-          ? "border-blue-200 bg-blue-50/40 dark:border-blue-900 dark:bg-blue-950/10"
+          ? "border-brand-line bg-brand-surface/40 dark:border-brand-accent dark:bg-brand-surface/10"
           : "border-border"
       )}
       onClick={() => onFocus(color.idColor)}

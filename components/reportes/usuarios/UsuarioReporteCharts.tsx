@@ -54,7 +54,7 @@ const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("es-PE", {
   day: "2-digit",
   month: "short",
 })
-const SERIES_COLORS = ["#2563EB", "#0EA5E9", "#14B8A6", "#F59E0B", "#F97316"]
+const SERIES_COLORS = ["#E07A5F", "#E9C46A", "#2A9D8F", "#D1495B", "#6D597A", "#F4A261", "#8AB17D", "#E377C2"]
 
 const METRIC_OPTIONS: {
   key: UsuarioEvolucionMetricKey
@@ -123,7 +123,7 @@ function EmptyState({
   height?: string
 }) {
   return (
-    <div className={`flex ${height} items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400`}>
+    <div className={`flex ${height} items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400`}>
       {message}
     </div>
   )
@@ -158,8 +158,8 @@ export function UsuarioKpiOverviewChart({
             onClick={() => setActiveMetric(option.key)}
             className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
               activeMetric === option.key
-                ? "bg-blue-600 text-white shadow-sm"
-                : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                ? "bg-brand text-white shadow-sm"
+                : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
             }`}
           >
             {option.label}
@@ -203,13 +203,13 @@ export function UsuarioAnulacionesChart({
             <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
             <XAxis
               dataKey="shortLabel"
-              tick={{ fontSize: 12, fill: "#64748B" }}
+              tick={{ fontSize: 12, fill: "#6B6560" }}
               tickLine={false}
               axisLine={{ stroke: "#E2E8F0" }}
             />
             <YAxis
               yAxisId="left"
-              tick={{ fontSize: 12, fill: "#64748B" }}
+              tick={{ fontSize: 12, fill: "#6B6560" }}
               tickLine={false}
               axisLine={false}
               allowDecimals={false}
@@ -217,7 +217,7 @@ export function UsuarioAnulacionesChart({
             <YAxis
               yAxisId="right"
               orientation="right"
-              tick={{ fontSize: 12, fill: "#94A3B8" }}
+              tick={{ fontSize: 12, fill: "#A8A29E" }}
               tickLine={false}
               axisLine={false}
               tickFormatter={(value) => formatCompactCurrency(Number(value))}
@@ -247,9 +247,9 @@ export function UsuarioAnulacionesChart({
               yAxisId="right"
               type="monotone"
               dataKey="montoAnulado"
-              stroke="#2563EB"
+              stroke="#E07A5F"
               strokeWidth={3}
-              dot={{ r: 4, fill: "#2563EB" }}
+              dot={{ r: 4, fill: "#E07A5F" }}
               activeDot={{ r: 5 }}
             />
           </ComposedChart>
@@ -257,12 +257,12 @@ export function UsuarioAnulacionesChart({
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+        <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
           <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
           Anulaciones
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-          <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
+          <span className="h-2.5 w-2.5 rounded-full bg-brand" />
           Monto anulado
         </div>
       </div>
@@ -326,8 +326,8 @@ export function UsuarioEvolucionChart({
             onClick={() => setActiveMetric(option.key)}
             className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
               activeMetric === option.key
-                ? "bg-blue-600 text-white shadow-sm"
-                : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                ? "bg-brand text-white shadow-sm"
+                : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
             }`}
           >
             {option.label}
@@ -341,12 +341,12 @@ export function UsuarioEvolucionChart({
             <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
             <XAxis
               dataKey="label"
-              tick={{ fontSize: 12, fill: "#64748B" }}
+              tick={{ fontSize: 12, fill: "#6B6560" }}
               tickLine={false}
               axisLine={{ stroke: "#E2E8F0" }}
             />
             <YAxis
-              tick={{ fontSize: 12, fill: "#64748B" }}
+              tick={{ fontSize: 12, fill: "#6B6560" }}
               tickLine={false}
               axisLine={false}
               tickFormatter={(value) =>
@@ -387,7 +387,7 @@ export function UsuarioEvolucionChart({
         {series.map((serie) => (
           <div
             key={`${serie.key}-legend`}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+            className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
           >
             <span
               className="h-2.5 w-2.5 rounded-full"

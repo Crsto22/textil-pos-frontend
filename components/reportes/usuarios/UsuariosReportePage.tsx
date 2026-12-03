@@ -42,21 +42,21 @@ function buildRankingData(
 function UsuarioReporteSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
-      <div className="h-48 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-48 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
-            className="h-48 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80"
+            className="h-48 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80"
           />
         ))}
       </div>
       <div className="grid gap-6 xl:grid-cols-2">
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       </div>
-      <div className="h-[260px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
-      <div className="h-[400px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-[260px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
+      <div className="h-[400px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
     </div>
   )
 }
@@ -164,10 +164,10 @@ export function UsuariosReportePage() {
 
       <section className="space-y-4">
         <div className="space-y-1">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-white">
             KPIs por usuario
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-stone-500 dark:text-stone-400">
             Cambia la metrica para comparar mejor el rendimiento de cada colaborador.
           </p>
         </div>
@@ -175,12 +175,12 @@ export function UsuariosReportePage() {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Ranking por monto
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Compara a los usuarios por ingreso generado en el periodo.
             </p>
           </div>
@@ -191,12 +191,12 @@ export function UsuariosReportePage() {
           />
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Ranking por comprobantes
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Ordena a los usuarios por cantidad de ventas registradas.
             </p>
           </div>
@@ -210,22 +210,22 @@ export function UsuariosReportePage() {
 
       <section className="space-y-4">
         <div className="space-y-1">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-white">
             Control de anulaciones
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-stone-500 dark:text-stone-400">
             Cruza volumen de anulaciones con impacto economico por usuario.
           </p>
         </div>
         <UsuarioAnulacionesChart data={data?.controlAnulacionesPorUsuario ?? []} />
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
         <div className="mb-4 space-y-1">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-white">
             Evolucion diaria por usuario
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-stone-500 dark:text-stone-400">
             Sigue el comportamiento diario y cambia la metrica para revisar tendencia.
           </p>
         </div>

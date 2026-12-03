@@ -13,7 +13,7 @@ import {
   ExclamationTriangleIcon,
   PresentationChartLineIcon,
   TicketIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { MetricCard } from "@/components/Card"
 import { AdminDashboardContent } from "@/components/dashboard/AdminDashboardContent"
@@ -95,7 +95,7 @@ function VentasDashboardContent({
           numericValue={data.misProductosVendidos}
           formatValue={String}
           icon={CubeIcon}
-          iconColor="text-blue-600"
+          iconColor="text-brand-ink"
         />
         <MetricCard
           title="Mi promedio de venta"
@@ -103,7 +103,7 @@ function VentasDashboardContent({
           numericValue={numericMoney(data.miPromedioVenta)}
           formatValue={formatMoney}
           icon={PresentationChartLineIcon}
-          iconColor="text-purple-600"
+          iconColor="text-brand-ink"
         />
         <MetricCard
           title="Cotizaciones abiertas"
@@ -116,24 +116,24 @@ function VentasDashboardContent({
       </div>
 
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-3 sm:mb-4 space-y-0.5 sm:space-y-1">
-            <h2 className="text-sm sm:text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm sm:text-lg font-semibold text-stone-900 dark:text-white">
               Mis ventas por fecha
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
               Evolucion del monto vendido dentro del periodo actual.
             </p>
           </div>
           <VentaTendenciaChart data={data.misVentasPorFecha} />
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-3 sm:mb-4 space-y-0.5 sm:space-y-1">
-            <h2 className="text-sm sm:text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm sm:text-lg font-semibold text-stone-900 dark:text-white">
               Top productos mas vendidos
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
               Variantes con mejor salida en tu sucursal.
             </p>
           </div>
@@ -152,20 +152,20 @@ const TIPO_MOVIMIENTO_STYLES: Record<string, { bg: string; text: string; label: 
   ENTRADA: { bg: "bg-green-100 dark:bg-green-500/10", text: "text-green-700 dark:text-green-300", label: "Entrada" },
   SALIDA: { bg: "bg-red-100 dark:bg-red-500/10", text: "text-red-700 dark:text-red-300", label: "Salida" },
   AJUSTE: { bg: "bg-amber-100 dark:bg-amber-500/10", text: "text-amber-700 dark:text-amber-300", label: "Ajuste" },
-  RESERVA: { bg: "bg-blue-100 dark:bg-blue-500/10", text: "text-blue-700 dark:text-blue-300", label: "Reserva" },
-  LIBERACION: { bg: "bg-purple-100 dark:bg-purple-500/10", text: "text-purple-700 dark:text-purple-300", label: "Liberacion" },
-  TRASLADO_ENTRADA: { bg: "bg-cyan-100 dark:bg-cyan-500/10", text: "text-cyan-700 dark:text-cyan-300", label: "Traslado Entrada" },
+  RESERVA: { bg: "bg-brand-surface dark:bg-brand/10", text: "text-brand-ink dark:text-brand-ink", label: "Reserva" },
+  LIBERACION: { bg: "bg-brand-surface dark:bg-brand/10", text: "text-brand-ink dark:text-brand-ink", label: "Liberacion" },
+  TRASLADO_ENTRADA: { bg: "bg-brand-surface dark:bg-brand/10", text: "text-brand-ink dark:text-brand-ink", label: "Traslado Entrada" },
   TRASLADO_SALIDA: { bg: "bg-orange-100 dark:bg-orange-500/10", text: "text-orange-700 dark:text-orange-300", label: "Traslado Salida" },
 }
 
 function getTipoStyle(tipo: string) {
-  return TIPO_MOVIMIENTO_STYLES[tipo] ?? { bg: "bg-slate-100 dark:bg-slate-700", text: "text-slate-700 dark:text-slate-300", label: tipo }
+  return TIPO_MOVIMIENTO_STYLES[tipo] ?? { bg: "bg-stone-100 dark:bg-stone-700", text: "text-stone-700 dark:text-stone-300", label: tipo }
 }
 
 function UltimosMovimientosTable({ movimientos }: { movimientos: DashboardMovimientoItem[] }) {
   if (movimientos.length === 0) {
     return (
-      <div className="flex min-h-[200px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+      <div className="flex min-h-[200px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
         Sin movimientos recientes.
       </div>
     )
@@ -178,26 +178,26 @@ function UltimosMovimientosTable({ movimientos }: { movimientos: DashboardMovimi
         return (
           <div
             key={index}
-            className="flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5 dark:border-slate-700/60 dark:bg-slate-900/40"
+            className="flex items-start justify-between gap-3 rounded-xl border border-stone-100 bg-stone-50/60 px-3 py-2.5 dark:border-stone-700/60 dark:bg-stone-900/40"
           >
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${style.bg} ${style.text}`}>
                   {style.label}
                 </span>
-                <span className="truncate text-xs font-medium text-slate-900 dark:text-white">
+                <span className="truncate text-xs font-medium text-stone-900 dark:text-white">
                   {mov.producto}{variant ? ` — ${variant}` : ""}
                 </span>
               </div>
               {mov.motivo ? (
-                <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{mov.motivo}</p>
+                <p className="mt-0.5 truncate text-xs text-stone-500 dark:text-stone-400">{mov.motivo}</p>
               ) : null}
             </div>
             <div className="shrink-0 text-right">
-              <p className="text-xs font-semibold text-slate-900 dark:text-white">
+              <p className="text-xs font-semibold text-stone-900 dark:text-white">
                 {mov.cantidad > 0 ? `+${mov.cantidad}` : mov.cantidad}
               </p>
-              <p className="text-xs text-slate-400 dark:text-slate-500">
+              <p className="text-xs text-stone-400 dark:text-stone-500">
                 {mov.stockAntes} → {mov.stockDespues}
               </p>
             </div>
@@ -220,7 +220,7 @@ function AlmacenDashboardContent({ data }: { data: DashboardAlmacenData }) {
           numericValue={data.totalFisicoEnTienda}
           formatValue={String}
           icon={ArchiveBoxArrowDownIcon}
-          iconColor="text-blue-600"
+          iconColor="text-brand-ink"
         />
         <MetricCard
           title="Variantes disponibles"
@@ -257,7 +257,7 @@ function AlmacenDashboardContent({ data }: { data: DashboardAlmacenData }) {
             numericValue={resumen.totalMovimientos}
             formatValue={String}
             icon={ClipboardDocumentListIcon}
-            iconColor="text-slate-500"
+            iconColor="text-stone-500"
           />
           <MetricCard
             title="Unidades entrada"
@@ -281,35 +281,35 @@ function AlmacenDashboardContent({ data }: { data: DashboardAlmacenData }) {
             numericValue={resumen.unidadesTrasladoEntrada}
             formatValue={String}
             icon={ArrowsRightLeftIcon}
-            iconColor="text-cyan-600"
+            iconColor="text-brand-ink"
           />
         </div>
       ) : null}
 
       {/* Fila 3: reposicion urgente + top mayor salida */}
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-3 sm:mb-4 space-y-0.5 sm:space-y-1">
-            <h2 className="text-sm sm:text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm sm:text-lg font-semibold text-stone-900 dark:text-white">
               Reposicion urgente
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
               Variantes con stock comprometido para revisar primero.
             </p>
           </div>
           <div className="space-y-3">
             {data.reposicionUrgente.length === 0 ? (
-              <div className="flex min-h-[280px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+              <div className="flex min-h-[280px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
                 No hay productos urgentes para reponer.
               </div>
             ) : (
               data.reposicionUrgente.map((prod, index) => (
                 <div
                   key={`${prod.idProductoVariante ?? index}-${prod.sku ?? prod.producto}`}
-                  className="flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/50"
+                  className="flex items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 dark:border-stone-700 dark:bg-stone-900/50"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                    <p className="truncate text-sm font-semibold text-stone-900 dark:text-white">
                       {buildVariantLabel({
                         idProductoVariante: prod.idProductoVariante,
                         producto: prod.producto,
@@ -320,7 +320,7 @@ function AlmacenDashboardContent({ data }: { data: DashboardAlmacenData }) {
                         sku: prod.sku,
                       })}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
                       SKU: {prod.sku ?? "Sin SKU"}
                     </p>
                   </div>
@@ -333,12 +333,12 @@ function AlmacenDashboardContent({ data }: { data: DashboardAlmacenData }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-3 sm:mb-4 space-y-0.5 sm:space-y-1">
-            <h2 className="text-sm sm:text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm sm:text-lg font-semibold text-stone-900 dark:text-white">
               Top mayor salida
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
               Variantes con mayor movimiento dentro del almacen.
             </p>
           </div>
@@ -352,24 +352,24 @@ function AlmacenDashboardContent({ data }: { data: DashboardAlmacenData }) {
 
       {/* Fila 4: ultimos movimientos + top stock actual */}
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-3 sm:mb-4 space-y-0.5 sm:space-y-1">
-            <h2 className="text-sm sm:text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm sm:text-lg font-semibold text-stone-900 dark:text-white">
               Ultimos movimientos
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
               Los 10 movimientos mas recientes en este almacen.
             </p>
           </div>
           <UltimosMovimientosTable movimientos={data.ultimosMovimientos ?? []} />
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-3 sm:mb-4 space-y-0.5 sm:space-y-1">
-            <h2 className="text-sm sm:text-lg font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm sm:text-lg font-semibold text-stone-900 dark:text-white">
               Top stock actual
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
               Variantes con mayor cantidad en este almacen.
             </p>
           </div>

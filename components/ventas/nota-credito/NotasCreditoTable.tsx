@@ -8,7 +8,7 @@ import {
   EllipsisVerticalIcon,
   EyeIcon,
   NoSymbolIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 import {
@@ -126,7 +126,7 @@ export function NotasCreditoTable({
   const isAnyDownloadActive = downloadingDocument !== null
 
   return (
-    <section className="space-y-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+    <section className="space-y-3 rounded-2xl border border-stone-100 bg-white p-4 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80">
       {error && (
         <div className="flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-900/20 dark:text-rose-300">
           <span>{error}</span>
@@ -270,25 +270,25 @@ export function NotasCreditoTable({
 
       <div className="space-y-3 lg:hidden">
         {loading ? (
-          <article className="rounded-2xl border border-slate-100 bg-slate-50/80 p-6 dark:border-slate-700 dark:bg-slate-900/40">
+          <article className="rounded-2xl border border-stone-100 bg-stone-50/80 p-6 dark:border-stone-700 dark:bg-stone-900/40">
             <LoaderSpinner text="Cargando notas de credito..." />
           </article>
         ) : notasCredito.length === 0 ? (
-          <article className="rounded-2xl border border-slate-100 bg-slate-50/80 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+          <article className="rounded-2xl border border-stone-100 bg-stone-50/80 p-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
             Sin notas de credito para los filtros seleccionados
           </article>
         ) : (
           notasCredito.map((notaCredito) => (
             <article
               key={notaCredito.idNotaCredito}
-              className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-900/40"
+              className="rounded-2xl border border-stone-100 bg-stone-50/70 p-4 dark:border-stone-700 dark:bg-stone-900/40"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                  <p className="truncate text-sm font-semibold text-stone-800 dark:text-stone-100">
                     {notaCredito.nombreCliente || "Sin cliente"}
                   </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
                     {formatFechaHora(notaCredito.fecha)}
                   </p>
                 </div>
@@ -300,7 +300,7 @@ export function NotasCreditoTable({
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="inline-flex rounded-full bg-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+                <span className="inline-flex rounded-full bg-stone-200 px-2.5 py-1 text-[11px] font-semibold text-stone-700 dark:bg-stone-700 dark:text-stone-200">
                   {formatComprobante(notaCredito)}
                 </span>
                 {notaCredito.stockDevuelto && (
@@ -311,64 +311,64 @@ export function NotasCreditoTable({
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Total
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                     {formatMonto(notaCredito.total, notaCredito.moneda)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Items
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                     {notaCredito.items} item(s)
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Referencia
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                     {notaCredito.numeroVentaReferencia || "Sin referencia"}
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
                     {notaCredito.tipoComprobanteVentaReferencia || "Sin referencia"}
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Usuario
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                     {notaCredito.nombreUsuario || "Sin usuario"}
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
                     {notaCredito.nombreSucursal || "Sin sucursal"}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-2 rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+              <div className="mt-2 rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                   Motivo
                 </p>
-                <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                   {notaCredito.codigoMotivo} -{" "}
                   {getNotaCreditoMotivoLabel(
                     notaCredito.codigoMotivo,
                     notaCredito.descripcionMotivo
                   )}
                 </p>
-                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
                   {notaCredito.descripcionMotivo || "Sin descripcion"}
                 </p>
               </div>
 
-              <div className="mt-2 rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+              <div className="mt-2 rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                   SUNAT
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -399,7 +399,7 @@ export function NotasCreditoTable({
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-700/60">
+      <div className="flex items-center justify-between border-t border-stone-100 pt-3 dark:border-stone-700/60">
         <p className="text-xs text-muted-foreground">
           {totalElements} notas de credito
           {totalPages > 0 && ` - Pagina ${page + 1} de ${totalPages}`}
@@ -409,7 +409,7 @@ export function NotasCreditoTable({
             type="button"
             disabled={!canGoPrev}
             onClick={() => onPageChange(page - 1)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
           >
             Anterior
           </button>
@@ -417,7 +417,7 @@ export function NotasCreditoTable({
             type="button"
             disabled={!canGoNext}
             onClick={() => onPageChange(page + 1)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
           >
             Siguiente
           </button>
@@ -487,7 +487,7 @@ function ActionButtons({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800"
         >
           {isBusy ? (
             <ArrowPathIcon className="h-4 w-4 animate-spin" />
@@ -503,7 +503,7 @@ function ActionButtons({
         <DropdownMenuSeparator />
 
         <DropdownMenuItem onClick={() => onViewDetail(notaCredito)}>
-          <EyeIcon className="mr-2 h-4 w-4 text-slate-500" />
+          <EyeIcon className="mr-2 h-4 w-4 text-stone-500" />
           Ver detalle
         </DropdownMenuItem>
 
@@ -529,7 +529,7 @@ function ActionButtons({
           <DropdownMenuItem
             onClick={() => onConsultarBajaTicket(notaCredito)}
             disabled={bajaAction !== null}
-            className="text-cyan-700 focus:text-cyan-700 dark:text-cyan-400"
+            className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
           >
             {bajaAction?.idNotaCredito === notaCredito.idNotaCredito &&
             bajaAction.kind === "consultar-ticket" ? (
@@ -575,7 +575,7 @@ function ActionButtons({
         <DropdownMenuItem
           onClick={() => onDownloadDocument(notaCredito, "cdr-xml")}
           disabled={isAnyDownloadActive}
-          className="text-blue-700 focus:text-blue-700 dark:text-blue-400"
+          className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
         >
           {isDownloading(notaCredito.idNotaCredito, "cdr-xml") ? (
             <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />
@@ -588,7 +588,7 @@ function ActionButtons({
         <DropdownMenuItem
           onClick={() => onDownloadDocument(notaCredito, "cdr-zip")}
           disabled={isAnyDownloadActive}
-          className="text-indigo-700 focus:text-indigo-700 dark:text-indigo-400"
+          className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
         >
           {isDownloading(notaCredito.idNotaCredito, "cdr-zip") ? (
             <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />
@@ -624,7 +624,7 @@ function ActionButtons({
               <DropdownMenuItem
                 onClick={() => onDownloadDocument(notaCredito, "baja-cdr")}
                 disabled={isAnyDownloadActive}
-                className="text-purple-700 focus:text-purple-700 dark:text-purple-400"
+                className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
               >
                 {isDownloading(notaCredito.idNotaCredito, "baja-cdr") ? (
                   <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />

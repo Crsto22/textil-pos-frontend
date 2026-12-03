@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { ArrowPathIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, MagnifyingGlassIcon } from "@/components/icons/heroicons"
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -66,7 +66,7 @@ export function TrabajadorDialog({ open, worker, onOpenChange, onSave }: WorkerD
       label: `${usuario.nombre ?? ""} ${usuario.apellido ?? ""}`.trim() || `Usuario #${usuario.idUsuario}`,
       description: [usuario.dni, usuario.rol, usuario.nombreSucursal].filter(Boolean).join(" - "),
       avatarText: getInitials(`${usuario.nombre ?? ""} ${usuario.apellido ?? ""}`),
-      avatarClassName: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
+      avatarClassName: "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
     })),
   ], [form.idUsuario, usuarios.usuarioOptions, usuarios.usuarios, worker?.usuarioCorreo, worker?.usuarioNombre])
   const cargoOptions = useMemo<ComboboxOption[]>(() => [

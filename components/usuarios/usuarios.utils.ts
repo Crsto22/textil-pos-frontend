@@ -2,16 +2,16 @@ import { getRoleLabel } from "@/lib/auth/roles"
 import type { SucursalPermitida } from "@/lib/types/usuario"
 
 const avatarColors = [
-  { bg: "bg-blue-500", text: "text-white" },
+  { bg: "bg-brand", text: "text-white" },
   { bg: "bg-emerald-500", text: "text-white" },
-  { bg: "bg-purple-500", text: "text-white" },
+  { bg: "bg-brand", text: "text-white" },
   { bg: "bg-amber-500", text: "text-white" },
   { bg: "bg-rose-500", text: "text-white" },
-  { bg: "bg-cyan-500", text: "text-white" },
-  { bg: "bg-indigo-500", text: "text-white" },
+  { bg: "bg-brand", text: "text-white" },
+  { bg: "bg-brand", text: "text-white" },
   { bg: "bg-orange-500", text: "text-white" },
   { bg: "bg-teal-500", text: "text-white" },
-  { bg: "bg-pink-500", text: "text-white" },
+  { bg: "bg-brand", text: "text-white" },
 ]
 
 export function getAvatarColor(id: number) {
@@ -37,11 +37,11 @@ export function formatFecha(iso: string): string {
 export const rolBadge: Record<string, { label: string; cls: string }> = {
   ADMINISTRADOR: {
     label: getRoleLabel("ADMINISTRADOR"),
-    cls: "bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-400",
+    cls: "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
   },
   VENTAS: {
     label: getRoleLabel("VENTAS"),
-    cls: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400",
+    cls: "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
   },
   ALMACEN: {
     label: getRoleLabel("ALMACEN"),

@@ -26,7 +26,7 @@ import {
   UserCircleIcon,
   XMarkIcon,
   QrCodeIcon,
-} from "@heroicons/react/24/outline";
+} from "@/components/icons/heroicons";
 import { LoaderSpinner } from "@/components/ui/loader-spinner";
 import { toast } from "sonner";
 
@@ -160,7 +160,7 @@ function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80 ${className}`}
+      className={`rounded-2xl border border-stone-100 bg-white shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80 ${className}`}
     >
       {children}
     </div>
@@ -169,7 +169,7 @@ function Card({
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+    <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
       {children}
     </p>
   );
@@ -1653,7 +1653,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
             <DialogTitle>¿Cambiar sucursal?</DialogTitle>
             <DialogDescription>
               Tienes{" "}
-              <span className="font-semibold text-slate-700 dark:text-slate-200">
+              <span className="font-semibold text-stone-700 dark:text-stone-200">
                 {cart.length} {cart.length === 1 ? "producto" : "productos"}
               </span>{" "}
               en la cotizacion actual. Al cambiar de sucursal se eliminará la
@@ -1677,24 +1677,24 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
           side="bottom"
           className="flex h-[75dvh] flex-col gap-0 p-0"
         >
-          <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+          <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
             <SheetTitle className="text-sm">Seleccionar Sucursal</SheetTitle>
           </SheetHeader>
           <div className="shrink-0 px-4 pt-3">
             <div className="relative">
-              <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
               <input
                 type="text"
                 placeholder="Buscar sucursal..."
                 value={sheetSearchSucursal}
                 onChange={(e) => setSheetSearchSucursal(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-xl border border-stone-200 bg-white py-2.5 pl-9 pr-3 text-sm placeholder:text-stone-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto space-y-1 px-4 pb-6 pt-2">
             {filteredSucursalSheetOptions.length === 0 ? (
-              <div className="flex h-full items-center justify-center text-sm text-slate-400">
+              <div className="flex h-full items-center justify-center text-sm text-stone-400">
                 No se encontraron sucursales
               </div>
             ) : (
@@ -1709,11 +1709,11 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                       handleSucursalChange(option.value);
                       setSucursalSheetOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm transition ${isSelected ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300" : "hover:bg-slate-50 text-slate-700 dark:text-slate-200 dark:hover:bg-slate-800/60"}`}
+                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm transition ${isSelected ? "bg-brand-surface font-semibold text-brand-ink dark:bg-brand/10 dark:text-brand-ink" : "hover:bg-stone-50 text-stone-700 dark:text-stone-200 dark:hover:bg-stone-800/60"}`}
                   >
                     {option.label}
                     {isSelected && (
-                      <CheckCircleIcon className="h-4 w-4 text-blue-500 shrink-0" />
+                      <CheckCircleIcon className="h-4 w-4 text-brand-ink shrink-0" />
                     )}
                   </button>
                 );
@@ -1729,7 +1729,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
           side="bottom"
           className="flex h-[75dvh] flex-col gap-0 p-0"
         >
-          <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+          <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
             <SheetTitle className="text-sm">Seleccionar Cliente</SheetTitle>
           </SheetHeader>
           <div className="min-h-0 flex-1 overflow-y-auto pb-6 pt-2">
@@ -1751,28 +1751,28 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
           side="bottom"
           className="flex h-[100dvh] flex-col gap-0 p-0"
         >
-          <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
-            <SheetTitle className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
+            <SheetTitle className="text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-stone-400">
               Agregar Producto
             </SheetTitle>
           </SheetHeader>
 
           <div className="flex shrink-0 flex-col gap-2 px-4 pt-3">
             <div className="relative">
-              <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
               <input
                 type="text"
                 placeholder="Buscar por SKU, nombre, color o talla..."
                 value={sheetSearch}
                 onChange={(e) => setSheetSearch(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800"
+                className="w-full rounded-xl border border-stone-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm placeholder:text-stone-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-800"
               />
             </div>
             <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
               <button
                 type="button"
                 onClick={() => setSheetConOfertaFilter(!sheetConOfertaFilter)}
-                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all ${sheetConOfertaFilter ? "border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/70 dark:bg-blue-500/10 dark:text-blue-200" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"}`}
+                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all ${sheetConOfertaFilter ? "border-brand-accent bg-brand-surface text-brand-ink dark:border-brand-accent/70 dark:bg-brand/10 dark:text-brand-ink" : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"}`}
                 aria-pressed={sheetConOfertaFilter}
               >
                 <TagIcon className="h-3.5 w-3.5" />
@@ -1781,7 +1781,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
             </div>
             {resolvedSucursalId !== null && (
               <>
-                <div className="rounded-xl border border-slate-100 bg-white px-3 py-2.5 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/60">
+                <div className="rounded-xl border border-stone-100 bg-white px-3 py-2.5 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/60">
                   <CategoryFilter
                     categories={categoriasDisponibles}
                     colors={coloresDisponibles}
@@ -1799,7 +1799,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                     onColorPrevPage={handlePrevColorPage}
                   />
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-stone-500 dark:text-stone-400">
                   Mostrando {sheetCatalogVariants.length} variante(s) en esta
                   pagina.
                 </p>
@@ -1810,13 +1810,13 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-2">
             {resolvedSucursalId === null ? (
               <div className="flex h-full flex-col items-center justify-center py-16 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
-                  <BuildingStorefrontIcon className="h-6 w-6 text-slate-400 dark:text-slate-500" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 dark:bg-stone-700">
+                  <BuildingStorefrontIcon className="h-6 w-6 text-stone-400 dark:text-stone-500" />
                 </div>
-                <p className="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <p className="mt-3 text-sm font-semibold text-stone-600 dark:text-stone-300">
                   Selecciona una sucursal
                 </p>
-                <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+                <p className="mt-1 text-xs text-stone-400 dark:text-stone-500">
                   Elige una sucursal en el panel principal
                 </p>
               </div>
@@ -1827,14 +1827,14 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
             ) : sheetError ? (
               <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
                 <CubeIcon className="h-12 w-12 text-rose-200 dark:text-rose-800" />
-                <p className="text-sm font-semibold text-slate-500">
+                <p className="text-sm font-semibold text-stone-500">
                   {sheetError}
                 </p>
                 <button
                   onClick={() => {
                     void refreshSheetView();
                   }}
-                  className="text-xs text-blue-500 hover:underline"
+                  className="text-xs text-brand-ink hover:underline"
                 >
                   Reintentar
                 </button>
@@ -1870,8 +1870,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
               </div>
             ) : (
               <div className="flex h-full flex-col items-center justify-center py-16 text-center">
-                <CubeIcon className="mb-3 h-12 w-12 text-slate-200 dark:text-slate-700" />
-                <p className="text-sm font-semibold text-slate-400">
+                <CubeIcon className="mb-3 h-12 w-12 text-stone-200 dark:text-stone-700" />
+                <p className="text-sm font-semibold text-stone-400">
                   Sin resultados
                 </p>
               </div>
@@ -1887,7 +1887,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
             )}
           </div>
 
-          <div className="shrink-0 border-t border-slate-100 p-4 dark:border-slate-700/60">
+          <div className="shrink-0 border-t border-stone-100 p-4 dark:border-stone-700/60">
             <Button
               className="w-full h-12 text-base font-semibold"
               onClick={() => setAddProductSheetOpen(false)}
@@ -1908,7 +1908,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
           <div className="flex shrink-0 flex-col gap-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="relative flex-1">
-                <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
                 <input
                   type="text"
                   placeholder={
@@ -1918,14 +1918,14 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                   }
                   value={search}
                   onChange={(event) => handleSearchChange(event.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800"
+                  className="w-full rounded-xl border border-stone-200 bg-white py-3 pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-stone-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-800"
                 />
               </div>
               <div className="flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => handleConOfertaFilterChange(!conOfertaFilter)}
-                  className={`inline-flex h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${conOfertaFilter ? "border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/70 dark:bg-blue-500/10 dark:text-blue-200" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/70"}`}
+                  className={`inline-flex h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent/20 ${conOfertaFilter ? "border-brand-accent bg-brand-surface text-brand-ink dark:border-brand-accent/70 dark:bg-brand/10 dark:text-brand-ink" : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700/70"}`}
                   aria-pressed={conOfertaFilter}
                 >
                   <TagIcon className="h-4 w-4" />
@@ -1934,7 +1934,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                 <button
                   type="button"
                   onClick={toggleScanner}
-                  className={`inline-flex h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${scannerActive ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/70 dark:bg-emerald-500/10 dark:text-emerald-200" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/70"}`}
+                  className={`inline-flex h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent/20 ${scannerActive ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/70 dark:bg-emerald-500/10 dark:text-emerald-200" : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700/70"}`}
                   aria-pressed={scannerActive}
                 >
                   <QrCodeIcon className="h-4 w-4" />
@@ -1953,7 +1953,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
 
             {shouldShowCatalogFilters ? (
               <>
-                <div className="rounded-xl border border-slate-100 bg-white px-3.5 py-3 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/60">
+                <div className="rounded-xl border border-stone-100 bg-white px-3.5 py-3 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/60">
                   <CategoryFilter
                     categories={categoriasDisponibles}
                     colors={coloresDisponibles}
@@ -1971,7 +1971,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                     onColorPrevPage={handlePrevColorPage}
                   />
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-stone-500 dark:text-stone-400">
                   Mostrando {visibleCatalogCount}{" "}
                   {isVariantView ? "variante(s)" : "producto(s)"} en esta
                   pagina.
@@ -1983,13 +1983,13 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
           <div className="min-h-0 flex-1 space-y-4 overflow-y-auto pb-4">
             {resolvedSucursalId === null ? (
               <div className="flex h-full flex-col items-center justify-center py-20 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
-                  <BuildingStorefrontIcon className="h-7 w-7 text-slate-400 dark:text-slate-500" />
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-stone-100 dark:bg-stone-700">
+                  <BuildingStorefrontIcon className="h-7 w-7 text-stone-400 dark:text-stone-500" />
                 </div>
-                <p className="mt-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <p className="mt-4 text-sm font-semibold text-stone-600 dark:text-stone-300">
                   Selecciona una sucursal
                 </p>
-                <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+                <p className="mt-1 text-xs text-stone-400 dark:text-stone-500">
                   Elige una sucursal para ver el catalogo de productos
                 </p>
               </div>
@@ -2000,12 +2000,12 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
             ) : errorProductos ? (
               <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
                 <CubeIcon className="h-12 w-12 text-rose-200 dark:text-rose-800" />
-                <p className="text-sm font-semibold text-slate-500">
+                <p className="text-sm font-semibold text-stone-500">
                   {errorProductos}
                 </p>
                 <button
                   onClick={() => void refreshCurrentView()}
-                  className="text-xs text-blue-500 hover:underline"
+                  className="text-xs text-brand-ink hover:underline"
                 >
                   Reintentar
                 </button>
@@ -2038,8 +2038,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                 </div>
               ) : (
                 <div className="flex h-full flex-col items-center justify-center py-24 text-center">
-                  <CubeIcon className="mb-3 h-12 w-12 text-slate-200 dark:text-slate-700" />
-                  <p className="text-sm font-semibold text-slate-400">
+                  <CubeIcon className="mb-3 h-12 w-12 text-stone-200 dark:text-stone-700" />
+                  <p className="text-sm font-semibold text-stone-400">
                     Sin resultados
                   </p>
                 </div>
@@ -2059,8 +2059,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
               </div>
             ) : (
               <div className="flex h-full flex-col items-center justify-center py-24 text-center">
-                <CubeIcon className="mb-3 h-12 w-12 text-slate-200 dark:text-slate-700" />
-                <p className="text-sm font-semibold text-slate-400">
+                <CubeIcon className="mb-3 h-12 w-12 text-stone-200 dark:text-stone-700" />
+                <p className="text-sm font-semibold text-stone-400">
                   Sin resultados
                 </p>
               </div>
@@ -2081,10 +2081,10 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
         <div className="flex w-full min-h-0 flex-col gap-2 sm:min-w-[340px] sm:max-w-[450px] sm:flex-[3.4]">
           <div className="flex items-start justify-between gap-2 py-1">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-semibold text-stone-900 dark:text-white">
                 {isEditing ? "Editar Cotizacion" : "Cotizacion"}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-stone-500 dark:text-stone-400">
                 {isEditing
                   ? "Actualiza cliente, sucursal, productos y observaciones."
                   : "Selecciona cliente, sucursal, productos y observaciones."}
@@ -2097,7 +2097,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
           <button
             type="button"
             onClick={() => setAddProductSheetOpen(true)}
-            className="sm:hidden flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-blue-300 bg-blue-50/60 py-3 text-sm font-semibold text-blue-600 transition hover:bg-blue-100/60 dark:border-blue-500/40 dark:bg-blue-500/10 dark:text-blue-400"
+            className="sm:hidden flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-brand-line bg-brand-surface/60 py-3 text-sm font-semibold text-brand-ink transition hover:bg-brand-surface/60 dark:border-brand-accent/40 dark:bg-brand/10 dark:text-brand-ink"
           >
             <PlusIcon className="h-4 w-4" />
             Agregar Producto
@@ -2113,57 +2113,57 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                     setSheetSearchSucursal("");
                     setSucursalSheetOpen(true);
                   }}
-                  className="flex items-center gap-2 rounded-2xl border border-slate-100 bg-white px-3 py-2.5 text-left transition hover:bg-slate-50 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80 dark:hover:bg-slate-700/40"
+                  className="flex items-center gap-2 rounded-2xl border border-stone-100 bg-white px-3 py-2.5 text-left transition hover:bg-stone-50 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80 dark:hover:bg-stone-700/40"
                 >
-                  <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-blue-500" />
+                  <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-brand-ink" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                       Sucursal
                     </p>
                     <p
-                      className={`truncate text-xs font-medium ${hasSelectedSucursal ? "text-slate-800 dark:text-slate-100" : "text-slate-400 dark:text-slate-500"}`}
+                      className={`truncate text-xs font-medium ${hasSelectedSucursal ? "text-stone-800 dark:text-stone-100" : "text-stone-400 dark:text-stone-500"}`}
                     >
                       {currentSucursalDisplayName}
                     </p>
                   </div>
-                  <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-300 dark:text-slate-600" />
+                  <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-stone-300 dark:text-stone-600" />
                 </button>
               ) : (
-                <div className="flex items-center gap-2 rounded-2xl border border-slate-100 bg-white px-3 py-2.5 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
-                  <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-blue-500" />
+                <div className="flex items-center gap-2 rounded-2xl border border-stone-100 bg-white px-3 py-2.5 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80">
+                  <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-brand-ink" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                       Sucursal
                     </p>
-                    <p className="truncate text-xs font-medium text-slate-800 dark:text-slate-100">
+                    <p className="truncate text-xs font-medium text-stone-800 dark:text-stone-100">
                       {currentSucursalDisplayName}
                     </p>
                   </div>
                 </div>
               )}
 
-              <div className="flex items-center gap-2 rounded-2xl border border-slate-100 bg-white px-3 py-2.5 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+              <div className="flex items-center gap-2 rounded-2xl border border-stone-100 bg-white px-3 py-2.5 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80">
                 <button
                   type="button"
                   onClick={() => setClienteSheetOpen(true)}
-                  className="flex min-w-0 flex-1 items-center gap-2 rounded-xl px-0.5 py-0.5 text-left transition hover:bg-slate-50 dark:hover:bg-slate-700/40"
+                  className="flex min-w-0 flex-1 items-center gap-2 rounded-xl px-0.5 py-0.5 text-left transition hover:bg-stone-50 dark:hover:bg-stone-700/40"
                 >
                   <UserCircleIcon className="h-4 w-4 shrink-0 text-emerald-500" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                       Cliente
                     </p>
-                    <p className="truncate text-xs font-medium text-slate-800 dark:text-slate-100">
+                    <p className="truncate text-xs font-medium text-stone-800 dark:text-stone-100">
                       {selectedClient.nombre || "Cliente Generico"}
                     </p>
                   </div>
-                  <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-300 dark:text-slate-600" />
+                  <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-stone-300 dark:text-stone-600" />
                 </button>
                 {selectedClient.idCliente !== null && (
                   <button
                     type="button"
                     onClick={handleEditSelectedClient}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-slate-300 hover:bg-white hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 text-stone-500 transition hover:border-stone-300 hover:bg-white hover:text-stone-700 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200"
                     aria-label="Editar datos del cliente"
                     title="Editar datos del cliente"
                   >
@@ -2197,8 +2197,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                     loading={loadingSucursales}
                   />
                 ) : (
-                  <div className="flex h-9 items-center rounded-md border border-slate-200 bg-slate-50 px-3 dark:border-slate-700 dark:bg-slate-800">
-                    <span className="truncate text-xs font-medium text-slate-500 dark:text-slate-300">
+                  <div className="flex h-9 items-center rounded-md border border-stone-200 bg-stone-50 px-3 dark:border-stone-700 dark:bg-stone-800">
+                    <span className="truncate text-xs font-medium text-stone-500 dark:text-stone-300">
                       {userHasSucursal
                         ? user?.nombreSucursal ||
                           `Sucursal #${user?.idSucursal}`
@@ -2225,7 +2225,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                 <button
                   type="button"
                   onClick={handleEditSelectedClient}
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-slate-300 hover:bg-white hover:text-slate-700 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 text-stone-500 transition hover:border-stone-300 hover:bg-white hover:text-stone-700 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200"
                   aria-label="Editar datos del cliente"
                   title="Editar datos del cliente"
                 >
@@ -2237,14 +2237,14 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
 
           {/* Cart */}
           <Card className="flex min-h-0 flex-1 flex-col">
-            <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-4 pb-3 pt-3.5 dark:border-slate-700/60">
+            <div className="flex shrink-0 items-center justify-between border-b border-stone-100 px-4 pb-3 pt-3.5 dark:border-stone-700/60">
               <SectionLabel>Variantes Cotizadas</SectionLabel>
               <span
                 className={[
                   "rounded-full px-2 py-0.5 text-[10px] font-bold",
                   totalItems > 0
-                    ? "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400"
-                    : "bg-slate-100 text-slate-400 dark:bg-slate-700",
+                    ? "bg-brand-surface text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink"
+                    : "bg-stone-100 text-stone-400 dark:bg-stone-700",
                 ].join(" ")}
               >
                 {totalItems} {totalItems === 1 ? "item" : "items"}
@@ -2256,8 +2256,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
             >
               {cart.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center gap-2 py-8 text-center">
-                  <ShoppingBagIcon className="h-9 w-9 text-slate-200 dark:text-slate-700" />
-                  <p className="max-w-[180px] text-xs font-medium leading-snug text-slate-400 dark:text-slate-600">
+                  <ShoppingBagIcon className="h-9 w-9 text-stone-200 dark:text-stone-700" />
+                  <p className="max-w-[180px] text-xs font-medium leading-snug text-stone-400 dark:text-stone-600">
                     Agrega variantes para armar la propuesta comercial.
                   </p>
                 </div>
@@ -2296,8 +2296,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
               <div className="space-y-2">
                 {isDiscountEditorActive ? (
                   <div className="flex items-center justify-between gap-3">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200">
-                      <span className="flex h-4 w-4 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-[11px] font-medium text-stone-600 shadow-sm dark:border-stone-700 dark:bg-stone-900/70 dark:text-stone-200">
+                      <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent/30 dark:bg-brand/10 dark:text-brand-ink">
                         <TicketIcon className="h-2.5 w-2.5" />
                       </span>
                       Editando Descuento
@@ -2305,7 +2305,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                     <button
                       type="button"
                       onClick={handleApplyDiscount}
-                      className="rounded-full p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-700/70 dark:hover:text-slate-100"
+                      className="rounded-full p-1 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700 dark:text-stone-500 dark:hover:bg-stone-700/70 dark:hover:text-stone-100"
                       aria-label="Cerrar editor de descuento"
                     >
                       <XMarkIcon className="h-4 w-4" />
@@ -2315,9 +2315,9 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                   <button
                     type="button"
                     onClick={handleOpenDiscountEditor}
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 dark:hover:text-blue-300"
+                    className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-[11px] font-medium text-stone-600 transition hover:border-brand-line hover:bg-brand-surface hover:text-brand-ink dark:border-stone-700 dark:bg-stone-900/70 dark:text-stone-200 dark:hover:border-brand-accent/40 dark:hover:bg-brand/10 dark:hover:text-brand-ink"
                   >
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent/30 dark:bg-brand/10 dark:text-brand-ink">
                       <TicketIcon className="h-2.5 w-2.5" />
                     </span>
                     {payloadDiscountType ? "Editar Descuento" : "Aplicar Descuento"}
@@ -2326,7 +2326,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
 
                 {isDiscountEditorActive && (
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-10 items-center rounded-full border border-slate-200 bg-slate-50 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/70">
+                    <div className="flex h-10 items-center rounded-full border border-stone-200 bg-stone-50 p-1 shadow-sm dark:border-stone-700 dark:bg-stone-900/70">
                       {DISCOUNT_MODE_OPTIONS.map((option) => (
                         <button
                           key={option.value}
@@ -2335,8 +2335,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                           className={[
                             "flex h-8 min-w-10 items-center justify-center rounded-full px-3 text-xs font-semibold transition-all",
                             discountDraft.mode === option.value
-                              ? "bg-[#5964f2] text-white shadow-[0_8px_18px_rgba(89,100,242,0.4)]"
-                              : "text-slate-500 hover:bg-white hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100",
+                              ? "bg-[#3c3c3b] text-white shadow-[0_8px_18px_rgba(60,60,59,0.4)]"
+                              : "text-stone-500 hover:bg-white hover:text-stone-700 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100",
                           ].join(" ")}
                         >
                           {option.label}
@@ -2352,7 +2352,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                         value={discountDraft.value}
                         onChange={handleDiscountDraftValueChange}
                         placeholder={discountDraft.mode === "percent" ? "12" : "25.00"}
-                        className="h-10 w-full rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-500/20"
+                        className="h-10 w-full rounded-full border border-stone-200 bg-white px-4 text-sm font-semibold text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/15 dark:border-stone-700 dark:bg-stone-900/70 dark:text-stone-100 dark:placeholder:text-stone-500 dark:focus:border-brand-accent dark:focus:ring-brand-accent/20"
                       />
                     </div>
                   </div>
@@ -2360,40 +2360,40 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
               </div>
 
               {/* Observaciones acordeon */}
-              <div className="rounded-xl border border-slate-100 overflow-hidden dark:border-slate-700/60">
+              <div className="rounded-xl border border-stone-100 overflow-hidden dark:border-stone-700/60">
                 <button
                   type="button"
                   onClick={() => setNotesOpen((prev) => !prev)}
-                  className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                  className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition hover:bg-stone-50 dark:hover:bg-stone-800/40"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Observaciones</span>
+                    <span className="text-xs font-semibold text-stone-600 dark:text-stone-300">Observaciones</span>
                     {notes.trim().length > 0 && !notesOpen && (
-                      <span className="truncate max-w-[160px] text-[11px] text-slate-400 dark:text-slate-500">
+                      <span className="truncate max-w-[160px] text-[11px] text-stone-400 dark:text-stone-500">
                         {notes.trim()}
                       </span>
                     )}
                   </div>
                   <ChevronDownIcon
-                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${notesOpen ? "rotate-180" : ""}`}
+                    className={`h-4 w-4 shrink-0 text-stone-400 transition-transform duration-200 ${notesOpen ? "rotate-180" : ""}`}
                   />
                 </button>
                 {notesOpen && (
-                  <div className="border-t border-slate-100 px-3 pb-3 pt-2 dark:border-slate-700/60">
+                  <div className="border-t border-stone-100 px-3 pb-3 pt-2 dark:border-stone-700/60">
                     <Textarea
                       value={notes}
                       onChange={handleNotesChange}
                       rows={3}
                       placeholder="Observaciones comerciales, tiempos de entrega o condiciones."
-                      className="resize-none rounded-xl border-slate-200 bg-white text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500/15 dark:border-slate-700 dark:bg-slate-900"
+                      className="resize-none rounded-xl border-stone-200 bg-white text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-brand-accent/15 dark:border-stone-700 dark:bg-stone-900"
                     />
                   </div>
                 )}
               </div>
 
               {/* Totales */}
-              <div className="space-y-2 border-t border-dashed border-slate-100 pt-3 text-sm dark:border-slate-700/60">
-                <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+              <div className="space-y-2 border-t border-dashed border-stone-100 pt-3 text-sm dark:border-stone-700/60">
+                <div className="flex items-center justify-between text-stone-500 dark:text-stone-400">
                   <span>Subtotal</span>
                   <span className="tabular-nums">{formatMonedaPen(subtotal)}</span>
                 </div>
@@ -2403,9 +2403,9 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                     <span className="tabular-nums">-{formatMonedaPen(visibleDiscountAmount)}</span>
                   </div>
                 )}
-                <div className="flex items-center justify-between border-t border-dashed border-slate-200 pt-2 text-base font-bold text-slate-900 dark:border-slate-700 dark:text-white">
+                <div className="flex items-center justify-between border-t border-dashed border-stone-200 pt-2 text-base font-bold text-stone-900 dark:border-stone-700 dark:text-white">
                   <span>Total cotizado</span>
-                  <span className="tabular-nums text-blue-600 dark:text-blue-400">{formatMonedaPen(quoteDisplayedTotal)}</span>
+                  <span className="tabular-nums text-brand-ink dark:text-brand-ink">{formatMonedaPen(quoteDisplayedTotal)}</span>
                 </div>
               </div>
             </div>
@@ -2439,8 +2439,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
               className={[
                 "flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-base font-bold transition-all duration-200",
                 canGenerate && !submittingCotizacion
-                  ? "bg-gradient-to-r from-[#3266E4] to-indigo-600 text-white shadow-lg shadow-blue-500/25 hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl active:scale-[0.98]"
-                  : "cursor-not-allowed bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-600",
+                  ? "bg-gradient-to-r from-[#3c3c3b] to-brand-hover text-white shadow-lg shadow-brand/25 hover:from-brand hover:to-brand-hover hover:shadow-xl active:scale-[0.98]"
+                  : "cursor-not-allowed bg-stone-100 text-stone-400 dark:bg-stone-800 dark:text-stone-600",
               ].join(" ")}
             >
               {submittingCotizacion ? (
@@ -2460,27 +2460,27 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                 type="button"
                 onClick={() => router.push("/ventas/cotizacion/historial")}
                 disabled={submittingCotizacion}
-                className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/70"
+                className="rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-stone-600 transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700/70"
               >
                 Volver al historial
               </button>
             )}
             {!canGenerate && (
-              <p className="text-center text-[11px] text-slate-400 dark:text-slate-600">
+              <p className="text-center text-[11px] text-stone-400 dark:text-stone-600">
                 {generationIssues[0]}
               </p>
             )}
           </div>
 
           {/* Mobile sticky footer */}
-          <div className="sm:hidden shrink-0 rounded-t-2xl border-t border-slate-100 bg-white shadow-[0_-4px_20px_rgba(15,23,42,0.08)] dark:border-slate-700/60 dark:bg-slate-900 px-4 pb-6 pt-3">
+          <div className="sm:hidden shrink-0 rounded-t-2xl border-t border-stone-100 bg-white shadow-[0_-4px_20px_rgba(15,23,42,0.08)] dark:border-stone-700/60 dark:bg-stone-900 px-4 pb-6 pt-3">
 
             {/* Descuento mobile */}
             <div className="mb-3 space-y-2">
               {isDiscountEditorActive ? (
                 <div className="flex items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-[11px] font-medium text-stone-600 shadow-sm dark:border-stone-700 dark:bg-stone-900/70 dark:text-stone-200">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent/30 dark:bg-brand/10 dark:text-brand-ink">
                       <TicketIcon className="h-2.5 w-2.5" />
                     </span>
                     Editando Descuento
@@ -2488,7 +2488,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                   <button
                     type="button"
                     onClick={handleApplyDiscount}
-                    className="rounded-full p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-700/70 dark:hover:text-slate-100"
+                    className="rounded-full p-1 text-stone-400 transition hover:bg-stone-100 hover:text-stone-700 dark:text-stone-500 dark:hover:bg-stone-700/70 dark:hover:text-stone-100"
                     aria-label="Cerrar editor de descuento"
                   >
                     <XMarkIcon className="h-4 w-4" />
@@ -2498,9 +2498,9 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                 <button
                   type="button"
                   onClick={handleOpenDiscountEditor}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 dark:hover:text-blue-300"
+                  className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-[11px] font-medium text-stone-600 transition hover:border-brand-line hover:bg-brand-surface hover:text-brand-ink dark:border-stone-700 dark:bg-stone-900/70 dark:text-stone-200 dark:hover:border-brand-accent/40 dark:hover:bg-brand/10 dark:hover:text-brand-ink"
                 >
-                  <span className="flex h-4 w-4 items-center justify-center rounded-full border border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300">
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full border border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent/30 dark:bg-brand/10 dark:text-brand-ink">
                     <TicketIcon className="h-2.5 w-2.5" />
                   </span>
                   {payloadDiscountType ? "Editar Descuento" : "Aplicar Descuento"}
@@ -2508,7 +2508,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
               )}
               {isDiscountEditorActive && (
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 items-center rounded-full border border-slate-200 bg-slate-50 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/70">
+                  <div className="flex h-10 items-center rounded-full border border-stone-200 bg-stone-50 p-1 shadow-sm dark:border-stone-700 dark:bg-stone-900/70">
                     {DISCOUNT_MODE_OPTIONS.map((option) => (
                       <button
                         key={option.value}
@@ -2517,8 +2517,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                         className={[
                           "flex h-8 min-w-10 items-center justify-center rounded-full px-3 text-xs font-semibold transition-all",
                           discountDraft.mode === option.value
-                            ? "bg-[#5964f2] text-white shadow-[0_8px_18px_rgba(89,100,242,0.4)]"
-                            : "text-slate-500 hover:bg-white hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100",
+                            ? "bg-[#3c3c3b] text-white shadow-[0_8px_18px_rgba(60,60,59,0.4)]"
+                            : "text-stone-500 hover:bg-white hover:text-stone-700 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100",
                         ].join(" ")}
                       >
                         {option.label}
@@ -2534,7 +2534,7 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                       value={discountDraft.value}
                       onChange={handleDiscountDraftValueChange}
                       placeholder={discountDraft.mode === "percent" ? "12" : "25.00"}
-                      className="h-10 w-full rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-500/20"
+                      className="h-10 w-full rounded-full border border-stone-200 bg-white px-4 text-sm font-semibold text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/15 dark:border-stone-700 dark:bg-stone-900/70 dark:text-stone-100 dark:placeholder:text-stone-500 dark:focus:border-brand-accent dark:focus:ring-brand-accent/20"
                     />
                   </div>
                 </div>
@@ -2542,32 +2542,32 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
             </div>
 
             {/* Observaciones acordeon mobile */}
-            <div className="mb-3 rounded-xl border border-slate-100 overflow-hidden dark:border-slate-700/60">
+            <div className="mb-3 rounded-xl border border-stone-100 overflow-hidden dark:border-stone-700/60">
               <button
                 type="button"
                 onClick={() => setNotesOpen((prev) => !prev)}
-                className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition hover:bg-stone-50 dark:hover:bg-stone-800/40"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Observaciones</span>
+                  <span className="text-xs font-semibold text-stone-600 dark:text-stone-300">Observaciones</span>
                   {notes.trim().length > 0 && !notesOpen && (
-                    <span className="truncate max-w-[160px] text-[11px] text-slate-400 dark:text-slate-500">
+                    <span className="truncate max-w-[160px] text-[11px] text-stone-400 dark:text-stone-500">
                       {notes.trim()}
                     </span>
                   )}
                 </div>
                 <ChevronDownIcon
-                  className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${notesOpen ? "rotate-180" : ""}`}
+                  className={`h-4 w-4 shrink-0 text-stone-400 transition-transform duration-200 ${notesOpen ? "rotate-180" : ""}`}
                 />
               </button>
               {notesOpen && (
-                <div className="border-t border-slate-100 px-3 pb-3 pt-2 dark:border-slate-700/60">
+                <div className="border-t border-stone-100 px-3 pb-3 pt-2 dark:border-stone-700/60">
                   <Textarea
                     value={notes}
                     onChange={handleNotesChange}
                     rows={3}
                     placeholder="Observaciones comerciales, tiempos de entrega o condiciones."
-                    className="resize-none rounded-xl border-slate-200 bg-white text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500/15 dark:border-slate-700 dark:bg-slate-900"
+                    className="resize-none rounded-xl border-stone-200 bg-white text-sm shadow-sm focus-visible:ring-2 focus-visible:ring-brand-accent/15 dark:border-stone-700 dark:bg-stone-900"
                   />
                 </div>
               )}
@@ -2576,10 +2576,10 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
             {/* Totales mobile */}
             <div className="mb-3 flex items-center justify-between">
               <div className="space-y-0.5">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400">
                   Total cotizado
                 </p>
-                <p className="text-xl font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                <p className="text-xl font-bold tabular-nums text-brand-ink dark:text-brand-ink">
                   {formatMonedaPen(quoteDisplayedTotal)}
                 </p>
                 {visibleDiscountAmount > 0 && (
@@ -2589,10 +2589,10 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                 )}
               </div>
               <div className="text-right">
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[10px] text-stone-400">
                   {totalItems} item{totalItems !== 1 ? "s" : ""}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-stone-500">
                   Sub: {formatMonedaPen(subtotal)}
                 </p>
               </div>
@@ -2606,8 +2606,8 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
               className={[
                 "flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-bold transition-all duration-200",
                 canGenerate && !submittingCotizacion
-                  ? "bg-gradient-to-r from-[#3266E4] to-indigo-600 text-white shadow-lg shadow-blue-500/25 active:scale-[0.98]"
-                  : "cursor-not-allowed bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-600",
+                  ? "bg-gradient-to-r from-[#3c3c3b] to-brand-hover text-white shadow-lg shadow-brand/25 active:scale-[0.98]"
+                  : "cursor-not-allowed bg-stone-100 text-stone-400 dark:bg-stone-800 dark:text-stone-600",
               ].join(" ")}
             >
               {submittingCotizacion ? (
@@ -2627,13 +2627,13 @@ export function CotizacionPage({ cotizacionId }: CotizacionPageProps) {
                 type="button"
                 onClick={() => router.push("/ventas/cotizacion/historial")}
                 disabled={submittingCotizacion}
-                className="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                className="mt-2 w-full rounded-2xl border border-stone-200 bg-white px-4 py-2.5 text-sm font-semibold text-stone-600 transition hover:bg-stone-50 disabled:opacity-60 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
               >
                 Volver al historial
               </button>
             )}
             {!canGenerate && (
-              <p className="mt-1.5 text-center text-[11px] text-slate-400">
+              <p className="mt-1.5 text-center text-[11px] text-stone-400">
                 {generationIssues[0]}
               </p>
             )}

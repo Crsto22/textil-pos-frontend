@@ -12,8 +12,8 @@ import {
   ExclamationCircleIcon,
   ClockIcon,
   FolderIcon,
-} from "@heroicons/react/24/outline"
-import { CheckCircleIcon as CheckCircleIconSolid } from "@heroicons/react/24/solid"
+} from "@/components/icons/heroicons"
+import { CheckCircleIcon as CheckCircleIconSolid } from "@/components/icons/heroicons-solid"
 
 import {
   ProductDonutChart,
@@ -52,15 +52,15 @@ function SectionCard({
   children: React.ReactNode
 }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+    <section className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
       <div className="mb-4 flex items-center gap-2.5">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800">
-          <Icon className="h-4 w-4 text-slate-600 dark:text-slate-300" />
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-stone-100 dark:bg-stone-800">
+          <Icon className="h-4 w-4 text-stone-600 dark:text-stone-300" />
         </div>
         <div>
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{title}</h2>
+          <h2 className="text-sm font-semibold text-stone-900 dark:text-white">{title}</h2>
           {subtitle ? (
-            <p className="text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>
+            <p className="text-xs text-stone-500 dark:text-stone-400">{subtitle}</p>
           ) : null}
         </div>
       </div>
@@ -79,10 +79,10 @@ function MetricRow({
   mono?: boolean
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-0 dark:border-slate-800">
-      <span className="text-xs text-slate-500 dark:text-slate-400">{label}</span>
+    <div className="flex items-center justify-between gap-3 border-b border-stone-100 py-2 last:border-0 dark:border-stone-800">
+      <span className="text-xs text-stone-500 dark:text-stone-400">{label}</span>
       <span
-        className={`text-xs font-semibold text-slate-900 dark:text-white ${mono ? "font-mono" : ""}`}
+        className={`text-xs font-semibold text-stone-900 dark:text-white ${mono ? "font-mono" : ""}`}
       >
         {value}
       </span>
@@ -92,14 +92,14 @@ function MetricRow({
 
 function ProgressBar({
   percent,
-  colorClass = "bg-blue-500",
+  colorClass = "bg-brand",
 }: {
   percent: number
   colorClass?: string
 }) {
   const clamped = Math.min(100, Math.max(0, percent))
   return (
-    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+    <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800">
       <div className={`h-full rounded-full ${colorClass}`} style={{ width: `${clamped}%` }} />
     </div>
   )
@@ -126,7 +126,7 @@ function AlertaBadge({ alerta }: { alerta: DashboardSistemaAlerta }) {
         >
           {alerta.componente}
         </p>
-        <p className="truncate text-xs text-slate-600 dark:text-slate-400">{alerta.mensaje}</p>
+        <p className="truncate text-xs text-stone-600 dark:text-stone-400">{alerta.mensaje}</p>
       </div>
     </div>
   )
@@ -160,17 +160,17 @@ export function SistemaDashboardContent({ data }: { data: DashboardSistemaData }
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Banner */}
-      <div className="flex items-center gap-2 rounded-2xl border border-violet-200 bg-violet-50 px-4 py-3 dark:border-violet-500/30 dark:bg-violet-500/10">
-        <ServerIcon className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400" />
+      <div className="flex items-center gap-2 rounded-2xl border border-brand-line bg-brand-surface px-4 py-3 dark:border-brand-accent/30 dark:bg-brand/10">
+        <ServerIcon className="h-4 w-4 shrink-0 text-brand-ink dark:text-brand-ink" />
         <div className="min-w-0 flex-1">
-          <span className="text-xs font-semibold text-violet-700 dark:text-violet-300">
+          <span className="text-xs font-semibold text-brand-ink dark:text-brand-ink">
             Dashboard Sistema — {data.runtime.applicationName}
           </span>
-          <span className="ml-2 text-xs text-slate-500 dark:text-slate-400">
+          <span className="ml-2 text-xs text-stone-500 dark:text-stone-400">
             Generado {formatDate(data.generadoEn)}
           </span>
         </div>
-        <span className="shrink-0 rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-semibold text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
+        <span className="shrink-0 rounded-full bg-brand-surface px-2.5 py-0.5 text-xs font-semibold text-brand-ink dark:bg-brand/20 dark:text-brand-ink">
           Java {data.runtime.javaVersion}
         </span>
       </div>
@@ -203,8 +203,8 @@ export function SistemaDashboardContent({ data }: { data: DashboardSistemaData }
           <MetricRow label="Memoria maxima" value={data.runtime.memoryMaxLegible} />
           <div className="pt-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-500 dark:text-slate-400">Uso de memoria</span>
-              <span className="text-xs font-semibold text-slate-900 dark:text-white">
+              <span className="text-xs text-stone-500 dark:text-stone-400">Uso de memoria</span>
+              <span className="text-xs font-semibold text-stone-900 dark:text-white">
                 {memPercent.toFixed(1)}%
               </span>
             </div>
@@ -215,7 +215,7 @@ export function SistemaDashboardContent({ data }: { data: DashboardSistemaData }
                   ? "bg-rose-500"
                   : memPercent > 60
                     ? "bg-amber-500"
-                    : "bg-blue-500"
+                    : "bg-brand"
               }
             />
           </div>
@@ -227,8 +227,8 @@ export function SistemaDashboardContent({ data }: { data: DashboardSistemaData }
           <MetricRow label="Libre" value={data.disk.freeLegible} />
           <div className="pt-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-slate-500 dark:text-slate-400">Espacio usado</span>
-              <span className="text-xs font-semibold text-slate-900 dark:text-white">
+              <span className="text-xs text-stone-500 dark:text-stone-400">Espacio usado</span>
+              <span className="text-xs font-semibold text-stone-900 dark:text-white">
                 {diskUsedPercent.toFixed(1)}%
               </span>
             </div>
@@ -275,19 +275,19 @@ export function SistemaDashboardContent({ data }: { data: DashboardSistemaData }
             emptyMessage="Sin jobs SUNAT registrados."
           />
           {data.sunat.ultimoJob ? (
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/60">
-              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+            <div className="mt-4 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/60">
+              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-400">
                 Ultimo job
               </p>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
                   {data.sunat.ultimoJob.estado}
                 </span>
-                <span className="text-xs text-slate-600 dark:text-slate-400">
+                <span className="text-xs text-stone-600 dark:text-stone-400">
                   {data.sunat.ultimoJob.tipoDocumento}
                 </span>
               </div>
-              <div className="mt-1 flex items-center gap-1 text-xs text-slate-400">
+              <div className="mt-1 flex items-center gap-1 text-xs text-stone-400">
                 <ClockIcon className="h-3 w-3" />
                 {formatDate(data.sunat.ultimoJob.fechaActualizacion)}
               </div>
@@ -315,11 +315,11 @@ export function SistemaDashboardContent({ data }: { data: DashboardSistemaData }
                 >
                   {sunatService.estado}
                 </span>
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                <span className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
                   {sunatService.ambiente}
                 </span>
                 {sunatService.httpStatus > 0 ? (
-                  <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+                  <span className="rounded-full bg-brand-surface px-2.5 py-1 text-xs font-semibold text-brand-ink dark:bg-brand/10 dark:text-brand-ink">
                     HTTP {sunatService.httpStatus}
                   </span>
                 ) : null}
@@ -328,18 +328,18 @@ export function SistemaDashboardContent({ data }: { data: DashboardSistemaData }
               <MetricRow label="Verificado en" value={formatDate(sunatService.verificadoEn)} />
               <MetricRow label="Endpoint" value={sunatService.endpoint || "-"} mono />
               {sunatService.mensaje ? (
-                <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/60">
-                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                <div className="mt-4 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/60">
+                  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-400">
                     Mensaje del servicio
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                  <p className="text-xs text-stone-600 dark:text-stone-400">
                     {sunatService.mensaje}
                   </p>
                 </div>
               ) : null}
             </>
           ) : (
-            <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+            <div className="rounded-xl border border-dashed border-stone-200 bg-stone-50 px-4 py-6 text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
               No hay informacion del servicio SUNAT disponible.
             </div>
           )}

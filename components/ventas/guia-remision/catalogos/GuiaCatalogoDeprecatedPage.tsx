@@ -25,13 +25,13 @@ export function GuiaCatalogoDeprecatedPage({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/ventas/guia-remision/nueva"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white transition-colors hover:bg-brand"
             >
               Ir a nueva guia
             </Link>
             <Link
               href="/ventas/guia-remision"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 px-4 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-stone-300 px-4 text-xs font-semibold text-stone-700 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
             >
               Volver al listado
             </Link>

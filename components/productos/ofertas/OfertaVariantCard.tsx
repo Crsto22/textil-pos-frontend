@@ -8,7 +8,7 @@ import {
   CheckIcon,
   CubeIcon,
   MapPinIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { formatMonedaPen } from "@/components/productos/productos.utils"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -81,7 +81,7 @@ export function OfertaVariantCard({
         onSelect ? "cursor-pointer outline-none" : "cursor-default",
         selected
           ? "border-amber-400 bg-amber-50/40 shadow-[0_0_0_1px_rgba(245,158,11,0.14),0_24px_46px_-34px_rgba(245,158,11,0.24)] dark:border-amber-500/40 dark:bg-amber-500/8"
-          : "border-slate-200 dark:border-neutral-800",
+          : "border-stone-200 dark:border-neutral-800",
         onSelect &&
           "focus-visible:border-amber-400 focus-visible:ring-2 focus-visible:ring-amber-200 dark:focus-visible:ring-amber-500/20"
       )}
@@ -110,17 +110,17 @@ export function OfertaVariantCard({
             onClick={(event) => event.stopPropagation()}
             onKeyDown={(event) => event.stopPropagation()}
             aria-label={`Seleccionar oferta de ${productoNombre}`}
-            className="mt-0.5 size-5 rounded-md border-slate-300 data-[state=checked]:border-amber-500"
+            className="mt-0.5 size-5 rounded-md border-stone-300 data-[state=checked]:border-amber-500"
           />
         ) : (
-          <span className="flex h-5 w-5 items-center justify-center text-slate-300 dark:text-neutral-600">
+          <span className="flex h-5 w-5 items-center justify-center text-stone-300 dark:text-neutral-600">
             <CheckIcon className="h-4 w-4" />
           </span>
         )}
       </div>
 
       <div className="mt-4 flex items-start gap-4">
-        <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[20px] border border-slate-200 bg-white text-slate-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-500">
+        <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[20px] border border-stone-200 bg-white text-stone-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-500">
           {shouldRenderImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -136,22 +136,22 @@ export function OfertaVariantCard({
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 text-lg font-black leading-tight text-slate-950 dark:text-neutral-50 sm:text-xl">
+          <p className="line-clamp-2 text-lg font-black leading-tight text-stone-950 dark:text-neutral-50 sm:text-xl">
             {productoNombre}
           </p>
-          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-400 dark:text-neutral-500 sm:text-sm">
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-stone-400 dark:text-neutral-500 sm:text-sm">
             <MapPinIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{locationLabel || "Sin sucursal"}</span>
           </p>
 
           <div className="mt-3 flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-700 dark:bg-neutral-900 dark:text-neutral-200">
+            <span className="rounded-full bg-stone-100 px-2 py-1 text-[10px] font-semibold text-stone-700 dark:bg-neutral-900 dark:text-neutral-200">
               SKU {sku || "Sin SKU"}
             </span>
-            <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-700 dark:bg-neutral-900 dark:text-neutral-200">
+            <span className="rounded-full bg-stone-100 px-2 py-1 text-[10px] font-semibold text-stone-700 dark:bg-neutral-900 dark:text-neutral-200">
               Talla {tallaNombre}
             </span>
-            <span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-700 dark:bg-neutral-900 dark:text-neutral-200">
+            <span className="rounded-full bg-stone-100 px-2 py-1 text-[10px] font-semibold text-stone-700 dark:bg-neutral-900 dark:text-neutral-200">
               {colorNombre}
             </span>
           </div>
@@ -159,17 +159,17 @@ export function OfertaVariantCard({
       </div>
 
       <div className="mt-6">
-        <p className="text-[10px] font-black uppercase tracking-[0.14em] text-slate-400 dark:text-neutral-500">
+        <p className="text-[10px] font-black uppercase tracking-[0.14em] text-stone-400 dark:text-neutral-500">
           Precio de venta
         </p>
         <div className="mt-2.5 flex items-end justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-end gap-2">
-              <span className="text-lg font-semibold leading-none text-slate-950 dark:text-neutral-50 sm:text-xl">
+              <span className="text-lg font-semibold leading-none text-stone-950 dark:text-neutral-50 sm:text-xl">
                 {hasOfferPrice ? formatMonedaPen(precioOferta) : formatMonedaPen(precio)}
               </span>
               {hasOfferPrice && (
-                <span className="pb-0.5 text-xs font-semibold text-slate-300 line-through dark:text-neutral-600 sm:text-sm">
+                <span className="pb-0.5 text-xs font-semibold text-stone-300 line-through dark:text-neutral-600 sm:text-sm">
                   {formatMonedaPen(precio)}
                 </span>
               )}
@@ -187,12 +187,12 @@ export function OfertaVariantCard({
 
       {startLabel && endLabel ? (
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] items-center gap-2 text-[11px] font-bold sm:text-xs">
-          <div className="flex min-w-0 items-center gap-2 text-slate-400 dark:text-neutral-500">
+          <div className="flex min-w-0 items-center gap-2 text-stone-400 dark:text-neutral-500">
             <CalendarDaysIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{startLabel}</span>
           </div>
 
-          <div className="h-px w-full bg-slate-200 dark:bg-neutral-800" />
+          <div className="h-px w-full bg-stone-200 dark:bg-neutral-800" />
 
           <div className="flex min-w-0 items-center justify-end gap-2 text-amber-600 dark:text-amber-300">
             <CalendarDaysIcon className="h-3.5 w-3.5 shrink-0" />
@@ -200,7 +200,7 @@ export function OfertaVariantCard({
           </div>
         </div>
       ) : (
-        <div className="mt-6 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-500 dark:bg-neutral-900 dark:text-neutral-300">
+        <div className="mt-6 rounded-2xl bg-stone-50 px-4 py-3 text-sm font-semibold text-stone-500 dark:bg-neutral-900 dark:text-neutral-300">
           {vigenciaLabel}
         </div>
       )}

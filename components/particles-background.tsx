@@ -53,10 +53,10 @@ export function ParticlesBackground() {
       },
       particles: {
         color: {
-          value: theme === "dark" ? "#818cf8" : "#6366f1",
+          value: theme === "dark" ? "#eee9e2" : "#3c3c3b",
         },
         links: {
-          color: theme === "dark" ? "#818cf8" : "#6366f1",
+          color: theme === "dark" ? "#eee9e2" : "#3c3c3b",
           distance: 150,
           enable: true,
           opacity: 0.3,

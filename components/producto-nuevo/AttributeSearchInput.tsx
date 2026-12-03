@@ -1,6 +1,6 @@
 "use client"
 
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline"
+import { MagnifyingGlassIcon } from "@/components/icons/heroicons"
 
 interface AttributeSearchInputProps {
   placeholder: string
@@ -21,7 +21,7 @@ export function AttributeSearchInput({
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-full rounded-xl border bg-background py-2 pl-10 pr-3 text-sm outline-none transition-colors focus:border-blue-400 focus:ring-2 focus:ring-blue-400/20"
+        className="h-10 w-full rounded-xl border bg-background py-2 pl-10 pr-3 text-sm outline-none transition-colors focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
       />
     </div>
   )

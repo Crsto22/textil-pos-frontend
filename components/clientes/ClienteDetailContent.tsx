@@ -5,7 +5,7 @@ import {
     PhoneIcon,
     ShoppingBagIcon,
     UserIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/lib/auth/auth-context"
@@ -140,7 +140,7 @@ export function ClienteDetailContent({
                         }}
                         className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted aria-disabled:pointer-events-none aria-disabled:opacity-50"
                     >
-                        <EnvelopeIcon className="h-4 w-4 text-blue-500" />
+                        <EnvelopeIcon className="h-4 w-4 text-brand-ink" />
                         Correo
                     </a>
                 </div>

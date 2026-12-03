@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRightEndOnRectangleIcon, ArrowRightStartOnRectangleIcon, NoSymbolIcon, PencilSquareIcon } from "@heroicons/react/24/outline"
+import { ArrowRightEndOnRectangleIcon, ArrowRightStartOnRectangleIcon, NoSymbolIcon, PencilSquareIcon } from "@/components/icons/heroicons"
 import { toast } from "sonner"
 import { asistenciaMutation } from "@/lib/hooks/useAsistenciaData"
 import { useAsistenciaOptions } from "@/lib/hooks/useAsistenciaOptions"
@@ -66,7 +66,7 @@ function MarcacionManualDialogForm({ open, onOpenChange, onSaved, defaults }: {
   const TypeIcon = type === "ENTRADA" ? ArrowRightEndOnRectangleIcon : ArrowRightStartOnRectangleIcon
   return <Dialog open={open} onOpenChange={(value) => !saving && onOpenChange(value)}>
     <DialogContent className="sm:max-w-lg">
-      <DialogHeader><DialogTitle className="flex items-center gap-2"><PencilSquareIcon className="h-5 w-5 text-blue-600" />Nueva marcacion manual</DialogTitle><DialogDescription>Completa una entrada o salida olvidada. El registro quedara auditado.</DialogDescription></DialogHeader>
+      <DialogHeader><DialogTitle className="flex items-center gap-2"><PencilSquareIcon className="h-5 w-5 text-brand-ink" />Nueva marcacion manual</DialogTitle><DialogDescription>Completa una entrada o salida olvidada. El registro quedara auditado.</DialogDescription></DialogHeader>
       <div className="grid gap-4 py-2">
         <Field label="Trabajador"><Combobox value={worker} options={workers.options} searchValue={workers.search} onSearchValueChange={workers.setSearch} onValueChange={setWorker} placeholder="Seleccionar trabajador" loading={workers.loading} disabled={Boolean(defaults?.idTrabajador)} /></Field>
         <Field label="Sucursal"><Combobox value={branch} options={sucursalOptions} searchValue={searchSucursal} onSearchValueChange={setSearchSucursal} onValueChange={setBranch} placeholder="Seleccionar sucursal" loading={loadingSucursales} /></Field>

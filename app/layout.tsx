@@ -6,6 +6,21 @@ import { AuthProvider } from "@/lib/auth/auth-context";
 import { CompanyProvider } from "@/lib/company/company-context";
 import { Toaster } from "sonner";
 
+const onest = localFont({
+  src: "../public/font/Onest-Variable.woff2",
+  variable: "--font-onest",
+  weight: "100 900",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: "../public/font/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
+});
+
+// Se conserva solo para el subtitulo "TIENDA DE ROPA" del logo.
 const soraLight = localFont({
   src: "../public/font/Sora-Light.ttf",
   variable: "--font-sora-light",
@@ -70,7 +85,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${soraLight.variable} ${kiments.variable} antialiased`}>
+      <body className={`${onest.variable} ${geistMono.variable} ${soraLight.variable} ${kiments.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

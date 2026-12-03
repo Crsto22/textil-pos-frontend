@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { BriefcaseIcon, PencilSquareIcon, TrashIcon, UsersIcon } from "@heroicons/react/24/outline";
+import { BriefcaseIcon, PencilSquareIcon, TrashIcon, UsersIcon } from "@/components/icons/heroicons";
 import { toast } from "sonner";
 import {
   DesactivarTrabajadorDialog,
@@ -192,7 +192,7 @@ export default function TrabajadoresPage() {
                     <Td>{worker.codigoZkteco}</Td>
                     <Td>
                       <div className="flex min-w-[220px] items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-surface text-xs font-bold text-brand-ink dark:bg-brand/15 dark:text-brand-ink">
                           {initials(worker.nombres, worker.apellidos)}
                         </span>
                         <span className="font-medium">
@@ -214,7 +214,7 @@ export default function TrabajadoresPage() {
                     <Td>{worker.cargo ?? <span className="text-muted-foreground">Sin cargo</span>}</Td>
                     <Td>
                       {worker.rotativo ? (
-                        <span className="font-medium text-blue-600 dark:text-blue-300">
+                        <span className="font-medium text-brand-ink dark:text-brand-ink">
                           Rotativo
                         </span>
                       ) : (
@@ -227,7 +227,7 @@ export default function TrabajadoresPage() {
                     <Td center>
                       <button
                         type="button"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-blue-600 hover:bg-blue-50"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-brand-ink hover:bg-brand-surface"
                         title="Editar trabajador"
                         onClick={() => openEdit(worker)}
                       >
@@ -261,7 +261,7 @@ export default function TrabajadoresPage() {
       <TabsContent value="cargos" className="space-y-6">
         <div className="grid gap-3 md:grid-cols-2"><SearchInput value={cargoSearch} onChange={setCargoSearch} placeholder="Buscar cargo..." /><EstadoFilter value={cargoStatus} onChange={(value) => { setCargoStatus(value); setCargoPage(0); }} /></div>
         {cargos.error ? <p className="text-sm text-red-500">{cargos.error}</p> : null}
-        <div className="overflow-hidden rounded-xl border bg-card"><div className="overflow-x-auto"><table className="w-full min-w-[620px] text-sm"><thead><tr className="border-b bg-muted/50"><Th>Cargo</Th><Th>Estado</Th><Th center>Acciones</Th></tr></thead><tbody>{cargos.loading || cargos.content.length === 0 ? <TableMessage loading={cargos.loading} empty="No se encontraron cargos" colSpan={3} /> : cargos.content.map((cargo) => <tr key={cargo.idCargo} className="border-b last:border-0 hover:bg-muted/30"><Td><div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300"><BriefcaseIcon className="h-5 w-5" /></span><span className="font-medium">{cargo.nombre}</span></div></Td><Td><StatusBadge status={cargo.estado} /></Td><Td center><button type="button" className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-blue-600 hover:bg-blue-50" title="Editar cargo" onClick={() => openCargoEdit(cargo)}><PencilSquareIcon className="h-4 w-4" /></button><button type="button" className={`inline-flex h-8 items-center justify-center rounded-lg px-2 text-xs font-medium ${cargo.estado === "ACTIVO" ? "text-red-600 hover:bg-red-50" : "text-emerald-600 hover:bg-emerald-50"}`} onClick={() => setCargoStateTarget(cargo)}>{cargo.estado === "ACTIVO" ? "Desactivar" : "Activar"}</button></Td></tr>)}</tbody></table></div></div>
+        <div className="overflow-hidden rounded-xl border bg-card"><div className="overflow-x-auto"><table className="w-full min-w-[620px] text-sm"><thead><tr className="border-b bg-muted/50"><Th>Cargo</Th><Th>Estado</Th><Th center>Acciones</Th></tr></thead><tbody>{cargos.loading || cargos.content.length === 0 ? <TableMessage loading={cargos.loading} empty="No se encontraron cargos" colSpan={3} /> : cargos.content.map((cargo) => <tr key={cargo.idCargo} className="border-b last:border-0 hover:bg-muted/30"><Td><div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink"><BriefcaseIcon className="h-5 w-5" /></span><span className="font-medium">{cargo.nombre}</span></div></Td><Td><StatusBadge status={cargo.estado} /></Td><Td center><button type="button" className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-brand-ink hover:bg-brand-surface" title="Editar cargo" onClick={() => openCargoEdit(cargo)}><PencilSquareIcon className="h-4 w-4" /></button><button type="button" className={`inline-flex h-8 items-center justify-center rounded-lg px-2 text-xs font-medium ${cargo.estado === "ACTIVO" ? "text-red-600 hover:bg-red-50" : "text-emerald-600 hover:bg-emerald-50"}`} onClick={() => setCargoStateTarget(cargo)}>{cargo.estado === "ACTIVO" ? "Desactivar" : "Activar"}</button></Td></tr>)}</tbody></table></div></div>
         <PaginationResponsive totalElements={cargos.totalElements} totalPages={cargos.totalPages} page={cargoPage} onPageChange={setCargoPage} itemLabel="cargos" />
       </TabsContent>
       <TrabajadorDialog

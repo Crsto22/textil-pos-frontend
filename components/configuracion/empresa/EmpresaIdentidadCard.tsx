@@ -6,7 +6,7 @@ import {
     Calendar,
     CheckCircle2,
     FileText,
-} from "lucide-react"
+} from "@/components/icons/lucide"
 
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -89,8 +89,8 @@ function EmpresaIdentidadCardComponent({
             <CardHeader>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-950/40">
-                            <BadgeCheck className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/40">
+                            <BadgeCheck className="h-3.5 w-3.5 text-brand-ink dark:text-brand-ink" />
                         </div>
                         <div>
                             <CardTitle className="text-sm">

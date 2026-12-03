@@ -5,7 +5,7 @@ import {
     CheckCircle2,
     MapPin,
     MapPinned,
-} from "lucide-react"
+} from "@/components/icons/lucide"
 
 import { EmpresaUbigeoFields } from "@/components/configuracion/empresa/EmpresaUbigeoFields"
 import {

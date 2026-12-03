@@ -4,7 +4,7 @@ import {
     ArrowUpTrayIcon,
     PhotoIcon,
     TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import {
     useCallback,
     useEffect,
@@ -150,36 +150,36 @@ export function ProfilePhotoPickerDialog({
 
     return (
         <Dialog open={open} onOpenChange={handleDialogOpenChange}>
-            <DialogContent className="max-w-[calc(100vw-1.5rem)] overflow-hidden border border-slate-200 bg-transparent p-0 shadow-2xl sm:max-w-4xl dark:border-slate-800">
-                <div className="relative bg-white p-6 dark:bg-slate-950 sm:p-8">
+            <DialogContent className="max-w-[calc(100vw-1.5rem)] overflow-hidden border border-stone-200 bg-transparent p-0 shadow-2xl sm:max-w-4xl dark:border-stone-800">
+                <div className="relative bg-white p-6 dark:bg-stone-950 sm:p-8">
                     <DialogHeader className="pr-10 text-left">
-                        <DialogTitle className="text-3xl font-black tracking-tight text-slate-950 dark:text-white">
+                        <DialogTitle className="text-3xl font-black tracking-tight text-stone-950 dark:text-white">
                             Personalizacion
                         </DialogTitle>
-                        <DialogDescription className="text-sm text-slate-500 dark:text-slate-300">
+                        <DialogDescription className="text-sm text-stone-500 dark:text-stone-300">
                             Sube tu foto de perfil.
                         </DialogDescription>
                     </DialogHeader>
 
                     <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:gap-8">
                         <div className="lg:w-56 lg:shrink-0">
-                            <div className="rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/85">
-                                <p className="text-xs font-bold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
+                            <div className="rounded-3xl border border-stone-200 bg-white/90 p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/85">
+                                <p className="text-xs font-bold uppercase tracking-[0.22em] text-stone-400 dark:text-stone-500">
                                     Vista previa
                                 </p>
                                 <div className="mt-4 flex justify-center">
-                                    <div className="rounded-[28px] bg-white p-2 shadow-lg ring-1 ring-slate-200 dark:bg-slate-950 dark:ring-slate-700">
+                                    <div className="rounded-[28px] bg-white p-2 shadow-lg ring-1 ring-stone-200 dark:bg-stone-950 dark:ring-stone-700">
                                         <UserAvatar
                                             nombre={nombre}
                                             apellido={apellido}
                                             fotoPerfilUrl={activePreviewUrl}
-                                            className="h-24 w-24 border border-slate-100 shadow-inner"
-                                            fallbackClassName="bg-linear-to-br from-indigo-500 to-blue-600 text-white"
+                                            className="h-24 w-24 border border-stone-100 shadow-inner"
+                                            fallbackClassName="bg-linear-to-br from-brand to-brand-hover text-white"
                                             textClassName="text-2xl font-bold"
                                         />
                                     </div>
                                 </div>
-                                <p className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+                                <p className="mt-4 text-center text-xs text-stone-500 dark:text-stone-400">
                                     {hasPendingSelection
                                         ? "Asi se vera tu perfil al guardar."
                                         : "Tu imagen actual se muestra aqui."}
@@ -188,7 +188,7 @@ export function ProfilePhotoPickerDialog({
                         </div>
 
                         <div className="min-w-0 flex-1 space-y-6">
-                            <div className="rounded-3xl border border-dashed border-slate-300 bg-white/80 p-6 dark:border-slate-700 dark:bg-slate-900/75">
+                            <div className="rounded-3xl border border-dashed border-stone-300 bg-white/80 p-6 dark:border-stone-700 dark:bg-stone-900/75">
                                 <input
                                     ref={fileInputRef}
                                     type="file"
@@ -198,19 +198,19 @@ export function ProfilePhotoPickerDialog({
                                 />
 
                                 <div className="flex flex-col items-center text-center">
-                                    <div className="rounded-2xl bg-slate-100 p-3 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                                    <div className="rounded-2xl bg-stone-100 p-3 text-stone-600 dark:bg-stone-800 dark:text-stone-300">
                                         <ArrowUpTrayIcon className="h-6 w-6" />
                                     </div>
-                                    <p className="mt-4 text-lg font-semibold text-slate-950 dark:text-white">
+                                    <p className="mt-4 text-lg font-semibold text-stone-950 dark:text-white">
                                         Explorar archivos
                                     </p>
-                                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                                    <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
                                         PNG, JPG o WEBP hasta{" "}
                                         {Math.round(PROFILE_PHOTO_MAX_BYTES / (1024 * 1024))}
                                         MB
                                     </p>
                                     {selectedProfilePhoto && (
-                                        <p className="mt-3 truncate text-sm font-medium text-indigo-600">
+                                        <p className="mt-3 truncate text-sm font-medium text-brand-ink">
                                             {selectedProfilePhoto.file.name}
                                         </p>
                                     )}
@@ -229,7 +229,7 @@ export function ProfilePhotoPickerDialog({
                                 </div>
                             </div>
 
-                            <div className="flex flex-col gap-3 border-t border-slate-200 pt-4 dark:border-slate-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                            <div className="flex flex-col gap-3 border-t border-stone-200 pt-4 dark:border-stone-700 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                                 <div className="flex flex-wrap gap-2">
                                     {hasPendingSelection && (
                                         <Button
@@ -273,7 +273,7 @@ export function ProfilePhotoPickerDialog({
                                             isUploading ||
                                             isDeleting
                                         }
-                                        className="bg-slate-950 text-white hover:bg-slate-800"
+                                        className="bg-stone-950 text-white hover:bg-stone-800"
                                     >
                                         {isUploading ? "Guardando..." : "Guardar foto"}
                                     </Button>

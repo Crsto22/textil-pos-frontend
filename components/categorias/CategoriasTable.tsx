@@ -3,7 +3,7 @@ import {
   PencilSquareIcon,
   RectangleStackIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { CategoriasTableSkeleton } from "@/components/categorias/CategoriasTableSkeleton"
 import { formatFechaRegistro } from "@/components/categorias/categorias.utils"
@@ -39,8 +39,8 @@ function CategoriasTableComponent({
         {categorias.map((categoria) => (
           <article key={categoria.idCategoria} className="rounded-xl border bg-card px-4 py-3">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30">
-                <RectangleStackIcon className="h-4 w-4 text-blue-600" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/30">
+                <RectangleStackIcon className="h-4 w-4 text-brand-ink" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold text-sm">{categoria.nombreCategoria}</p>
@@ -88,8 +88,8 @@ function CategoriasTableComponent({
                   <td className="px-4 py-3 font-semibold text-muted-foreground">{categoria.idCategoria}</td>
                   <td className="px-4 py-3">
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30">
-                        <RectangleStackIcon className="h-4 w-4 text-blue-600" />
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/30">
+                        <RectangleStackIcon className="h-4 w-4 text-brand-ink" />
                       </div>
                       <div className="min-w-0">
                         <span className="block truncate font-medium">{categoria.nombreCategoria}</span>

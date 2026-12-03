@@ -6,7 +6,7 @@ import {
   BanknotesIcon,
   CreditCardIcon,
   DevicePhoneMobileIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import type { ReactNode } from "react"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -57,10 +57,10 @@ const METHOD_STYLES: Record<string, MethodStyle> = {
   YAPE: {
     label: "Yape",
     description: "Pago con QR o numero",
-    color: "text-fuchsia-600 dark:text-fuchsia-400",
-    activeRing: "ring-2 ring-fuchsia-500",
-    activeBg: "bg-fuchsia-50 dark:bg-fuchsia-900/20 border-fuchsia-300 dark:border-fuchsia-600",
-    iconWrap: "border-transparent bg-transparent text-fuchsia-600 dark:text-fuchsia-300",
+    color: "text-brand-ink dark:text-brand-ink",
+    activeRing: "ring-2 ring-brand-accent",
+    activeBg: "bg-brand-surface dark:bg-brand-surface/20 border-brand-line dark:border-brand-accent",
+    iconWrap: "border-transparent bg-transparent text-brand-ink dark:text-brand-ink",
     icon: <DevicePhoneMobileIcon className="h-5 w-5" />,
     logoSrc: "/img/yape-app-seeklogo.png",
     logoAlt: "Logo de Yape",
@@ -68,10 +68,10 @@ const METHOD_STYLES: Record<string, MethodStyle> = {
   PLIN: {
     label: "Plin",
     description: "Transferencia rapida",
-    color: "text-cyan-600 dark:text-cyan-400",
-    activeRing: "ring-2 ring-cyan-500",
-    activeBg: "bg-cyan-50 dark:bg-cyan-900/20 border-cyan-300 dark:border-cyan-600",
-    iconWrap: "border-transparent bg-transparent text-cyan-600 dark:text-cyan-300",
+    color: "text-brand-ink dark:text-brand-ink",
+    activeRing: "ring-2 ring-brand-accent",
+    activeBg: "bg-brand-surface dark:bg-brand-surface/20 border-brand-line dark:border-brand-accent",
+    iconWrap: "border-transparent bg-transparent text-brand-ink dark:text-brand-ink",
     icon: <DevicePhoneMobileIcon className="h-5 w-5" />,
     logoSrc: "/img/plin-seeklogo.png",
     logoAlt: "Logo de Plin",
@@ -79,11 +79,11 @@ const METHOD_STYLES: Record<string, MethodStyle> = {
   TRANSFERENCIA: {
     label: "Transferencia",
     description: "Bancos nacionales",
-    color: "text-slate-600 dark:text-slate-300",
-    activeRing: "ring-2 ring-indigo-500",
-    activeBg: "bg-indigo-50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-500/70",
+    color: "text-stone-600 dark:text-stone-300",
+    activeRing: "ring-2 ring-brand-accent",
+    activeBg: "bg-brand-surface dark:bg-brand-surface/20 border-brand-line dark:border-brand-accent/70",
     iconWrap:
-      "border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-600 dark:bg-slate-700/70 dark:text-slate-200",
+      "border-stone-200 bg-stone-100 text-stone-600 dark:border-stone-600 dark:bg-stone-700/70 dark:text-stone-200",
     icon: <ArrowsRightLeftIcon className="h-5 w-5" />,
   },
   TARJETA: {
@@ -101,11 +101,11 @@ const METHOD_STYLES: Record<string, MethodStyle> = {
 const DEFAULT_STYLE: MethodStyle = {
   label: "Otro",
   description: "Metodo de pago disponible",
-  color: "text-slate-600 dark:text-slate-400",
-  activeRing: "ring-2 ring-slate-500",
-  activeBg: "bg-slate-50 dark:bg-slate-900/20 border-slate-300 dark:border-slate-600",
+  color: "text-stone-600 dark:text-stone-400",
+  activeRing: "ring-2 ring-stone-500",
+  activeBg: "bg-stone-50 dark:bg-stone-900/20 border-stone-300 dark:border-stone-600",
   iconWrap:
-    "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300",
+    "border-stone-200 bg-stone-50 text-stone-600 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300",
   icon: <CreditCardIcon className="h-5 w-5" />,
 }
 
@@ -133,7 +133,7 @@ export default function PaymentMethod({
         {[1, 2, 3, 4].map((index) => (
           <div
             key={index}
-            className="min-h-[88px] rounded-[24px] border border-slate-200 bg-slate-50 animate-pulse dark:border-slate-700 dark:bg-slate-800/70"
+            className="min-h-[88px] rounded-[24px] border border-stone-200 bg-stone-50 animate-pulse dark:border-stone-700 dark:bg-stone-800/70"
           />
         ))}
       </div>
@@ -142,7 +142,7 @@ export default function PaymentMethod({
         {[1, 2, 3, 4].map((index) => (
           <div
             key={index}
-            className="h-16 rounded-xl border border-slate-200 bg-slate-50 animate-pulse dark:border-slate-700 dark:bg-slate-800"
+            className="h-16 rounded-xl border border-stone-200 bg-stone-50 animate-pulse dark:border-stone-700 dark:bg-stone-800"
           />
         ))}
       </div>
@@ -151,7 +151,7 @@ export default function PaymentMethod({
 
   if (methods.length === 0) {
     return (
-      <p className="py-3 text-center text-xs text-slate-400">
+      <p className="py-3 text-center text-xs text-stone-400">
         Sin metodos de pago activos
       </p>
     )
@@ -181,8 +181,8 @@ export default function PaymentMethod({
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "relative h-full min-h-[116px] w-full flex-col justify-start gap-2 rounded-2xl px-2.5 py-3 text-center shadow-none",
                 isActive
-                  ? "border-blue-300 bg-blue-50 hover:bg-blue-50 dark:border-blue-500/40 dark:bg-blue-500/10 dark:hover:bg-blue-500/10"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-slate-600 dark:hover:bg-slate-800/80",
+                  ? "border-brand-line bg-brand-surface hover:bg-brand-surface dark:border-brand-accent/40 dark:bg-brand/10 dark:hover:bg-brand/10"
+                  : "border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900/60 dark:hover:border-stone-600 dark:hover:bg-stone-800/80",
               ].join(" ")}
             >
               <span
@@ -206,10 +206,10 @@ export default function PaymentMethod({
               </span>
 
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                <span className="block truncate text-sm font-semibold text-stone-800 dark:text-stone-100">
                   {style.label}
                 </span>
-                <span className="mt-0.5 block line-clamp-2 whitespace-normal text-[11px] leading-tight text-slate-500 dark:text-slate-400">
+                <span className="mt-0.5 block line-clamp-2 whitespace-normal text-[11px] leading-tight text-stone-500 dark:text-stone-400">
                   {style.description}
                 </span>
               </span>
@@ -218,14 +218,14 @@ export default function PaymentMethod({
                 className={[
                   "absolute right-2 top-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all",
                   isActive
-                    ? "border-blue-500 bg-white dark:border-blue-400 dark:bg-slate-950"
-                    : "border-slate-300 bg-white dark:border-slate-600 dark:bg-transparent",
+                    ? "border-brand-accent bg-white dark:border-brand-accent dark:bg-stone-950"
+                    : "border-stone-300 bg-white dark:border-stone-600 dark:bg-transparent",
                 ].join(" ")}
               >
                 <span
                   className={[
                     "h-2 w-2 rounded-full transition-all",
-                    isActive ? "bg-blue-500 dark:bg-blue-400" : "bg-transparent",
+                    isActive ? "bg-brand dark:bg-brand" : "bg-transparent",
                   ].join(" ")}
                 />
               </span>
@@ -253,13 +253,13 @@ export default function PaymentMethod({
               "flex flex-col items-center justify-center gap-1.5 rounded-xl border py-3 text-xs font-semibold transition-all duration-150",
               isActive
                 ? `${style.activeBg} ${style.activeRing} ${style.color}`
-                : "border-slate-200 bg-white text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700",
+                : "border-stone-200 bg-white text-stone-500 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-400 dark:hover:bg-stone-700",
             ].join(" ")}
           >
             <span
               className={[
                 "flex h-5 w-5 items-center justify-center",
-                isActive ? style.color : "text-slate-400 dark:text-slate-500",
+                isActive ? style.color : "text-stone-400 dark:text-stone-500",
               ].join(" ")}
             >
               {style.logoSrc ? (

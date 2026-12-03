@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { UserCircleIcon, XMarkIcon } from "@heroicons/react/24/outline"
+import { UserCircleIcon, XMarkIcon } from "@/components/icons/heroicons"
 
 import { ClienteDetailContent } from "@/components/clientes/ClienteDetailContent"
 import type { Cliente, ClienteDetalle } from "@/lib/types/cliente"

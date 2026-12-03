@@ -5,7 +5,7 @@ import {
   ArrowTrendingUpIcon,
   UserPlusIcon,
   UsersIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { MetricCard } from "@/components/Card"
 import {
@@ -64,22 +64,22 @@ function buildRankingData(
 function ClienteReporteSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
-      <div className="h-48 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-48 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       <div className="grid gap-4 md:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
           <div
             key={index}
-            className="h-32 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80"
+            className="h-32 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80"
           />
         ))}
       </div>
       <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       </div>
       <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       </div>
     </div>
   )
@@ -182,7 +182,7 @@ export function ClientesReportePage() {
             numericValue={data.kpis.clientesActivos}
             formatValue={formatPlainNumber}
             icon={UsersIcon}
-            iconColor="text-blue-600"
+            iconColor="text-brand-ink"
           />
           <MetricCard
             title="Clientes nuevos del mes"
@@ -190,7 +190,7 @@ export function ClientesReportePage() {
             numericValue={data.kpis.clientesNuevosMes}
             formatValue={formatPlainNumber}
             icon={UserPlusIcon}
-            iconColor="text-cyan-600"
+            iconColor="text-brand-ink"
           />
           <MetricCard
             title="Recurrencia"
@@ -229,12 +229,12 @@ export function ClientesReportePage() {
       ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Top clientes por compras
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Identifica a quienes vuelven con mayor frecuencia en el periodo.
             </p>
           </div>
@@ -245,12 +245,12 @@ export function ClientesReportePage() {
           />
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Top clientes por monto
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Muestra la participacion de quienes mas valor generan.
             </p>
           </div>
@@ -265,24 +265,24 @@ export function ClientesReportePage() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Cohorte semanal
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Compara clientes nuevos, recompra y la tasa semanal de retorno.
             </p>
           </div>
           <ClienteCohortChart data={data?.cohorteSemanal ?? []} />
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Mapa RFM
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Relaciona recencia, frecuencia y monto para ubicar clientes clave.
             </p>
           </div>

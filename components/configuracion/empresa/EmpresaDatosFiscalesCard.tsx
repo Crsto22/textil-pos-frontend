@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { AlertCircle, CheckCircle2, Hash, Mail, Phone, ShieldCheck } from "lucide-react"
+import { AlertCircle, CheckCircle2, Hash, Mail, Phone, ShieldCheck } from "@/components/icons/lucide"
 
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -79,8 +79,8 @@ function EmpresaDatosFiscalesCardComponent({
         <Card>
             <CardHeader>
                 <div className="flex items-center gap-2">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-50 dark:bg-violet-950/40">
-                        <ShieldCheck className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/40">
+                        <ShieldCheck className="h-3.5 w-3.5 text-brand-ink dark:text-brand-ink" />
                     </div>
                     <div>
                         <CardTitle className="text-sm">

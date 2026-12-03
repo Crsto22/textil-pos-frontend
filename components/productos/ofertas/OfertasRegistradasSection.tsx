@@ -2,7 +2,7 @@
 
 import { type ReactNode, useState } from "react"
 import Image from "next/image"
-import { ArrowPathIcon, CubeIcon, TrashIcon, UserCircleIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, CubeIcon, TrashIcon, UserCircleIcon } from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import { ProductosPagination } from "@/components/productos/ProductosPagination"
@@ -31,9 +31,9 @@ function getOfferStatusBadgeClassName(estado: ReturnType<typeof obtenerEstadoVig
     case "vencida":
       return "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300"
     case "indefinida":
-      return "bg-slate-100 text-slate-700 dark:bg-neutral-800 dark:text-neutral-300"
+      return "bg-stone-100 text-stone-700 dark:bg-neutral-800 dark:text-neutral-300"
     default:
-      return "bg-slate-100 text-slate-700 dark:bg-neutral-800 dark:text-neutral-300"
+      return "bg-stone-100 text-stone-700 dark:bg-neutral-800 dark:text-neutral-300"
   }
 }
 
@@ -50,11 +50,11 @@ function getOfferStatusLabel(estado: ReturnType<typeof obtenerEstadoVigenciaOfer
 function getTipoOfertaBadgeClassName(tipo: TipoOfertaAplicada | null) {
   switch (tipo) {
     case "SUCURSAL":
-      return "bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300"
+      return "bg-brand-surface text-brand-ink dark:bg-brand/10 dark:text-brand-ink"
     case "GLOBAL":
-      return "bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300"
+      return "bg-brand-surface text-brand-ink dark:bg-brand/10 dark:text-brand-ink"
     default:
-      return "bg-slate-100 text-slate-500 dark:bg-neutral-800 dark:text-neutral-400"
+      return "bg-stone-100 text-stone-500 dark:bg-neutral-800 dark:text-neutral-400"
   }
 }
 
@@ -106,7 +106,7 @@ function OfertaRegistradaVariantPreview({
     typeof imageUrl === "string" && imageUrl !== "" && imageUrl !== failedImageUrl
 
   return (
-    <span className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-slate-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-500">
+    <span className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-stone-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-500">
       {shouldRenderImage ? (
         <Image
           src={imageUrl}
@@ -147,7 +147,7 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
 
   return (
     <div className="space-y-5">
-      <Card className="overflow-hidden rounded-2xl border-slate-200 bg-white py-0 shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
+      <Card className="overflow-hidden rounded-2xl border-stone-200 bg-white py-0 shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
         <CardContent className="p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="inline-flex items-center gap-3">
@@ -156,17 +156,17 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
                 checked={allCurrentPageSelected}
                 onCheckedChange={() => toggleSelectAllCurrentPage()}
                 disabled={offers.length === 0 || loading || removing}
-                className="size-5 rounded-md border-slate-300"
+                className="size-5 rounded-md border-stone-300"
                 aria-label="Seleccionar todas las ofertas de la pagina"
               />
             )}
             <div>
               {!isRestrictedRole && (
-                <p className="text-sm font-semibold text-slate-700 dark:text-slate-100">
+                <p className="text-sm font-semibold text-stone-700 dark:text-stone-100">
                   {selectedIds.length} seleccionada{selectedIds.length === 1 ? "" : "s"}
                 </p>
               )}
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-stone-500 dark:text-stone-400">
                 {totalElements} oferta{totalElements === 1 ? "" : "s"} globales
               </p>
             </div>
@@ -180,7 +180,7 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
               onClick={() => { void refresh() }}
               disabled={loading || removing}
               aria-label="Actualizar ofertas"
-              className="rounded-xl border-slate-200 bg-white hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-amber-500/40 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
+              className="rounded-xl border-stone-200 bg-white hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-amber-500/40 dark:hover:bg-amber-500/10 dark:hover:text-amber-300"
             >
               <ArrowPathIcon className={loading ? "h-4 w-4 animate-spin" : "h-4 w-4"} />
             </Button>
@@ -214,11 +214,11 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
       {error && <p className="text-sm text-rose-600 dark:text-rose-400">{error}</p>}
 
       {loading ? (
-        <div className="rounded-[28px] border border-dashed border-slate-300 px-6 py-16 flex items-center justify-center dark:border-slate-700">
+        <div className="rounded-[28px] border border-dashed border-stone-300 px-6 py-16 flex items-center justify-center dark:border-stone-700">
           <LoaderSpinner text="Cargando ofertas..." />
         </div>
       ) : offers.length === 0 ? (
-        <div className="rounded-[28px] border border-dashed border-slate-300 px-6 py-16 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+        <div className="rounded-[28px] border border-dashed border-stone-300 px-6 py-16 text-center text-sm text-stone-500 dark:border-stone-700 dark:text-stone-400">
           No hay ofertas globales registradas.
         </div>
       ) : (
@@ -242,7 +242,7 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
                   key={offer.idProductoVariante}
                   className={cn(
                     "rounded-2xl border bg-white px-4 py-3 shadow-sm dark:bg-neutral-950",
-                    selected ? "border-amber-300 bg-amber-50/60 dark:border-amber-500/40 dark:bg-amber-500/5" : "border-slate-200 dark:border-neutral-800"
+                    selected ? "border-amber-300 bg-amber-50/60 dark:border-amber-500/40 dark:bg-amber-500/5" : "border-stone-200 dark:border-neutral-800"
                   )}
                 >
                   <div className="flex items-start gap-3">
@@ -260,10 +260,10 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
                       tallaName={offer.tallaNombre}
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                      <p className="truncate text-sm font-semibold text-stone-900 dark:text-white">
                         {offer.productoNombre}
                       </p>
-                      <p className="text-[11px] text-slate-400 dark:text-neutral-500">
+                      <p className="text-[11px] text-stone-400 dark:text-neutral-500">
                         {offer.sku || `Variante #${offer.idProductoVariante}`}
                       </p>
                     </div>
@@ -278,46 +278,46 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
                   </div>
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-2.5 py-0.5 text-[11px] text-slate-600 dark:border-neutral-800 dark:text-neutral-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 px-2.5 py-0.5 text-[11px] text-stone-600 dark:border-neutral-800 dark:text-neutral-300">
                       <span className="h-2 w-2 rounded-full" style={colorDotStyle} />
                       {offer.colorNombre}
                     </span>
-                    <span className="rounded-full border border-slate-200 px-2.5 py-0.5 text-[11px] text-slate-600 dark:border-neutral-800 dark:text-neutral-300">
+                    <span className="rounded-full border border-stone-200 px-2.5 py-0.5 text-[11px] text-stone-600 dark:border-neutral-800 dark:text-neutral-300">
                       {offer.tallaNombre}
                     </span>
                   </div>
 
-                  <div className="mt-2.5 flex items-end justify-between border-t border-slate-100 pt-2.5 dark:border-neutral-800">
+                  <div className="mt-2.5 flex items-end justify-between border-t border-stone-100 pt-2.5 dark:border-neutral-800">
                     <div className="space-y-0.5">
-                      <p className="text-[11px] font-medium text-slate-400 dark:text-neutral-500">Detalle oferta</p>
+                      <p className="text-[11px] font-medium text-stone-400 dark:text-neutral-500">Detalle oferta</p>
                       {(() => {
                         const countdown = obtenerCountdownOfertaResumido(offer)
                         if (!countdown) {
-                          return <span className="text-xs text-slate-400 dark:text-neutral-500">-</span>
+                          return <span className="text-xs text-stone-400 dark:text-neutral-500">-</span>
                         }
                         return (
-                          <OfferBadge className={cn("py-0.5 text-[10px]", countdown.tipo === "vence" ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300" : "bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300")}>
+                          <OfferBadge className={cn("py-0.5 text-[10px]", countdown.tipo === "vence" ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300" : "bg-brand-surface text-brand-ink dark:bg-brand/10 dark:text-brand-ink")}>
                             {countdown.texto}
                           </OfferBadge>
                         )
                       })()}
                     </div>
                     <div className="flex flex-col items-end gap-0.5">
-                      <p className="text-[11px] font-medium text-slate-400 dark:text-neutral-500">Precio actual</p>
-                      <span className="text-base font-bold text-slate-900 dark:text-white">
+                      <p className="text-[11px] font-medium text-stone-400 dark:text-neutral-500">Precio actual</p>
+                      <span className="text-base font-bold text-stone-900 dark:text-white">
                         {formatMonedaPen(precioVigente)}
                       </span>
                       {hayDescuento && (
-                        <span className="text-xs font-medium text-slate-400 line-through dark:text-neutral-500">
+                        <span className="text-xs font-medium text-stone-400 line-through dark:text-neutral-500">
                           {formatMonedaPen(offer.precio)}
                         </span>
                       )}
                     </div>
                   </div>
                   {offer.usuarioCreacionNombre && (
-                    <div className="mt-2 flex items-center gap-1.5 border-t border-slate-100 pt-2 dark:border-neutral-800">
-                      <UserCircleIcon className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-neutral-500" />
-                      <p className="truncate text-[11px] text-slate-500 dark:text-neutral-400">
+                    <div className="mt-2 flex items-center gap-1.5 border-t border-stone-100 pt-2 dark:border-neutral-800">
+                      <UserCircleIcon className="h-3.5 w-3.5 shrink-0 text-stone-400 dark:text-neutral-500" />
+                      <p className="truncate text-[11px] text-stone-500 dark:text-neutral-400">
                         {offer.usuarioCreacionNombre}
                       </p>
                     </div>
@@ -328,19 +328,19 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
           </div>
 
           {/* ── DESKTOP table ── */}
-          <Card className="hidden overflow-hidden rounded-2xl border-slate-200 bg-white py-0 shadow-sm sm:block dark:border-neutral-800 dark:bg-neutral-950">
+          <Card className="hidden overflow-hidden rounded-2xl border-stone-200 bg-white py-0 shadow-sm sm:block dark:border-neutral-800 dark:bg-neutral-950">
             <div className="overflow-x-auto">
               <table className="min-w-[1260px] w-full border-separate border-spacing-0 text-sm">
-                <thead className="bg-slate-50/80 dark:bg-neutral-900/70">
-                  <tr className="text-left text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500 dark:text-neutral-400">
-                    {!isRestrictedRole && <th className="w-14 border-b border-slate-200 px-4 py-3 dark:border-neutral-800" />}
-                    <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Variante</th>
-                    <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Color / Talla</th>
-                    <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Tipo oferta</th>
-                    <th className="border-b border-slate-200 px-4 py-3 text-right dark:border-neutral-800">Precio actual</th>
-                    <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Detalle oferta</th>
-                    <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Creador</th>
-                    <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Estado</th>
+                <thead className="bg-stone-50/80 dark:bg-neutral-900/70">
+                  <tr className="text-left text-[11px] font-bold uppercase tracking-[0.12em] text-stone-500 dark:text-neutral-400">
+                    {!isRestrictedRole && <th className="w-14 border-b border-stone-200 px-4 py-3 dark:border-neutral-800" />}
+                    <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Variante</th>
+                    <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Color / Talla</th>
+                    <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Tipo oferta</th>
+                    <th className="border-b border-stone-200 px-4 py-3 text-right dark:border-neutral-800">Precio actual</th>
+                    <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Detalle oferta</th>
+                    <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Creador</th>
+                    <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Estado</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -380,13 +380,13 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
                           }
                         }}
                         className={cn(
-                          "transition-colors hover:bg-slate-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 dark:hover:bg-neutral-900/60 dark:focus-visible:ring-amber-500/20",
+                          "transition-colors hover:bg-stone-50/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 dark:hover:bg-neutral-900/60 dark:focus-visible:ring-amber-500/20",
                           !isRestrictedRole && "cursor-pointer",
                           selected ? "bg-amber-50/70 dark:bg-amber-500/5" : "bg-transparent"
                         )}
                       >
                         {!isRestrictedRole && (
-                          <td className="border-b border-slate-200 px-4 py-3 align-top dark:border-neutral-800">
+                          <td className="border-b border-stone-200 px-4 py-3 align-top dark:border-neutral-800">
                             <Checkbox
                               checked={selected}
                               onCheckedChange={() => toggleSelected(offer.idProductoVariante)}
@@ -397,7 +397,7 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
                             />
                           </td>
                         )}
-                        <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                        <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                           <div className="flex items-center gap-3">
                             <OfertaRegistradaVariantPreview
                               imageUrl={offer.imageUrl}
@@ -406,70 +406,70 @@ export function OfertasRegistradasSection({ refreshToken }: OfertasRegistradasSe
                               tallaName={offer.tallaNombre}
                             />
                             <div className="min-w-0">
-                              <p className="truncate font-medium text-slate-900 dark:text-white">
+                              <p className="truncate font-medium text-stone-900 dark:text-white">
                                 {offer.productoNombre}
                               </p>
-                              <p className="mt-0.5 text-[11px] text-slate-400 dark:text-neutral-500">
+                              <p className="mt-0.5 text-[11px] text-stone-400 dark:text-neutral-500">
                                 {offer.sku || `Variante #${offer.idProductoVariante}`}
                               </p>
                             </div>
                           </div>
                         </td>
-                        <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                        <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                           <div className="flex flex-wrap gap-2">
-                            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-700 dark:border-neutral-800 dark:text-neutral-200">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 px-2.5 py-1 text-xs text-stone-700 dark:border-neutral-800 dark:text-neutral-200">
                               <span className="h-2.5 w-2.5 rounded-full" style={colorDotStyle} />
                               {offer.colorNombre}
                             </span>
-                            <span className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-700 dark:border-neutral-800 dark:text-neutral-200">
+                            <span className="rounded-full border border-stone-200 px-2.5 py-1 text-xs text-stone-700 dark:border-neutral-800 dark:text-neutral-200">
                               {offer.tallaNombre}
                             </span>
                           </div>
                         </td>
-                        <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                        <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                           <OfferBadge className={getTipoOfertaBadgeClassName(offer.tipoOfertaAplicada)}>
                             {getTipoOfertaLabel(offer.tipoOfertaAplicada)}
                           </OfferBadge>
                         </td>
-                        <td className="border-b border-slate-200 px-4 py-3 text-right dark:border-neutral-800">
+                        <td className="border-b border-stone-200 px-4 py-3 text-right dark:border-neutral-800">
                           <div className="flex flex-col items-end gap-0.5">
-                            <span className="font-bold text-slate-900 dark:text-white">{formatMonedaPen(precioVigente)}</span>
+                            <span className="font-bold text-stone-900 dark:text-white">{formatMonedaPen(precioVigente)}</span>
                             {hayDescuento && (
-                              <span className="text-xs font-medium text-slate-400 line-through dark:text-neutral-500">{formatMonedaPen(offer.precio)}</span>
+                              <span className="text-xs font-medium text-stone-400 line-through dark:text-neutral-500">{formatMonedaPen(offer.precio)}</span>
                             )}
                           </div>
                         </td>
-                        <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                        <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                           <div className="space-y-0.5">
                             {(() => {
                               const countdown = obtenerCountdownOfertaResumido(offer)
                               if (!countdown) {
-                                return <span className="text-xs text-slate-400 dark:text-neutral-500">-</span>
+                                return <span className="text-xs text-stone-400 dark:text-neutral-500">-</span>
                               }
                               return (
-                                <OfferBadge className={cn("py-0.5 text-[10px]", countdown.tipo === "vence" ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300" : "bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300")}>
+                                <OfferBadge className={cn("py-0.5 text-[10px]", countdown.tipo === "vence" ? "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300" : "bg-brand-surface text-brand-ink dark:bg-brand/10 dark:text-brand-ink")}>
                                   {countdown.texto}
                                 </OfferBadge>
                               )
                             })()}
                           </div>
                         </td>
-                        <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                        <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                           {offer.usuarioCreacionNombre ? (
                             <div className="flex items-center gap-2">
-                              <UserCircleIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-neutral-500" />
+                              <UserCircleIcon className="h-4 w-4 shrink-0 text-stone-400 dark:text-neutral-500" />
                               <div className="min-w-0">
-                                <p className="truncate text-xs font-medium text-slate-700 dark:text-neutral-200">{offer.usuarioCreacionNombre}</p>
+                                <p className="truncate text-xs font-medium text-stone-700 dark:text-neutral-200">{offer.usuarioCreacionNombre}</p>
                                 {offer.usuarioCreacionCorreo && (
-                                  <p className="truncate text-[10px] text-slate-400 dark:text-neutral-500">{offer.usuarioCreacionCorreo}</p>
+                                  <p className="truncate text-[10px] text-stone-400 dark:text-neutral-500">{offer.usuarioCreacionCorreo}</p>
                                 )}
                               </div>
                             </div>
                           ) : (
-                            <span className="text-xs text-slate-400 dark:text-neutral-500">—</span>
+                            <span className="text-xs text-stone-400 dark:text-neutral-500">—</span>
                           )}
                         </td>
-                        <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                        <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                           <OfferBadge className={getOfferStatusBadgeClassName(estadoOferta)}>
                             {getOfferStatusLabel(estadoOferta)}
                           </OfferBadge>

@@ -239,7 +239,7 @@ export function SucursalUbigeoFields({
             placeholder="Se completa automaticamente"
             readOnly
           />
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-stone-500">
             Se completa automaticamente al seleccionar el distrito.
           </p>
         </div>

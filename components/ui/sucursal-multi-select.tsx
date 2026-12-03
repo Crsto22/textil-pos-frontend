@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { CheckIcon, ChevronUpDownIcon, XMarkIcon } from "@heroicons/react/24/outline"
+import { CheckIcon, ChevronUpDownIcon, XMarkIcon } from "@/components/icons/heroicons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

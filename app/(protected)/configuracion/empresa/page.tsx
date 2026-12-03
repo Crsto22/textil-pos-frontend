@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback } from "react"
-import { Building2, ShieldCheck } from "lucide-react"
+import { Building2, ShieldCheck } from "@/components/icons/lucide"
 
 import { EmpresaActionBar } from "@/components/configuracion/empresa/EmpresaActionBar"
 import { EmpresaDatosFiscalesCard } from "@/components/configuracion/empresa/EmpresaDatosFiscalesCard"

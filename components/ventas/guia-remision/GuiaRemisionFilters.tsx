@@ -6,7 +6,7 @@ import {
   MagnifyingGlassIcon,
   PlusIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox"
 import { Input } from "@/components/ui/input"
@@ -107,7 +107,7 @@ export function GuiaRemisionFilters({
         <select
           value={filters.estado}
           onChange={(e) => onChange({ ...filters, estado: e.target.value as Filters["estado"] })}
-          className="h-10 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800"
+          className="h-10 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 dark:bg-stone-800"
         >
           <option value="TODOS">Todos los estados</option>
           {ESTADO_OPTIONS.map((estado) => (
@@ -121,7 +121,7 @@ export function GuiaRemisionFilters({
         <select
           value={filters.sunatEstado}
           onChange={(e) => onChange({ ...filters, sunatEstado: e.target.value as Filters["sunatEstado"] })}
-          className="h-10 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:bg-slate-800"
+          className="h-10 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 dark:bg-stone-800"
         >
           <option value="TODOS">Todos</option>
           {SUNAT_ESTADO_OPTIONS.map((estado) => (
@@ -173,7 +173,7 @@ export function GuiaRemisionFilters({
           </div>
           <Link
             href="/ventas/guia-remision/nueva"
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-semibold text-white transition-colors hover:bg-brand"
           >
             <PlusIcon className="h-4 w-4" />
             Nueva
@@ -185,12 +185,12 @@ export function GuiaRemisionFilters({
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
           >
             <AdjustmentsHorizontalIcon className="h-4 w-4" />
             Filtros
             {activeFilterCount > 0 && (
-              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[10px] font-bold text-white">
+              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white">
                 {activeFilterCount}
               </span>
             )}
@@ -199,7 +199,7 @@ export function GuiaRemisionFilters({
             <button
               type="button"
               onClick={onRefresh}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-muted-foreground transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200 bg-white text-muted-foreground transition-colors hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800"
               title="Recargar"
             >
               <ArrowPathIcon className="h-4 w-4" />
@@ -236,7 +236,7 @@ export function GuiaRemisionFilters({
             )}
             <Link
               href="/ventas/guia-remision/nueva"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white transition-colors hover:bg-brand"
             >
               Nueva guia de remision remitente
             </Link>
@@ -300,7 +300,7 @@ export function GuiaRemisionFilters({
             <button
               type="button"
               onClick={onClear}
-              className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-slate-300 px-4 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-stone-300 px-4 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
             >
               Limpiar filtros
             </button>
@@ -317,13 +317,13 @@ export function GuiaRemisionFilters({
       {/* ─── MOBILE: Sheet de filtros ─── */}
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
         <SheetContent side="bottom" className="flex h-[80dvh] flex-col gap-0 p-0">
-          <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+          <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
             <SheetTitle className="text-sm">Filtros</SheetTitle>
           </SheetHeader>
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-4">
             {filterSelects}
           </div>
-          <SheetFooter className="shrink-0 border-t border-slate-100 px-4 pb-6 pt-3 dark:border-slate-700/60">
+          <SheetFooter className="shrink-0 border-t border-stone-100 px-4 pb-6 pt-3 dark:border-stone-700/60">
             <div className="flex w-full gap-2">
               <Button
                 type="button"

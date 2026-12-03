@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { PlusIcon } from "@heroicons/react/24/outline"
+import { PlusIcon } from "@/components/icons/heroicons"
 
 interface ClientesHeaderProps {
     onOpenCreate: () => void
@@ -10,7 +10,7 @@ function ClientesHeaderComponent({ onOpenCreate }: ClientesHeaderProps) {
         <div className="shrink-0">
             <button
                 onClick={onOpenCreate}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 sm:w-auto"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand sm:w-auto"
             >
                 <PlusIcon className="h-4 w-4" />
                 Nuevo Cliente

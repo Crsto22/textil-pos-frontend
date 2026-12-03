@@ -360,7 +360,7 @@ export function UsuarioEditDialog({
               <div className="flex items-center gap-2">
                 <span
                   className={`text-xs font-medium ${
-                    form.estado === "ACTIVO" ? "text-emerald-600" : "text-slate-500"
+                    form.estado === "ACTIVO" ? "text-emerald-600" : "text-stone-500"
                   }`}
                 >
                   {form.estado === "ACTIVO" ? "Activo" : "Inactivo"}
@@ -394,7 +394,7 @@ export function UsuarioEditDialog({
               }}
             />
 
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 dark:border-white/10">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-stone-200 px-3 py-2 dark:border-white/10">
               <div>
                 <Label
                   htmlFor="e-acceso-crm"
@@ -419,7 +419,7 @@ export function UsuarioEditDialog({
               />
             </div>
 
-            <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 dark:border-white/10">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-stone-200 px-3 py-2 dark:border-white/10">
               <div>
                 <Label
                   htmlFor="e-puede-aceptar-pedidos"

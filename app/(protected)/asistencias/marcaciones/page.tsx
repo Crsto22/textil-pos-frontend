@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
-import { ArrowRightEndOnRectangleIcon, ArrowRightStartOnRectangleIcon, DocumentDuplicateIcon, ExclamationTriangleIcon, FingerPrintIcon, NoSymbolIcon, PencilSquareIcon } from "@heroicons/react/24/outline"
+import { ArrowRightEndOnRectangleIcon, ArrowRightStartOnRectangleIcon, DocumentDuplicateIcon, ExclamationTriangleIcon, FingerPrintIcon, NoSymbolIcon, PencilSquareIcon } from "@/components/icons/heroicons"
 import { Combobox } from "@/components/ui/combobox"
 import { Input } from "@/components/ui/input"
 import { PaginationResponsive } from "@/components/ui/pagination-responsive"
@@ -66,8 +66,8 @@ function MarkRow({ mark, onAnnul }: { mark: MarcacionAsistencia; onAnnul: () => 
   return <tr className={`border-b last:border-0 hover:bg-muted/30 ${mark.estadoCalculo === "ANULADA" ? "opacity-60" : ""}`}>
     <Td><DateTime value={mark.fechaHora} /></Td>
     <Td><div className="min-w-[210px]"><span className="block font-medium">{mark.trabajador ?? "Sin vincular"}</span><span className="font-mono text-xs text-muted-foreground">Codigo {mark.codigoZkteco}</span></div></Td>
-    <Td><span className="inline-flex items-center gap-1.5 font-medium"><TypeIcon className="h-4 w-4 text-blue-600" />{mark.tipoEvento ? title(mark.tipoEvento) : "Sin clasificar"}</span></Td>
-    <Td><span className="inline-flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${mark.origen === "MANUAL" ? "bg-blue-500" : "bg-emerald-500"}`} />{mark.origen === "MANUAL" ? "Manual" : "Biometrico"}</span>{mark.usuarioRegistro ? <span className="block text-xs text-muted-foreground">por {mark.usuarioRegistro}</span> : null}</Td>
+    <Td><span className="inline-flex items-center gap-1.5 font-medium"><TypeIcon className="h-4 w-4 text-brand-ink" />{mark.tipoEvento ? title(mark.tipoEvento) : "Sin clasificar"}</span></Td>
+    <Td><span className="inline-flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${mark.origen === "MANUAL" ? "bg-brand" : "bg-emerald-500"}`} />{mark.origen === "MANUAL" ? "Manual" : "Biometrico"}</span>{mark.usuarioRegistro ? <span className="block text-xs text-muted-foreground">por {mark.usuarioRegistro}</span> : null}</Td>
     <Td><span className="block font-medium">{mark.sucursal}</span><span className="block text-xs text-muted-foreground">{mark.dispositivo}</span></Td>
     <Td><span title={status.help} className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${status.className}`}><StatusIcon className="h-4 w-4" />{status.label}</span>{mark.motivoAnulacion ? <span className="mt-1 block max-w-[220px] truncate text-xs text-muted-foreground" title={mark.motivoAnulacion}>{mark.motivoAnulacion}</span> : null}</Td>
     <Td>{mark.estadoCalculo !== "ANULADA" ? <button type="button" onClick={onAnnul} title="Anular marcacion" className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"><NoSymbolIcon className="h-5 w-5" /></button> : <span className="text-xs text-muted-foreground">Sin acciones</span>}</Td>
@@ -76,7 +76,7 @@ function MarkRow({ mark, onAnnul }: { mark: MarcacionAsistencia; onAnnul: () => 
 
 function markStatus(status: MarcacionAsistencia["estadoCalculo"]) {
   if (status === "DUPLICADA") return { icon: DocumentDuplicateIcon, label: "Doble huella", help: "Se conserva, pero no suma horas", className: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" }
-  if (status === "ANULADA") return { icon: NoSymbolIcon, label: "Anulada", help: "No participa en el calculo", className: "bg-slate-100 text-slate-700 dark:bg-slate-500/15 dark:text-slate-300" }
+  if (status === "ANULADA") return { icon: NoSymbolIcon, label: "Anulada", help: "No participa en el calculo", className: "bg-stone-100 text-stone-700 dark:bg-stone-500/15 dark:text-stone-300" }
   if (status === "REQUIERE_REVISION") return { icon: ExclamationTriangleIcon, label: "Revisar", help: "Hay mas de dos marcaciones efectivas", className: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300" }
   return { icon: FingerPrintIcon, label: "Valida", help: "Participa en el calculo", className: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300" }
 }

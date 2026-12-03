@@ -19,14 +19,14 @@ function getPreviewLoaderMarkup(message: string): string {
     <style>
       :root {
         color-scheme: light;
-        --bg: #f8fafc;
-        --bg-accent: rgba(14, 165, 233, 0.12);
+        --bg: #f7f4ef;
+        --bg-accent: rgba(60, 60, 59, 0.1);
         --panel: rgba(255, 255, 255, 0.88);
-        --border: rgba(148, 163, 184, 0.18);
-        --text: #0f172a;
-        --muted: #64748b;
-        --ring: rgba(14, 165, 233, 0.18);
-        --ring-strong: #0ea5e9;
+        --border: rgba(60, 60, 59, 0.12);
+        --text: #171717;
+        --muted: #6b6560;
+        --ring: rgba(60, 60, 59, 0.15);
+        --ring-strong: #3c3c3b;
       }
 
       * {
@@ -118,7 +118,7 @@ function getPreviewLoaderMarkup(message: string): string {
         width: 14px;
         height: 14px;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+        background: linear-gradient(135deg, #171717 0%, #3c3c3b 100%);
         box-shadow: 0 0 0 8px rgba(14, 165, 233, 0.12);
       }
 

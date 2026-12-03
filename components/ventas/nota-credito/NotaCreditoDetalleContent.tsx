@@ -10,7 +10,7 @@ import {
   DocumentTextIcon,
   NoSymbolIcon,
   UserIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { useRouter } from "next/navigation"
 import { useState, type ComponentType } from "react"
 import { toast } from "sonner"
@@ -222,7 +222,7 @@ export function NotaCreditoDetalleContent({
           <button
             type="button"
             onClick={() => router.back()}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-2 rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
           >
             &larr; Volver
           </button>
@@ -298,11 +298,11 @@ export function NotaCreditoDetalleContent({
                         {isDownloadingXml ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <CodeBracketIcon className="h-4 w-4" />}
                         <span>{isDownloadingXml ? "Descargando..." : "Descargar XML"}</span>
                       </button>
-                      <button type="button" onClick={() => { void handleDocumentAction("cdr-xml") }} disabled={downloadingKind !== null} className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5">
+                      <button type="button" onClick={() => { void handleDocumentAction("cdr-xml") }} disabled={downloadingKind !== null} className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5">
                         {isDownloadingCdrXml ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <DocumentTextIcon className="h-4 w-4" />}
                         <span>{isDownloadingCdrXml ? "Descargando..." : "Ver CDR"}</span>
                       </button>
-                      <button type="button" onClick={() => { void handleDocumentAction("cdr-zip") }} disabled={downloadingKind !== null} className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5">
+                      <button type="button" onClick={() => { void handleDocumentAction("cdr-zip") }} disabled={downloadingKind !== null} className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5">
                         {isDownloadingCdrZip ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <ArrowDownTrayIcon className="h-4 w-4" />}
                         <span>{isDownloadingCdrZip ? "Descargando..." : "Descargar CDR"}</span>
                       </button>
@@ -319,7 +319,7 @@ export function NotaCreditoDetalleContent({
                     </button>
                   ) : null}
                   {canConsultarTicket ? (
-                    <button type="button" onClick={() => { void handleConsultarTicket() }} disabled={consultandoTicket} className="inline-flex items-center justify-center gap-2 rounded-lg border border-cyan-300 bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-700 transition-colors hover:bg-cyan-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-cyan-700/50 dark:bg-cyan-900/20 dark:text-cyan-300 sm:py-1.5">
+                    <button type="button" onClick={() => { void handleConsultarTicket() }} disabled={consultandoTicket} className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-line bg-brand-surface px-3 py-2 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-surface disabled:cursor-not-allowed disabled:opacity-60 dark:border-brand-accent/50 dark:bg-brand-surface/20 dark:text-brand-ink sm:py-1.5">
                       <ArrowPathIcon className={`h-4 w-4 ${consultandoTicket ? "animate-spin" : ""}`} />
                       <span>{consultandoTicket ? "Consultando..." : "Consultar ticket baja"}</span>
                     </button>
@@ -340,7 +340,7 @@ export function NotaCreditoDetalleContent({
                       </button>
                     ) : null}
                     {showBajaCdr ? (
-                      <button type="button" onClick={() => { void handleDocumentAction("baja-cdr") }} disabled={downloadingKind !== null} className="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5">
+                      <button type="button" onClick={() => { void handleDocumentAction("baja-cdr") }} disabled={downloadingKind !== null} className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5">
                         {isDownloadingBajaCdr ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <ArrowDownTrayIcon className="h-4 w-4" />}
                         <span>{isDownloadingBajaCdr ? "Descargando..." : "CDR de baja"}</span>
                       </button>
@@ -436,7 +436,7 @@ export function NotaCreditoDetalleContent({
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[720px] text-sm">
                     <thead>
-                      <tr className="bg-slate-800 text-xs font-semibold uppercase tracking-wide text-white dark:bg-slate-700">
+                      <tr className="bg-stone-800 text-xs font-semibold uppercase tracking-wide text-white dark:bg-stone-700">
                         <th className="px-3 py-3 text-center">Cant</th>
                         <th className="px-3 py-3 text-left">Unidad</th>
                         <th className="px-3 py-3 text-left">Codigo</th>

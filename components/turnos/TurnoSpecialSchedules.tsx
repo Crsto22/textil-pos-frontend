@@ -1,4 +1,4 @@
-import { ClockIcon, XMarkIcon } from "@heroicons/react/24/outline"
+import { ClockIcon, XMarkIcon } from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

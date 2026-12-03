@@ -8,7 +8,7 @@ import {
   CheckCircleIcon,
   CubeIcon,
   MagnifyingGlassIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import {
@@ -72,27 +72,27 @@ function SucursalMiniCard({
       onClick={onSelect}
       className={`relative flex w-full items-center gap-2.5 rounded-xl border-2 p-2.5 text-left transition-all ${
         selected
-          ? "border-blue-500 bg-blue-50 shadow-sm dark:border-blue-500 dark:bg-blue-900/15"
+          ? "border-brand-accent bg-brand-surface shadow-sm dark:border-brand-accent dark:bg-brand-surface/15"
           : "border-border bg-card hover:border-muted-foreground/40 hover:bg-muted/30"
       }`}
     >
       <div
         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-          selected ? "bg-blue-100 dark:bg-blue-900/40" : "bg-muted"
+          selected ? "bg-brand-surface dark:bg-brand-surface/40" : "bg-muted"
         }`}
       >
         <BuildingStorefrontIcon
-          className={`h-3.5 w-3.5 ${selected ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground"}`}
+          className={`h-3.5 w-3.5 ${selected ? "text-brand-ink dark:text-brand-ink" : "text-muted-foreground"}`}
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className={`truncate text-xs font-semibold ${selected ? "text-blue-700 dark:text-blue-300" : "text-foreground"}`}>
+        <p className={`truncate text-xs font-semibold ${selected ? "text-brand-ink dark:text-brand-ink" : "text-foreground"}`}>
           {sucursal.nombre}
         </p>
         <span
           className={`inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-medium ${
             isAlmacen
-              ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400"
+              ? "bg-brand-surface text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink"
               : "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
           }`}
         >
@@ -100,7 +100,7 @@ function SucursalMiniCard({
         </span>
       </div>
       {selected && (
-        <CheckCircleIcon className="h-4 w-4 shrink-0 text-blue-500" />
+        <CheckCircleIcon className="h-4 w-4 shrink-0 text-brand-ink" />
       )}
     </button>
   )
@@ -328,17 +328,17 @@ export function AgregarStockModal({
             </label>
 
             {!isAdmin ? (
-              <div className="flex items-center gap-2.5 rounded-xl border-2 border-blue-500 bg-blue-50 p-2.5 dark:bg-blue-900/15">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/40">
-                  <BuildingStorefrontIcon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <div className="flex items-center gap-2.5 rounded-xl border-2 border-brand-accent bg-brand-surface p-2.5 dark:bg-brand-surface/15">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/40">
+                  <BuildingStorefrontIcon className="h-3.5 w-3.5 text-brand-ink dark:text-brand-ink" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-blue-700 dark:text-blue-300">
+                  <p className="truncate text-xs font-semibold text-brand-ink dark:text-brand-ink">
                     {user?.nombreSucursal || `Sucursal #${userSucursalId}`}
                   </p>
-                  <p className="text-[10px] text-blue-600/70 dark:text-blue-400/70">Tu sucursal asignada</p>
+                  <p className="text-[10px] text-brand-ink/70 dark:text-brand-ink/70">Tu sucursal asignada</p>
                 </div>
-                <CheckCircleIcon className="ml-auto h-4 w-4 shrink-0 text-blue-500" />
+                <CheckCircleIcon className="ml-auto h-4 w-4 shrink-0 text-brand-ink" />
               </div>
             ) : loadingSucursales ? (
               <div className="grid grid-cols-2 gap-2">
@@ -369,9 +369,9 @@ export function AgregarStockModal({
             </label>
 
             {selectedVariante ? (
-              <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-blue-500 bg-blue-50 px-3 py-2.5 dark:bg-blue-900/15">
+              <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-brand-accent bg-brand-surface px-3 py-2.5 dark:bg-brand-surface/15">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-blue-200 dark:border-blue-800">
+                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-brand-line dark:border-brand-accent">
                     {getVariantImageUrl(selectedVariante) ? (
                       <Image
                         src={getVariantImageUrl(selectedVariante)!}
@@ -381,16 +381,16 @@ export function AgregarStockModal({
                         sizes="36px"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-blue-100 dark:bg-blue-900/40">
-                        <CubeIcon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                      <div className="flex h-full w-full items-center justify-center bg-brand-surface dark:bg-brand-surface/40">
+                        <CubeIcon className="h-3.5 w-3.5 text-brand-ink dark:text-brand-ink" />
                       </div>
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-blue-700 dark:text-blue-300">
+                    <p className="truncate text-xs font-semibold text-brand-ink dark:text-brand-ink">
                       {selectedVariante.producto?.nombre ?? "Producto"}
                     </p>
-                    <p className="truncate text-[10px] text-blue-600/70 dark:text-blue-400/70">
+                    <p className="truncate text-[10px] text-brand-ink/70 dark:text-brand-ink/70">
                       {selectedVariante.color?.nombre ?? ""} / {selectedVariante.talla?.nombre ?? ""}
                       {selectedVariante.sku ? ` — ${selectedVariante.sku}` : ""}
                     </p>
@@ -399,7 +399,7 @@ export function AgregarStockModal({
                 <button
                   type="button"
                   onClick={() => { setSelectedVariante(null); setVarianteQuery(""); setVarianteResults([]) }}
-                  className="shrink-0 rounded-lg px-2.5 py-1 text-[10px] font-medium text-blue-600 transition-colors hover:bg-blue-100 dark:text-blue-400 dark:hover:bg-blue-900/30"
+                  className="shrink-0 rounded-lg px-2.5 py-1 text-[10px] font-medium text-brand-ink transition-colors hover:bg-brand-surface dark:text-brand-ink dark:hover:bg-brand-surface/30"
                 >
                   Cambiar
                 </button>
@@ -413,11 +413,11 @@ export function AgregarStockModal({
                     value={varianteQuery}
                     onChange={(e) => setVarianteQuery(e.target.value)}
                     placeholder="Buscar por nombre, SKU o codigo de barras..."
-                    className="w-full rounded-lg border bg-background py-2 pl-8 pr-3 text-xs placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-lg border bg-background py-2 pl-8 pr-3 text-xs placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                   />
                   {loadingVariantes && (
                     <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                      <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+                      <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-brand-accent border-t-transparent" />
                     </div>
                   )}
                 </div>
@@ -528,7 +528,7 @@ export function AgregarStockModal({
                 value={cantidad}
                 onChange={(e) => setCantidad(e.target.value)}
                 placeholder="Ej. 10"
-                className="w-full rounded-lg border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-lg border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
               />
             </div>
 
@@ -541,7 +541,7 @@ export function AgregarStockModal({
                 value={motivo}
                 onChange={(e) => setMotivo(e.target.value.slice(0, 150))}
                 placeholder="Ej. Ingreso por compra"
-                className="w-full rounded-lg border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-lg border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
               />
               <p className="text-right text-[10px] text-muted-foreground">{motivo.length}/150</p>
             </div>

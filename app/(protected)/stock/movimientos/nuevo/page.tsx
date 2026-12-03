@@ -17,7 +17,7 @@ import {
   PlusIcon,
   QrCodeIcon,
   TagIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { useAuth } from "@/lib/auth/auth-context"
@@ -150,23 +150,23 @@ function SucursalCard({
       onClick={onSelect}
       className={`relative flex w-full items-start gap-3 rounded-xl border-2 p-3.5 text-left transition-all ${
         selected
-          ? "border-blue-500 bg-blue-50 shadow-sm dark:border-blue-500 dark:bg-blue-900/15"
+          ? "border-brand-accent bg-brand-surface shadow-sm dark:border-brand-accent dark:bg-brand-surface/15"
           : "border-border bg-card hover:border-muted-foreground/40 hover:bg-muted/30"
       }`}
     >
       <div
         className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
           selected
-            ? "bg-blue-100 dark:bg-blue-900/40"
+            ? "bg-brand-surface dark:bg-brand-surface/40"
             : "bg-muted"
         }`}
       >
         <BuildingStorefrontIcon
-          className={`h-4 w-4 ${selected ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground"}`}
+          className={`h-4 w-4 ${selected ? "text-brand-ink dark:text-brand-ink" : "text-muted-foreground"}`}
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className={`truncate text-sm font-semibold ${selected ? "text-blue-700 dark:text-blue-300" : "text-foreground"}`}>
+        <p className={`truncate text-sm font-semibold ${selected ? "text-brand-ink dark:text-brand-ink" : "text-foreground"}`}>
           {sucursal.nombre}
         </p>
         {sucursal.ciudad && (
@@ -175,7 +175,7 @@ function SucursalCard({
         <span
           className={`mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
             isAlmacen
-              ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400"
+              ? "bg-brand-surface text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink"
               : "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
           }`}
         >
@@ -183,7 +183,7 @@ function SucursalCard({
         </span>
       </div>
       {selected && (
-        <CheckCircleIcon className="absolute right-3 top-3 h-5 w-5 shrink-0 text-blue-500" />
+        <CheckCircleIcon className="absolute right-3 top-3 h-5 w-5 shrink-0 text-brand-ink" />
       )}
     </button>
   )
@@ -222,7 +222,7 @@ function StockPreviewCard({
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center">
-                <CubeIcon className="h-6 w-6 text-slate-400" />
+                <CubeIcon className="h-6 w-6 text-stone-400" />
               </div>
             )}
           </div>
@@ -636,17 +636,17 @@ export default function NuevoMovimientoPage() {
             </p>
 
             {!isAdmin && !isMultiSucursalNonAdmin ? (
-              <div className="flex items-center gap-3 rounded-xl border-2 border-blue-500 bg-blue-50 p-3.5 dark:bg-blue-900/15">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/40">
-                  <BuildingStorefrontIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+              <div className="flex items-center gap-3 rounded-xl border-2 border-brand-accent bg-brand-surface p-3.5 dark:bg-brand-surface/15">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/40">
+                  <BuildingStorefrontIcon className="h-4 w-4 text-brand-ink dark:text-brand-ink" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-blue-700 dark:text-blue-300">
+                  <p className="truncate text-sm font-semibold text-brand-ink dark:text-brand-ink">
                     {user?.nombreSucursal || `Sucursal #${userSucursalId}`}
                   </p>
-                  <p className="text-xs text-blue-600/70 dark:text-blue-400/70">Tu sucursal asignada</p>
+                  <p className="text-xs text-brand-ink/70 dark:text-brand-ink/70">Tu sucursal asignada</p>
                 </div>
-                <CheckCircleIcon className="ml-auto h-5 w-5 shrink-0 text-blue-500" />
+                <CheckCircleIcon className="ml-auto h-5 w-5 shrink-0 text-brand-ink" />
               </div>
             ) : loadingSucursales && !isMultiSucursalNonAdmin ? (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -678,9 +678,9 @@ export default function NuevoMovimientoPage() {
             </p>
 
             {selectedVariante ? (
-              <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-blue-500 bg-blue-50 px-4 py-3 dark:bg-blue-900/15">
+              <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-brand-accent bg-brand-surface px-4 py-3 dark:bg-brand-surface/15">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-blue-200 dark:border-blue-800">
+                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-brand-line dark:border-brand-accent">
                     {getVariantImageUrl(selectedVariante) ? (
                       <Image
                         src={getVariantImageUrl(selectedVariante)!}
@@ -690,16 +690,16 @@ export default function NuevoMovimientoPage() {
                         sizes="40px"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-blue-100 dark:bg-blue-900/40">
-                        <CubeIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                      <div className="flex h-full w-full items-center justify-center bg-brand-surface dark:bg-brand-surface/40">
+                        <CubeIcon className="h-4 w-4 text-brand-ink dark:text-brand-ink" />
                       </div>
                     )}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-blue-700 dark:text-blue-300">
+                    <p className="truncate text-sm font-semibold text-brand-ink dark:text-brand-ink">
                       {selectedVariante.producto?.nombre ?? "Producto"}
                     </p>
-                    <p className="truncate text-xs text-blue-600/70 dark:text-blue-400/70">
+                    <p className="truncate text-xs text-brand-ink/70 dark:text-brand-ink/70">
                       {selectedVariante.color?.nombre ?? ""} / {selectedVariante.talla?.nombre ?? ""}
                       {selectedVariante.sku ? ` — ${selectedVariante.sku}` : ""}
                     </p>
@@ -708,7 +708,7 @@ export default function NuevoMovimientoPage() {
                 <button
                   type="button"
                   onClick={() => { setSelectedVariante(null); setVarianteQuery(""); setVarianteResults([]) }}
-                  className="shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-100 dark:text-blue-400 dark:hover:bg-blue-900/30"
+                  className="shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium text-brand-ink transition-colors hover:bg-brand-surface dark:text-brand-ink dark:hover:bg-brand-surface/30"
                 >
                   Cambiar
                 </button>
@@ -723,18 +723,18 @@ export default function NuevoMovimientoPage() {
                       value={varianteQuery}
                       onChange={(e) => setVarianteQuery(e.target.value)}
                       placeholder="Buscar por nombre, SKU o codigo de barras..."
-                      className="w-full rounded-lg border bg-background py-2.5 pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                      className="w-full rounded-lg border bg-background py-2.5 pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                     />
                     {loadingVariantes && (
                       <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-brand-accent border-t-transparent" />
                       </div>
                     )}
                   </div>
                   <button
                     type="button"
                     onClick={toggleScanner}
-                    className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                    className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent/20 ${
                       scannerActive
                         ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/70 dark:bg-emerald-500/10 dark:text-emerald-200"
                         : "border-border bg-background text-muted-foreground hover:bg-muted/50"
@@ -851,7 +851,7 @@ export default function NuevoMovimientoPage() {
                   value={motivo}
                   onChange={(e) => setMotivo(e.target.value.slice(0, 150))}
                   placeholder={tipoMovimiento === "ENTRADA" ? "Ej. Ingreso por compra" : "Ej. Merma de producto"}
-                  className="w-full rounded-lg border bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full rounded-lg border bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
                 <p className="text-right text-xs text-muted-foreground">{motivo.length}/150</p>
               </div>

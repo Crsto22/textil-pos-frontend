@@ -18,7 +18,7 @@ import {
   QrCodeIcon,
   TrashIcon,
   XCircleIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { useAuth } from "@/lib/auth/auth-context"
@@ -81,21 +81,21 @@ function SucursalCard({
       disabled={disabled}
       className={`relative flex w-full items-start gap-3 rounded-xl border-2 p-3.5 text-left transition-all disabled:cursor-not-allowed ${
         selected
-          ? "border-blue-500 bg-blue-50 shadow-sm dark:border-blue-500 dark:bg-blue-900/15"
+          ? "border-brand-accent bg-brand-surface shadow-sm dark:border-brand-accent dark:bg-brand-surface/15"
           : "border-border bg-card hover:border-muted-foreground/40 hover:bg-muted/30"
       } ${disabled && !selected ? "opacity-60" : ""}`}
     >
       <div
         className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-          selected ? "bg-blue-100 dark:bg-blue-900/40" : "bg-muted"
+          selected ? "bg-brand-surface dark:bg-brand-surface/40" : "bg-muted"
         }`}
       >
         <BuildingStorefrontIcon
-          className={`h-4 w-4 ${selected ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground"}`}
+          className={`h-4 w-4 ${selected ? "text-brand-ink dark:text-brand-ink" : "text-muted-foreground"}`}
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className={`truncate text-sm font-semibold ${selected ? "text-blue-700 dark:text-blue-300" : "text-foreground"}`}>
+        <p className={`truncate text-sm font-semibold ${selected ? "text-brand-ink dark:text-brand-ink" : "text-foreground"}`}>
           {sucursal.nombre}
         </p>
         {sucursal.ciudad && (
@@ -104,7 +104,7 @@ function SucursalCard({
         <span
           className={`mt-1.5 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
             isAlmacen
-              ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400"
+              ? "bg-brand-surface text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink"
               : "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
           }`}
         >
@@ -112,7 +112,7 @@ function SucursalCard({
         </span>
       </div>
       {selected && (
-        <CheckCircleIcon className="absolute right-3 top-3 h-5 w-5 shrink-0 text-blue-500" />
+        <CheckCircleIcon className="absolute right-3 top-3 h-5 w-5 shrink-0 text-brand-ink" />
       )}
     </button>
   )
@@ -137,7 +137,7 @@ function StepHeader({
         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
           done
             ? "bg-emerald-500 text-white"
-            : "bg-blue-600 text-white"
+            : "bg-brand text-white"
         }`}
       >
         {done ? <CheckCircleIcon className="h-4 w-4" /> : number}
@@ -503,7 +503,7 @@ export default function NuevoTraspasoPage() {
             Mueve unidades de inventario entre sucursales.
           </p>
         </div>
-        <div className="hidden shrink-0 items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700 dark:bg-blue-900/20 dark:text-blue-300 sm:inline-flex">
+        <div className="hidden shrink-0 items-center gap-2 rounded-lg bg-brand-surface px-3 py-2 text-xs font-medium text-brand-ink dark:bg-brand-surface/20 dark:text-brand-ink sm:inline-flex">
           <ArrowsRightLeftIcon className="h-4 w-4" />
           Traspaso grupal
         </div>
@@ -616,18 +616,18 @@ export default function NuevoTraspasoPage() {
                         value={searchVariante}
                         onChange={(e) => setSearchVariante(e.target.value)}
                         placeholder="Buscar por nombre, SKU o codigo de barras..."
-                        className="w-full rounded-lg border bg-background py-2.5 pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                        className="w-full rounded-lg border bg-background py-2.5 pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                       />
                       {loadingVariantes && (
                         <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                          <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+                          <div className="h-4 w-4 animate-spin rounded-full border-2 border-brand-accent border-t-transparent" />
                         </div>
                       )}
                     </div>
                     <button
                       type="button"
                       onClick={toggleScanner}
-                      className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                      className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent/20 ${
                         scannerActive
                           ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/70 dark:bg-emerald-500/10 dark:text-emerald-200"
                           : "border-border bg-background text-muted-foreground hover:bg-muted/50"
@@ -677,7 +677,7 @@ export default function NuevoTraspasoPage() {
                             </div>
                             <div className="shrink-0 text-right">
                               {alreadyAdded ? (
-                                <span className="text-xs font-medium text-blue-600">Agregado</span>
+                                <span className="text-xs font-medium text-brand-ink">Agregado</span>
                               ) : (
                                 <>
                                   <p className="text-sm font-semibold">{v.stock ?? 0}</p>
@@ -813,7 +813,7 @@ export default function NuevoTraspasoPage() {
                     value={motivo}
                     onChange={(e) => setMotivo(e.target.value)}
                     placeholder="Ej. Reposicion semanal"
-                    className="w-full rounded-lg border bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-lg border bg-background px-3 py-2.5 text-sm placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                   />
                   <p className="text-right text-xs text-muted-foreground">{motivo.length}/255</p>
                 </div>
@@ -832,7 +832,7 @@ export default function NuevoTraspasoPage() {
             <button
               type="submit"
               disabled={!canSubmit}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? (
                 <>
@@ -859,11 +859,11 @@ export default function NuevoTraspasoPage() {
                 Ruta del traspaso
               </p>
               <div className="flex items-center gap-2">
-                <div className={`min-w-0 flex-1 rounded-lg border px-3 py-2.5 ${sucursalOrigen ? "border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-900/15" : "border-dashed border-border bg-muted/20"}`}>
+                <div className={`min-w-0 flex-1 rounded-lg border px-3 py-2.5 ${sucursalOrigen ? "border-brand-line bg-brand-surface dark:border-brand-accent dark:bg-brand-surface/15" : "border-dashed border-border bg-muted/20"}`}>
                   {sucursalOrigen ? (
                     <>
-                      <p className="truncate text-xs font-semibold text-blue-700 dark:text-blue-300">{sucursalOrigen.nombre}</p>
-                      <p className="text-xs text-blue-500/70">{sucursalOrigen.tipo === "ALMACEN" ? "Almacen" : "Venta"}</p>
+                      <p className="truncate text-xs font-semibold text-brand-ink dark:text-brand-ink">{sucursalOrigen.nombre}</p>
+                      <p className="text-xs text-brand-ink/70">{sucursalOrigen.tipo === "ALMACEN" ? "Almacen" : "Venta"}</p>
                     </>
                   ) : (
                     <p className="text-xs text-muted-foreground">Origen</p>
@@ -894,7 +894,7 @@ export default function NuevoTraspasoPage() {
                   <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Productos ({items.length})
                   </p>
-                  <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                  <span className="rounded-full bg-brand-surface px-2 py-0.5 text-xs font-bold text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
                     {totalCantidad} unid.
                   </span>
                 </div>

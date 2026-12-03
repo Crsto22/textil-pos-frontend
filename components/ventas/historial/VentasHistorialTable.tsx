@@ -10,7 +10,7 @@ import {
   EyeIcon,
   NoSymbolIcon,
   TicketIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import {
@@ -146,7 +146,7 @@ function DeliveryMethod({ method }: { method: string | null | undefined }) {
   const normalized = normalizeValue(method)
   if (normalized === "SHALOM") {
     return (
-      <span className="inline-flex items-center gap-2 whitespace-nowrap font-semibold text-slate-700 dark:text-slate-200">
+      <span className="inline-flex items-center gap-2 whitespace-nowrap font-semibold text-stone-700 dark:text-stone-200">
         <Image
           src="/img/shalom-delivery.png"
           alt="Shalom"
@@ -160,7 +160,7 @@ function DeliveryMethod({ method }: { method: string | null | undefined }) {
   }
   if (normalized === "PICKUP") {
     return (
-      <span className="inline-flex items-center gap-2 whitespace-nowrap font-semibold text-slate-700 dark:text-slate-200">
+      <span className="inline-flex items-center gap-2 whitespace-nowrap font-semibold text-stone-700 dark:text-stone-200">
         <span className="flex h-6 w-6 items-center justify-center rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
           <BuildingStorefrontIcon className="h-4 w-4" />
         </span>
@@ -205,7 +205,7 @@ export function VentasHistorialTable({
   const colSpan = hideSunat ? 11 : 12
 
   return (
-    <section className="space-y-3 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+    <section className="space-y-3 rounded-2xl border border-stone-100 bg-white p-4 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80">
       {error && (
         <div className="flex items-center justify-between rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-900/20 dark:text-rose-300">
           <span>{error}</span>
@@ -333,11 +333,11 @@ export function VentasHistorialTable({
 
       <div className="space-y-3 lg:hidden">
         {loading ? (
-          <article className="rounded-2xl border border-slate-100 bg-slate-50/80 p-6 dark:border-slate-700 dark:bg-slate-900/40">
+          <article className="rounded-2xl border border-stone-100 bg-stone-50/80 p-6 dark:border-stone-700 dark:bg-stone-900/40">
             <LoaderSpinner text="Cargando ventas..." />
           </article>
         ) : ventas.length === 0 ? (
-          <article className="rounded-2xl border border-slate-100 bg-slate-50/80 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+          <article className="rounded-2xl border border-stone-100 bg-stone-50/80 p-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
             Sin ventas para los filtros seleccionados
           </article>
         ) : (
@@ -353,27 +353,27 @@ export function VentasHistorialTable({
                   onViewDetail(venta)
                 }
               }}
-              className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 text-left transition hover:border-slate-200 hover:bg-white dark:border-slate-700 dark:bg-slate-900/40 dark:hover:bg-slate-900/70"
+              className="rounded-2xl border border-stone-100 bg-stone-50/70 p-4 text-left transition hover:border-stone-200 hover:bg-white dark:border-stone-700 dark:bg-stone-900/40 dark:hover:bg-stone-900/70"
             >
               <div className="flex items-start gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                      <p className="truncate text-sm font-semibold text-stone-800 dark:text-stone-100">
                         {venta.nombreCliente || "Sin cliente"}
                       </p>
-                      <p className="mt-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                      <p className="mt-1 text-xs font-semibold text-brand-ink dark:text-brand-ink">
                         Pedido #{venta.idVenta}
                       </p>
-                      <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="mt-1 text-xs text-stone-500 dark:text-stone-400">
                         <SaleDate value={venta.fecha} />
                       </div>
                     </div>
-                    <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-300 dark:text-slate-600" />
+                    <ChevronRightIcon className="h-4 w-4 shrink-0 text-stone-300 dark:text-stone-600" />
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex rounded-full bg-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+                    <span className="inline-flex rounded-full bg-stone-200 px-2.5 py-1 text-[11px] font-semibold text-stone-700 dark:bg-stone-700 dark:text-stone-200">
                       {venta.tipoComprobante}
                     </span>
                     <span
@@ -386,19 +386,19 @@ export function VentasHistorialTable({
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Envío
                   </p>
                   <div className="mt-1 text-xs">
                     <DeliveryMethod method={venta.metodoEntrega} />
                   </div>
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Comprobante
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                     {formatComprobante(venta)}
                   </p>
                   <OrigenBadge origen={venta.origen} />
@@ -408,41 +408,41 @@ export function VentasHistorialTable({
                     </p>
                   )}
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Total
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                     {formatMonto(venta.total, venta.moneda)}
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Items y pagos
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                     {venta.items} item(s)
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
                     {venta.pagos} pago(s)
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     Usuario
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="mt-1 text-xs font-semibold text-stone-700 dark:text-stone-200">
                     {venta.nombreUsuario || "Sin usuario"}
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
                     {venta.nombreSucursal || "Sin sucursal"}
                   </p>
                 </div>
               </div>
 
               {!hideSunat && (
-                <div className="mt-2 rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <div className="mt-2 rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                     SUNAT
                   </p>
                   <div className="mt-1">
@@ -458,7 +458,7 @@ export function VentasHistorialTable({
                     event.stopPropagation()
                     onViewDetail(venta)
                   }}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-brand-line bg-brand-surface px-3 py-2.5 text-xs font-semibold text-brand-ink transition hover:bg-brand-surface dark:border-brand-accent/30 dark:bg-brand/10 dark:text-brand-ink"
                 >
                   <EyeIcon className="h-4 w-4" />
                   Ver detalle
@@ -491,7 +491,7 @@ export function VentasHistorialTable({
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-700/60">
+      <div className="flex items-center justify-between border-t border-stone-100 pt-3 dark:border-stone-700/60">
         <p className="text-xs text-muted-foreground">
           {totalElements} ventas
           {totalPages > 0 && ` - Pagina ${page + 1} de ${totalPages}`}
@@ -501,7 +501,7 @@ export function VentasHistorialTable({
             type="button"
             disabled={!canGoPrev}
             onClick={() => onPageChange(page - 1)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
           >
             Anterior
           </button>
@@ -509,7 +509,7 @@ export function VentasHistorialTable({
             type="button"
             disabled={!canGoNext}
             onClick={() => onPageChange(page + 1)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
           >
             Siguiente
           </button>
@@ -607,7 +607,7 @@ function ActionButtons({
         <button
           type="button"
           onClick={(event) => event.stopPropagation()}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800"
         >
           {isBusy ? (
             <ArrowPathIcon className="h-4 w-4 animate-spin" />
@@ -623,7 +623,7 @@ function ActionButtons({
         <DropdownMenuSeparator />
 
         <DropdownMenuItem onClick={() => onViewDetail(venta)}>
-          <EyeIcon className="mr-2 h-4 w-4 text-slate-500" />
+          <EyeIcon className="mr-2 h-4 w-4 text-stone-500" />
           Ver detalle
         </DropdownMenuItem>
 
@@ -633,7 +633,7 @@ function ActionButtons({
               if (canGenerarNotaCredito) onGenerarNotaCredito(venta)
             }}
             disabled={!canGenerarNotaCredito}
-            className="text-sky-700 focus:text-sky-700 dark:text-sky-400"
+            className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
           >
             <DocumentTextIcon className="mr-2 h-4 w-4" />
             Generar nota de credito
@@ -687,7 +687,7 @@ function ActionButtons({
         <DropdownMenuItem
           onClick={() => onOpenPdf(venta)}
           disabled={openingPdfVentaId !== null || downloadingPdfVentaId !== null}
-          className="text-blue-700 focus:text-blue-700 dark:text-blue-400"
+          className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
         >
           {openingPdfVentaId === venta.idVenta ? (
             <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />
@@ -733,7 +733,7 @@ function ActionButtons({
             <DropdownMenuItem
               onClick={() => onDownloadCdr(venta)}
               disabled={downloadingCdrVentaId !== null}
-              className="text-indigo-700 focus:text-indigo-700 dark:text-indigo-400"
+              className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
             >
               {downloadingCdrVentaId === venta.idVenta ? (
                 <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />
@@ -771,7 +771,7 @@ function ActionButtons({
               <DropdownMenuItem
                 onClick={() => onDownloadBajaCdr(venta)}
                 disabled={downloadingBajaCdrVentaId !== null}
-                className="text-purple-700 focus:text-purple-700 dark:text-purple-400"
+                className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
               >
                 {downloadingBajaCdrVentaId === venta.idVenta ? (
                   <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />

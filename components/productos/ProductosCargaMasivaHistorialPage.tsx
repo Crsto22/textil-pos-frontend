@@ -6,7 +6,7 @@ import {
   ChevronRightIcon,
   DocumentTextIcon,
   FunnelIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import Link from "next/link"
 import { useMemo, useState } from "react"
 
@@ -180,7 +180,7 @@ export function ProductosCargaMasivaHistorialPage() {
               <select
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
-                className="h-10 rounded-lg border bg-background pl-9 pr-8 text-sm text-foreground outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                className="h-10 rounded-lg border bg-background pl-9 pr-8 text-sm text-foreground outline-none transition focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
               >
                 <option value="ALL">Filtrar por Fecha</option>
                 {dateOptions.map((dateKey) => (
@@ -196,7 +196,7 @@ export function ProductosCargaMasivaHistorialPage() {
               <select
                 value={userFilter}
                 onChange={(e) => setUserFilter(e.target.value)}
-                className="h-10 rounded-lg border bg-background pl-9 pr-8 text-sm text-foreground outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                className="h-10 rounded-lg border bg-background pl-9 pr-8 text-sm text-foreground outline-none transition focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
               >
                 <option value="ALL">Filtrar por Usuario</option>
                 {userOptions.map((userName) => (
@@ -274,7 +274,7 @@ export function ProductosCargaMasivaHistorialPage() {
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">
-                        <span className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400">
+                        <span className="inline-flex items-center gap-2 text-brand-ink dark:text-brand-ink">
                           <DocumentTextIcon className="h-4 w-4" />
                           {item.nombreArchivo}
                         </span>

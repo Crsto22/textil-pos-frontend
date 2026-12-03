@@ -22,7 +22,7 @@ import {
   PencilSquareIcon,
   UserGroupIcon,
   XCircleIcon,
-} from "@heroicons/react/24/outline";
+} from "@/components/icons/heroicons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PaginationResponsive } from "@/components/ui/pagination-responsive";
@@ -277,7 +277,7 @@ export default function ResumenPage() {
             </TabsTrigger>
             <TabsTrigger
               value="horas"
-              className="min-w-0 px-4 data-[state=active]:text-blue-700 sm:min-w-44 dark:data-[state=active]:text-blue-300"
+              className="min-w-0 px-4 data-[state=active]:text-brand-ink sm:min-w-44 dark:data-[state=active]:text-brand-ink"
             >
               <ClockIcon className="h-4 w-4" />
               Horas
@@ -378,7 +378,7 @@ function WeeklyTable({
                     </Td>
                     <Td>
                       <div className="flex min-w-[240px] items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-surface text-xs font-bold text-brand-ink dark:bg-brand/15 dark:text-brand-ink">
                           {initials(row.trabajador)}
                         </span>
                         <span className="min-w-0">
@@ -419,7 +419,7 @@ function WeeklyTable({
                       ),
                     )}
                     {showHours ? (
-                      <td className="whitespace-nowrap border-l px-4 py-3 text-center font-semibold text-blue-700 dark:text-blue-300">
+                      <td className="whitespace-nowrap border-l px-4 py-3 text-center font-semibold text-brand-ink dark:text-brand-ink">
                         {formatDurationSeconds(totalSeconds)}
                       </td>
                     ) : null}
@@ -464,12 +464,12 @@ function StatusLegend() {
     { icon: ExclamationTriangleIcon, label: "Registro incompleto", className: "text-red-700 dark:text-red-300" },
     { icon: ExclamationTriangleIcon, label: "Requiere revision", className: "text-red-700 dark:text-red-300" },
     { icon: QuestionMarkCircleIcon, label: "Falta salida", className: "text-amber-700 dark:text-amber-300" },
-    { icon: ClockIcon, label: "En curso", className: "text-blue-700 dark:text-blue-300" },
-    { icon: ClockIcon, label: "Pendiente", className: "text-slate-600 dark:text-slate-300" },
-    { icon: MoonIcon, label: "Descanso", className: "text-violet-700 dark:text-violet-300" },
-    { icon: CheckCircleIcon, label: "Trabajo en descanso", className: "text-cyan-700 dark:text-cyan-300" },
-    { icon: QuestionMarkCircleIcon, label: "Sin registro", className: "text-slate-600 dark:text-slate-300" },
-    { icon: MinusIcon, label: "Día futuro", className: "text-slate-500" },
+    { icon: ClockIcon, label: "En curso", className: "text-brand-ink dark:text-brand-ink" },
+    { icon: ClockIcon, label: "Pendiente", className: "text-stone-600 dark:text-stone-300" },
+    { icon: MoonIcon, label: "Descanso", className: "text-brand-ink dark:text-brand-ink" },
+    { icon: CheckCircleIcon, label: "Trabajo en descanso", className: "text-brand-ink dark:text-brand-ink" },
+    { icon: QuestionMarkCircleIcon, label: "Sin registro", className: "text-stone-600 dark:text-stone-300" },
+    { icon: MinusIcon, label: "Día futuro", className: "text-stone-500" },
   ];
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
@@ -564,7 +564,7 @@ function attendanceVisual(day: ResumenAsistencia) {
     return {
       icon: MinusIcon,
       label: "Día futuro",
-      className: "text-slate-400",
+      className: "text-stone-400",
     };
   if (day.salidaAnticipada)
     return {
@@ -612,33 +612,33 @@ function attendanceVisual(day: ResumenAsistencia) {
     return {
       icon: ClockIcon,
       label: "Jornada en curso",
-      className: "bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300",
+      className: "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
     };
   if (day.estado === "PENDIENTE")
     return {
       icon: ClockIcon,
       label: "Pendiente de marcación",
-      className: "bg-slate-100 text-slate-600 dark:bg-slate-500/15 dark:text-slate-300",
+      className: "bg-stone-100 text-stone-600 dark:bg-stone-500/15 dark:text-stone-300",
     };
   if (day.estado === "DESCANSO")
     return {
       icon: MoonIcon,
       label: "Día de descanso",
-      className: "bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300",
+      className: "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
     };
   if (day.estado === "TRABAJO_EN_DESCANSO")
     return {
       icon: CheckCircleIcon,
       label: "Trabajo en descanso",
-      className: "bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300",
+      className: "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
     };
   if (day.estado === "SIN_REGISTRO")
     return {
       icon: QuestionMarkCircleIcon,
       label: "Sin registro",
-      className: "bg-slate-100 text-slate-600 dark:bg-slate-500/15 dark:text-slate-300",
+      className: "bg-stone-100 text-stone-600 dark:bg-stone-500/15 dark:text-stone-300",
     };
-  return { icon: MinusIcon, label: "Sin información", className: "text-slate-400" };
+  return { icon: MinusIcon, label: "Sin información", className: "text-stone-400" };
 }
 
 function AttendanceDetailDialog({
@@ -790,7 +790,7 @@ function RevisionMarksPanel({
                   <NoSymbolIcon className="h-5 w-5" />
                 </button>
               ) : (
-                <span className="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-600 dark:bg-slate-500/15 dark:text-slate-300">
+                <span className="shrink-0 rounded-full bg-stone-100 px-2 py-1 text-xs text-stone-600 dark:bg-stone-500/15 dark:text-stone-300">
                   Anulada
                 </span>
               )}

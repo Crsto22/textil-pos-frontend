@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { PhotoIcon, PlusIcon, SwatchIcon } from "@heroicons/react/24/outline"
+import { PhotoIcon, PlusIcon, SwatchIcon } from "@/components/icons/heroicons"
 
 import type { Color } from "@/lib/types/color"
 import type { Talla } from "@/lib/types/talla"
@@ -26,7 +26,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 export function ProductoLabelPreview({
@@ -53,7 +53,7 @@ export function ProductoLabelPreview({
         className="group block w-full rounded-[26px] border-0 bg-transparent p-0 text-left"
       >
         <div className="overflow-hidden rounded-[26px] bg-muted/40 shadow-sm dark:bg-muted/15">
-          <div className="relative m-4 h-[220px] overflow-hidden rounded-[24px] bg-white/35 ring-1 ring-sky-400/60 dark:bg-slate-950/35 dark:ring-sky-500/40">
+          <div className="relative m-4 h-[220px] overflow-hidden rounded-[24px] bg-white/35 ring-1 ring-brand-accent/60 dark:bg-stone-950/35 dark:ring-brand-accent/40">
             {previewImageUrl ? (
               <Image
                 src={previewImageUrl}
@@ -63,7 +63,7 @@ export function ProductoLabelPreview({
                 className="object-contain p-3"
               />
             ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
+              <div className="flex h-full flex-col items-center justify-center gap-3 text-stone-500 dark:text-stone-400">
                 <PhotoIcon className="h-14 w-14" />
                 <span className="text-[15px] font-semibold uppercase tracking-[0.08em]">
                   {displayName}
@@ -72,7 +72,7 @@ export function ProductoLabelPreview({
             )}
           </div>
 
-          <div className="bg-slate-700 px-4 py-3 text-center text-[11px] font-semibold text-white transition-colors group-hover:bg-slate-800 dark:bg-slate-800 dark:group-hover:bg-slate-700">
+          <div className="bg-stone-700 px-4 py-3 text-center text-[11px] font-semibold text-white transition-colors group-hover:bg-stone-800 dark:bg-stone-800 dark:group-hover:bg-stone-700">
             Haz clic para subir imagen
           </div>
         </div>
@@ -152,7 +152,7 @@ export function ProductoLabelPreview({
                 className={cn(
                   "flex h-8 w-8 items-center justify-center rounded-full transition-transform hover:scale-105",
                   isActive
-                    ? "bg-background ring-2 ring-slate-300 dark:ring-slate-700"
+                    ? "bg-background ring-2 ring-stone-300 dark:ring-stone-700"
                     : "bg-background shadow-sm"
                 )}
               >

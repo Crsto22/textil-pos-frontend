@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline"
+import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons/heroicons"
 
 interface CategoryOption {
   id: number
@@ -34,7 +34,7 @@ function normalizeHexColor(value: string | null | undefined): string {
   const trimmed = String(value ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 export default function CategoryFilter({
@@ -82,8 +82,8 @@ export default function CategoryFilter({
           className={[
             "shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-150",
             activeCategoryId === null
-              ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm"
-              : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700",
+              ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 shadow-sm"
+              : "bg-white text-stone-600 border border-stone-200 hover:border-stone-300 hover:bg-stone-50 dark:bg-stone-800 dark:text-stone-300 dark:border-stone-700 dark:hover:bg-stone-700",
           ].join(" ")}
         >
           Todos
@@ -96,8 +96,8 @@ export default function CategoryFilter({
             className={[
               "shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-150",
               activeCategoryId === category.id
-                ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm"
-                : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700",
+                ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900 shadow-sm"
+                : "bg-white text-stone-600 border border-stone-200 hover:border-stone-300 hover:bg-stone-50 dark:bg-stone-800 dark:text-stone-300 dark:border-stone-700 dark:hover:bg-stone-700",
             ].join(" ")}
           >
             {category.name}
@@ -109,19 +109,19 @@ export default function CategoryFilter({
             <button
               onClick={onCategoryPrevPage}
               disabled={!canGoPrevCategoryPage}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-600 transition-all duration-150 hover:border-stone-300 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
               title="Categorias anteriores"
               aria-label="Categorias anteriores"
             >
               <ChevronLeftIcon className="h-3.5 w-3.5" />
             </button>
-            <span className="text-[10px] font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] font-semibold tabular-nums text-stone-500 dark:text-stone-400">
               {safeCategoryPage + 1}/{safeTotalCategoryPages}
             </span>
             <button
               onClick={onCategoryNextPage}
               disabled={!canGoNextCategoryPage}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-600 transition-all duration-150 hover:border-stone-300 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
               title="Siguientes categorias"
               aria-label="Siguientes categorias"
             >
@@ -139,8 +139,8 @@ export default function CategoryFilter({
             className={[
               "shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all duration-150",
               activeColorId === null
-                ? "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900"
-                : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700",
+                ? "border-stone-900 bg-stone-900 text-white dark:border-white dark:bg-white dark:text-stone-900"
+                : "border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700",
             ].join(" ")}
           >
             Todos
@@ -154,8 +154,8 @@ export default function CategoryFilter({
               className={[
                 "h-6 w-6 shrink-0 rounded-full border-2 transition-all duration-150",
                 activeColorId === color.id
-                  ? "border-blue-500 scale-110 shadow-md"
-                  : "border-white dark:border-slate-800 hover:scale-110",
+                  ? "border-brand-accent scale-110 shadow-md"
+                  : "border-white dark:border-stone-800 hover:scale-110",
               ].join(" ")}
               style={{ backgroundColor: normalizeHexColor(color.hex) }}
             />
@@ -166,19 +166,19 @@ export default function CategoryFilter({
               <button
                 onClick={onColorPrevPage}
                 disabled={!canGoPrevColorPage}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-600 transition-all duration-150 hover:border-stone-300 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
                 title="Colores anteriores"
                 aria-label="Colores anteriores"
               >
                 <ChevronLeftIcon className="h-3.5 w-3.5" />
               </button>
-              <span className="text-[10px] font-semibold tabular-nums text-slate-500 dark:text-slate-400">
+              <span className="text-[10px] font-semibold tabular-nums text-stone-500 dark:text-stone-400">
                 {safeColorPage + 1}/{safeTotalColorPages}
               </span>
               <button
                 onClick={onColorNextPage}
                 disabled={!canGoNextColorPage}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-600 transition-all duration-150 hover:border-stone-300 hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
                 title="Siguientes colores"
                 aria-label="Siguientes colores"
               >

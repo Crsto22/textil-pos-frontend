@@ -6,7 +6,7 @@ import {
   PencilSquareIcon,
   PlusIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import { Button } from "@/components/ui/button"
@@ -187,7 +187,7 @@ export function GuiaCatalogoCrudPage<TItem, TForm, TPayload>({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="h-10 w-full rounded-lg border bg-background py-2 pl-9 pr-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                className="h-10 w-full rounded-lg border bg-background py-2 pl-9 pr-3 text-sm outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
               />
             </div>
             <Button type="button" onClick={() => setShowCreate(true)} className="h-10 shrink-0">
@@ -330,13 +330,13 @@ export function GuiaCatalogoCrudPage<TItem, TForm, TPayload>({
       {isMobile ? (
         <Sheet open={showCreate} onOpenChange={(open) => !createSaving && setShowCreate(open)}>
           <SheetContent side="bottom" className="flex h-[85dvh] flex-col gap-0 p-0">
-            <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+            <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
               <SheetTitle className="text-sm">Nuevo {singularLabel}</SheetTitle>
             </SheetHeader>
             <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-3">
               {createFormBody}
             </div>
-            <div className="shrink-0 border-t border-slate-100 p-4 dark:border-slate-700/60">
+            <div className="shrink-0 border-t border-stone-100 p-4 dark:border-stone-700/60">
               <div className="flex gap-2">
                 <Button type="button" variant="outline" className="flex-1" disabled={createSaving} onClick={() => setShowCreate(false)}>
                   Cancelar
@@ -374,7 +374,7 @@ export function GuiaCatalogoCrudPage<TItem, TForm, TPayload>({
       {isMobile ? (
         <Sheet open={editTarget !== null} onOpenChange={(open) => !editSaving && !open && setEditTarget(null)}>
           <SheetContent side="bottom" className="flex h-[85dvh] flex-col gap-0 p-0">
-            <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+            <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
               <SheetTitle className="text-sm">
                 Editar {editTarget ? getItemTitle(editTarget) : singularLabel}
               </SheetTitle>
@@ -382,7 +382,7 @@ export function GuiaCatalogoCrudPage<TItem, TForm, TPayload>({
             <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-3">
               {editFormBody}
             </div>
-            <div className="shrink-0 border-t border-slate-100 p-4 dark:border-slate-700/60">
+            <div className="shrink-0 border-t border-stone-100 p-4 dark:border-stone-700/60">
               <div className="flex gap-2">
                 <Button type="button" variant="outline" className="flex-1" disabled={editSaving} onClick={() => setEditTarget(null)}>
                   Cancelar
@@ -422,7 +422,7 @@ export function GuiaCatalogoCrudPage<TItem, TForm, TPayload>({
       {isMobile ? (
         <Sheet open={deleteTarget !== null} onOpenChange={(open) => !deleteSaving && !open && setDeleteTarget(null)}>
           <SheetContent side="bottom" className="flex flex-col gap-0 p-0">
-            <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+            <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
               <SheetTitle className="text-sm">Eliminar {singularLabel}</SheetTitle>
             </SheetHeader>
             <div className="px-4 pb-2 pt-4 text-sm text-muted-foreground">

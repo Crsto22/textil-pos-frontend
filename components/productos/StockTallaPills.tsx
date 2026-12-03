@@ -133,14 +133,14 @@ export function StockTallaPills({
         <span
           key={`${item.label}-${item.stock}`}
           className={cn(
-            "inline-flex items-center overflow-hidden rounded-lg border bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900/40",
+            "inline-flex items-center overflow-hidden rounded-lg border bg-white shadow-sm dark:border-stone-700 dark:bg-stone-900/40",
             compact && "gap-0"
           )}
         >
-          <span className="bg-slate-800 px-2 py-1 text-[10px] font-bold uppercase text-white dark:bg-slate-100 dark:text-slate-900">
+          <span className="bg-stone-800 px-2 py-1 text-[10px] font-bold uppercase text-white dark:bg-stone-100 dark:text-stone-900">
             {item.label}
           </span>
-          <span className="px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200">
+          <span className="px-2.5 py-1 text-[11px] font-medium text-stone-700 dark:text-stone-200">
             {item.stock}
           </span>
         </span>

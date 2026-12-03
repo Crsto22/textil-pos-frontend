@@ -6,7 +6,7 @@ import {
     IdentificationIcon,
     PencilSquareIcon,
     TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { UsuariosTableSkeleton } from "@/components/usuarios/UsuariosTableSkeleton"
 import { UserAvatar } from "@/components/ui/user-avatar"
@@ -41,25 +41,25 @@ function UsuariosTableComponent({
 }: UsuariosTableProps) {
     if (loading) {
         return (
-            <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+            <div className="overflow-hidden rounded-2xl border border-stone-100 bg-white shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80">
                 <div className="space-y-3 p-3 sm:hidden">
                     {[0, 1, 2].map((item) => (
                         <div
                             key={item}
-                            className="rounded-2xl border border-slate-100 bg-slate-50/80 p-4 dark:border-slate-700 dark:bg-slate-900/40"
+                            className="rounded-2xl border border-stone-100 bg-stone-50/80 p-4 dark:border-stone-700 dark:bg-stone-900/40"
                         >
                             <div className="flex items-center gap-3">
-                                <div className="h-11 w-11 animate-pulse rounded-full bg-slate-200 dark:bg-slate-700" />
+                                <div className="h-11 w-11 animate-pulse rounded-full bg-stone-200 dark:bg-stone-700" />
                                 <div className="min-w-0 flex-1 space-y-2">
-                                    <div className="h-4 w-36 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-                                    <div className="h-3 w-24 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+                                    <div className="h-4 w-36 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+                                    <div className="h-3 w-24 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
                                 </div>
                             </div>
                             <div className="mt-4 grid grid-cols-2 gap-2">
-                                <div className="h-14 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-700" />
-                                <div className="h-14 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-700" />
+                                <div className="h-14 animate-pulse rounded-xl bg-stone-200 dark:bg-stone-700" />
+                                <div className="h-14 animate-pulse rounded-xl bg-stone-200 dark:bg-stone-700" />
                             </div>
-                            <div className="mt-2 h-14 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-700" />
+                            <div className="mt-2 h-14 animate-pulse rounded-xl bg-stone-200 dark:bg-stone-700" />
                         </div>
                     ))}
                 </div>
@@ -79,8 +79,8 @@ function UsuariosTableComponent({
 
     if (users.length === 0) {
         return (
-            <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
-                <div className="px-4 py-14 text-center text-sm text-slate-400 dark:text-slate-500">
+            <div className="overflow-hidden rounded-2xl border border-stone-100 bg-white shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80">
+                <div className="px-4 py-14 text-center text-sm text-stone-400 dark:text-stone-500">
                     {isSearchMode
                         ? "No se encontraron resultados"
                         : "No se encontraron usuarios"}
@@ -90,7 +90,7 @@ function UsuariosTableComponent({
     }
 
     return (
-        <div className="overflow-hidden dark:border-slate-700/60 dark:bg-slate-800/80">
+        <div className="overflow-hidden dark:border-stone-700/60 dark:bg-stone-800/80">
             {/* Mobile cards */}
             <div className="space-y-3 p-3 sm:hidden">
                 {users.map((usuario) => {
@@ -127,8 +127,8 @@ function UsuariosTableComponent({
                             tabIndex={0}
                             className={`w-full rounded-2xl border bg-white p-4 text-left transition ${
                                 isSelected
-                                    ? "border-blue-200 bg-blue-50/70 shadow-[0_10px_30px_rgba(59,130,246,0.08)] dark:border-blue-500/30 dark:bg-blue-500/10"
-                                    : "border-slate-100 bg-slate-50/70 hover:border-slate-200 hover:bg-white dark:border-slate-700 dark:bg-slate-900/40 dark:hover:bg-slate-900/70"
+                                    ? "border-brand-line bg-brand-surface/70 shadow-[0_10px_30px_rgba(59,130,246,0.08)] dark:border-brand-accent/30 dark:bg-brand/10"
+                                    : "border-stone-100 bg-stone-50/70 hover:border-stone-200 hover:bg-white dark:border-stone-700 dark:bg-stone-900/40 dark:hover:bg-stone-900/70"
                             }`}
                         >
                             <div className="flex items-start gap-3">
@@ -143,18 +143,18 @@ function UsuariosTableComponent({
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                                            <p className="truncate text-sm font-semibold text-stone-800 dark:text-stone-100">
                                                 {usuario.nombre} {usuario.apellido}
                                             </p>
-                                            <p className="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">
+                                            <p className="mt-1 truncate text-xs text-stone-500 dark:text-stone-400">
                                                 {usuario.correo}
                                             </p>
                                         </div>
                                         <ChevronRightIcon
                                             className={`h-4 w-4 shrink-0 ${
                                                 isSelected
-                                                    ? "text-blue-500"
-                                                    : "text-slate-300 dark:text-slate-600"
+                                                    ? "text-brand-ink"
+                                                    : "text-stone-300 dark:text-stone-600"
                                             }`}
                                         />
                                     </div>
@@ -176,29 +176,29 @@ function UsuariosTableComponent({
                             </div>
 
                             <div className="mt-4 grid grid-cols-2 gap-2">
-                                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                                    <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                                         DNI
                                     </p>
-                                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
-                                        <IdentificationIcon className="h-3.5 w-3.5 text-slate-400" />
+                                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-stone-700 dark:text-stone-200">
+                                        <IdentificationIcon className="h-3.5 w-3.5 text-stone-400" />
                                         <span className="truncate">
                                             {usuario.dni || "Sin DNI"}
                                         </span>
                                     </p>
                                 </div>
-                                <div className="rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                                <div className="rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                                    <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                                         Sucursal
                                     </p>
-                                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
-                                        <BuildingStorefrontIcon className="h-3.5 w-3.5 text-slate-400" />
+                                    <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-stone-700 dark:text-stone-200">
+                                        <BuildingStorefrontIcon className="h-3.5 w-3.5 text-stone-400" />
                                         <span className="truncate">{sucursalDisplay}</span>
                                     </p>
                                     {sucursalesAdicionales.length > 0 && (
                                         <div className="mt-0.5 ml-5">
                                             {sucursalesAdicionales.map((nombre) => (
-                                                <span key={nombre} className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                                <span key={nombre} className="block text-[11px] font-medium text-stone-500 dark:text-stone-400">
                                                     {nombre}
                                                 </span>
                                             ))}
@@ -207,12 +207,12 @@ function UsuariosTableComponent({
                                 </div>
                             </div>
 
-                            <div className="mt-2 rounded-xl border border-slate-200/70 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                            <div className="mt-2 rounded-xl border border-stone-200/70 bg-white px-3 py-2.5 dark:border-stone-700 dark:bg-stone-800/80">
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                                     Correo
                                 </p>
-                                <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
-                                    <EnvelopeIcon className="h-3.5 w-3.5 text-slate-400" />
+                                <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-stone-700 dark:text-stone-200">
+                                    <EnvelopeIcon className="h-3.5 w-3.5 text-stone-400" />
                                     <span className="truncate">{usuario.correo}</span>
                                 </p>
                             </div>
@@ -224,7 +224,7 @@ function UsuariosTableComponent({
                                         event.stopPropagation()
                                         onEditUser(usuario)
                                     }}
-                                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300"
+                                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-brand-line bg-brand-surface px-3 py-2.5 text-xs font-semibold text-brand-ink transition hover:bg-brand-surface dark:border-brand-accent/30 dark:bg-brand/10 dark:text-brand-ink"
                                     aria-label={`Editar a ${usuario.nombre} ${usuario.apellido}`}
                                 >
                                     <PencilSquareIcon className="h-4 w-4" />
@@ -313,7 +313,7 @@ function UsuariosTableComponent({
                                         onClick={() => onSelectUser(usuario)}
                                         className={`cursor-pointer border-b transition-colors last:border-0 ${
                                             isSelected
-                                                ? "bg-blue-50/70 dark:bg-blue-500/10"
+                                                ? "bg-brand-surface/70 dark:bg-brand/10"
                                                 : "hover:bg-muted/30"
                                         }`}
                                     >
@@ -384,7 +384,7 @@ function UsuariosTableComponent({
                                                             event.stopPropagation()
                                                             onEditUser(usuario)
                                                         }}
-                                                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-blue-600 transition-colors hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-500/10"
+                                                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-brand-ink transition-colors hover:bg-brand-surface dark:text-brand-ink dark:hover:bg-brand/10"
                                                         aria-label={`Editar a ${usuario.nombre} ${usuario.apellido}`}
                                                         title="Editar usuario"
                                                     >
@@ -405,7 +405,7 @@ function UsuariosTableComponent({
                                                 </div>
                                                 <ChevronRightIcon
                                                     className={`h-4 w-4 shrink-0 transition-colors ${
-                                                        isSelected ? "text-blue-600" : "text-muted-foreground/50"
+                                                        isSelected ? "text-brand-ink" : "text-muted-foreground/50"
                                                     }`}
                                                     aria-hidden="true"
                                                 />

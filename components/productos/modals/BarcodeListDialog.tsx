@@ -1,8 +1,8 @@
 "use client"
 
 import { useCallback, useMemo, useState } from "react"
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline"
-import { Check, Minus, Plus, Printer } from "lucide-react"
+import { MagnifyingGlassIcon } from "@/components/icons/heroicons"
+import { Check, Minus, Plus, Printer } from "@/components/icons/lucide"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -198,8 +198,8 @@ function BarcodeCard({
         </div>
       )}
 
-      <div className="border-b border-slate-100 px-3 py-1.5">
-        <p className="truncate text-center text-[10px] font-medium text-slate-500">
+      <div className="border-b border-stone-100 px-3 py-1.5">
+        <p className="truncate text-center text-[10px] font-medium text-stone-500">
           {buildVariantLabel(item)}
         </p>
       </div>
@@ -210,7 +210,7 @@ function BarcodeCard({
             dangerouslySetInnerHTML={{ __html: svgMarkup }}
           />
         ) : (
-          <div className="rounded-md border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500">
+          <div className="rounded-md border border-dashed border-stone-200 px-4 py-6 text-center text-sm text-stone-500">
             No se pudo generar el código de barras
           </div>
         )}
@@ -218,24 +218,24 @@ function BarcodeCard({
 
       {selectionMode && selected && (
         <div
-          className="flex items-center justify-center gap-3 border-t border-slate-100 bg-slate-50 px-3 py-2"
+          className="flex items-center justify-center gap-3 border-t border-stone-100 bg-stone-50 px-3 py-2"
           onClick={(e) => e.stopPropagation()}
         >
           <button
             type="button"
             onClick={() => onQuantityChange(item.idProductoVariante, -1)}
             disabled={quantity <= 1}
-            className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition hover:bg-slate-200 disabled:opacity-40"
+            className="flex h-6 w-6 items-center justify-center rounded-full border border-stone-300 text-stone-600 transition hover:bg-stone-200 disabled:opacity-40"
           >
             <Minus className="h-3 w-3" />
           </button>
-          <span className="min-w-[24px] text-center text-sm font-semibold text-slate-700">
+          <span className="min-w-[24px] text-center text-sm font-semibold text-stone-700">
             {quantity}
           </span>
           <button
             type="button"
             onClick={() => onQuantityChange(item.idProductoVariante, 1)}
-            className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition hover:bg-slate-200"
+            className="flex h-6 w-6 items-center justify-center rounded-full border border-stone-300 text-stone-600 transition hover:bg-stone-200"
           >
             <Plus className="h-3 w-3" />
           </button>
@@ -247,7 +247,7 @@ function BarcodeCard({
 
 function BarcodeCardSkeleton() {
   return (
-    <div className="h-40 animate-pulse rounded-xl border bg-slate-100 dark:border-slate-700 dark:bg-white" />
+    <div className="h-40 animate-pulse rounded-xl border bg-stone-100 dark:border-stone-700 dark:bg-white" />
   )
 }
 
@@ -343,13 +343,13 @@ export function BarcodeListDialog({
         </DialogHeader>
 
         <div className="relative">
-          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
           <input
             type="text"
             placeholder="Buscar por nombre, SKU o código de barras..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800"
+            className="w-full rounded-lg border border-stone-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-stone-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-800"
           />
         </div>
 
@@ -371,7 +371,7 @@ export function BarcodeListDialog({
             disabled={loading || items.length === 0}
             className={cn(
               "gap-2",
-              selectionMode && "bg-blue-600 text-white hover:bg-blue-500"
+              selectionMode && "bg-brand text-white hover:bg-brand"
             )}
           >
             <Check className="h-4 w-4" />
@@ -390,7 +390,7 @@ export function BarcodeListDialog({
           )}
 
           <div className="ml-auto flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-semibold text-stone-500 dark:text-stone-400">
               Formato:
             </span>
             <Select
@@ -419,9 +419,9 @@ export function BarcodeListDialog({
               ))}
             </div>
           ) : items.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-200 py-12 text-center dark:border-slate-700">
-              <BarcodeIcon className="mx-auto mb-2 h-8 w-8 text-slate-300 dark:text-slate-600" />
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+            <div className="rounded-xl border border-dashed border-stone-200 py-12 text-center dark:border-stone-700">
+              <BarcodeIcon className="mx-auto mb-2 h-8 w-8 text-stone-300 dark:text-stone-600" />
+              <p className="text-sm text-stone-500 dark:text-stone-400">
                 No se encontraron productos con código de barras
               </p>
             </div>
@@ -448,18 +448,18 @@ export function BarcodeListDialog({
               type="button"
               onClick={() => setPage(Math.max(0, page - 1))}
               disabled={page === 0}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800"
+              className="rounded-lg border border-stone-200 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-stone-50 disabled:opacity-40 dark:border-stone-700 dark:hover:bg-stone-800"
             >
               Anterior
             </button>
-            <span className="text-sm text-slate-500 dark:text-slate-400">
+            <span className="text-sm text-stone-500 dark:text-stone-400">
               {page + 1} / {totalPages}
             </span>
             <button
               type="button"
               onClick={() => setPage(Math.min(totalPages - 1, page + 1))}
               disabled={page >= totalPages - 1}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:hover:bg-slate-800"
+              className="rounded-lg border border-stone-200 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-stone-50 disabled:opacity-40 dark:border-stone-700 dark:hover:bg-stone-800"
             >
               Siguiente
             </button>

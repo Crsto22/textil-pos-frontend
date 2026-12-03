@@ -6,7 +6,7 @@ import {
   Check,
   X,
   MousePointerClick,
-} from "lucide-react"
+} from "@/components/icons/lucide"
 
 import type { UsuarioRol } from "@/lib/types/usuario"
 
@@ -54,10 +54,10 @@ const ROLE_PERMISSIONS: Record<string, Set<string>> = {
 
 const ROLE_COLOR: Record<string, { bg: string; text: string; icon: string; dot: string }> = {
   ADMINISTRADOR: {
-    bg: "bg-violet-50 dark:bg-violet-500/10",
-    text: "text-violet-700 dark:text-violet-400",
-    icon: "text-violet-600 dark:text-violet-400",
-    dot: "bg-violet-500",
+    bg: "bg-brand-surface dark:bg-brand/10",
+    text: "text-brand-ink dark:text-brand-ink",
+    icon: "text-brand-ink dark:text-brand-ink",
+    dot: "bg-brand",
   },
   VENTAS: {
     bg: "bg-amber-50 dark:bg-amber-500/10",
@@ -66,10 +66,10 @@ const ROLE_COLOR: Record<string, { bg: string; text: string; icon: string; dot: 
     dot: "bg-amber-500",
   },
   ALMACEN: {
-    bg: "bg-sky-50 dark:bg-sky-500/10",
-    text: "text-sky-700 dark:text-sky-400",
-    icon: "text-sky-600 dark:text-sky-400",
-    dot: "bg-sky-500",
+    bg: "bg-brand-surface dark:bg-brand/10",
+    text: "text-brand-ink dark:text-brand-ink",
+    icon: "text-brand-ink dark:text-brand-ink",
+    dot: "bg-brand",
   },
   VENTAS_ALMACEN: {
     bg: "bg-teal-50 dark:bg-teal-500/10",

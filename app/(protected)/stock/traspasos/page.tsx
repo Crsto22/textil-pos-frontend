@@ -5,7 +5,7 @@ import {
   ArrowsRightLeftIcon,
   ClockIcon,
   PlusIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { PaginationResponsive } from "@/components/ui/pagination-responsive"
 import { useTraslados } from "@/lib/hooks/useTraslados"
@@ -66,7 +66,7 @@ function TraspasoRow({ traslado }: { traslado: Traslado }) {
       </td>
 
       <td className="px-4 py-3">
-        <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+        <div className="inline-flex items-center gap-2 rounded-full bg-brand-surface px-2.5 py-0.5 text-xs font-medium text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
           <ArrowsRightLeftIcon className="h-3.5 w-3.5" />
           <span className="max-w-55 truncate sm:max-w-none">
             {traslado.nombreSucursalOrigen} {"->"} {traslado.nombreSucursalDestino}
@@ -123,7 +123,7 @@ export default function TraspasosPage() {
 
         <Link
           href="/stock/traspasos/nuevo"
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-500"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand"
         >
           <PlusIcon className="h-4 w-4" />
           Anadir traspaso

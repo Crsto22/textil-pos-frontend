@@ -6,12 +6,6 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel"
-import Autoplay from "embla-carousel-autoplay"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { useAuth } from "@/lib/auth/auth-context"
@@ -37,14 +31,7 @@ export function Login() {
   }, [])
 
   // Versión del sistema
-  const systemVersion = "v1.2.0"
-
-  // Array de imágenes para el carousel
-  const carouselImages = [
-    "https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&q=80",
-    "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=80",
-    "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&q=80",
-  ]
+  const systemVersion = "2.0"
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -132,36 +119,16 @@ export function Login() {
         </div>
       </div>
 
-      {/* Right side - Carousel */}
-      <div className="relative hidden lg:block overflow-hidden">
-        <Carousel
-          opts={{
-            loop: true,
-            align: "start",
-          }}
-          plugins={[
-            Autoplay({
-              delay: 3000,
-              stopOnInteraction: false,
-            }),
-          ]}
-          className="h-full w-full"
-        >
-          <CarouselContent className="h-screen">
-            {carouselImages.map((image, index) => (
-              <CarouselItem key={index} className="relative h-full">
-                <Image
-                  src={image}
-                  alt={`Login background ${index + 1}`}
-                  fill
-                  className="object-cover"
-                  priority={index === 0}
-                  unoptimized={image.startsWith('http')}
-                />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+      {/* Right side - Image */}
+      <div className="relative hidden overflow-hidden lg:block">
+        <Image
+          src="/img/login/fondo1.jpg"
+          alt="Boutique KIMENTS con blazers y prendas colgadas"
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover"
+        />
       </div>
     </div>
   )

@@ -7,8 +7,8 @@ import {
   PlusCircleIcon,
   TagIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
-import { Barcode } from "lucide-react"
+} from "@/components/icons/heroicons"
+import { Barcode } from "@/components/icons/lucide"
 
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { formatMonedaPen } from "@/components/productos/productos.utils"
@@ -28,7 +28,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 function isLightColor(hex: string): boolean {
@@ -88,7 +88,7 @@ function VarianteCard({ variant, onEditVariante, onDeleteVariante, onShowBarcode
       )}
     >
       {/* Imagen con badges */}
-      <div className="relative flex h-40 w-full items-center justify-center overflow-hidden border-b bg-slate-50 sm:h-56 dark:bg-slate-900/40">
+      <div className="relative flex h-40 w-full items-center justify-center overflow-hidden border-b bg-stone-50 sm:h-56 dark:bg-stone-900/40">
         {variant.imageUrl ? (
           <Image
             key={`${variant.variantId}-${variant.imageUrl}`}
@@ -112,7 +112,7 @@ function VarianteCard({ variant, onEditVariante, onDeleteVariante, onShowBarcode
             className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-1.5 bg-black/40 opacity-0 backdrop-blur-[1px] transition-opacity group-hover:opacity-100"
           >
             <PlusCircleIcon className="h-7 w-7 text-white drop-shadow" />
-            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-800 shadow">
+            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-stone-800 shadow">
               Agregar stock
             </span>
           </button>
@@ -141,7 +141,7 @@ function VarianteCard({ variant, onEditVariante, onDeleteVariante, onShowBarcode
         </span>
 
         {/* Badge talla - top right */}
-        <span className="absolute right-2 top-2 inline-flex rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+        <span className="absolute right-2 top-2 inline-flex rounded-full bg-brand-surface px-2 py-0.5 text-[10px] font-semibold text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
           {variant.tallaName}
         </span>
       </div>
@@ -177,7 +177,7 @@ function VarianteCard({ variant, onEditVariante, onDeleteVariante, onShowBarcode
               </span>
             </>
           ) : (
-            <span className="text-sm font-semibold text-blue-600 sm:text-lg dark:text-blue-400">
+            <span className="text-sm font-semibold text-brand-ink sm:text-lg dark:text-brand-ink">
               {formatMonedaPen(variant.regularPrice)}
             </span>
           )}
@@ -199,7 +199,7 @@ function VarianteCard({ variant, onEditVariante, onDeleteVariante, onShowBarcode
             title={variant.colorName}
           />
           <span className="text-[11px] text-muted-foreground sm:text-xs">{variant.colorName}</span>
-          <span className="rounded-md border border-blue-500 bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700 sm:px-2.5 sm:text-xs dark:bg-blue-900/30 dark:text-blue-300">
+          <span className="rounded-md border border-brand-accent bg-brand-surface px-2 py-0.5 text-[11px] font-medium text-brand-ink sm:px-2.5 sm:text-xs dark:bg-brand-surface/30 dark:text-brand-ink">
             {variant.tallaName}
           </span>
           {typeof variant.offerPrice === "number" && variant.offerPrice > 0 && (
@@ -258,7 +258,7 @@ function VarianteCard({ variant, onEditVariante, onDeleteVariante, onShowBarcode
           {variant.codigoBarras && (
             <button
               type="button"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-violet-50 hover:text-violet-600 dark:hover:bg-violet-500/10 dark:hover:text-violet-400"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-brand-surface hover:text-brand-ink dark:hover:bg-brand/10 dark:hover:text-brand-ink"
               title="Ver codigo de barras"
               onClick={() => onShowBarcode(variant)}
             >
@@ -267,7 +267,7 @@ function VarianteCard({ variant, onEditVariante, onDeleteVariante, onShowBarcode
           )}
           <button
             type="button"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:gap-1.5 sm:px-3 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-brand-surface hover:text-brand-ink disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:gap-1.5 sm:px-3 dark:hover:bg-brand/10 dark:hover:text-brand-ink"
             title="Editar variante"
             onClick={() => onEditVariante(variant)}
             disabled={!canManage}

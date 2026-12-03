@@ -8,7 +8,7 @@ import {
   MagnifyingGlassIcon,
   PlusIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { getAvatarColor, getInitials } from "@/components/clientes/clientes.utils"
@@ -181,13 +181,13 @@ export default function ClientSelectSheetContent({
     <div className="flex flex-col gap-0">
       {/* Buscador */}
       <div className="relative px-4 pb-3">
-        <MagnifyingGlassIcon className="pointer-events-none absolute left-7 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <MagnifyingGlassIcon className="pointer-events-none absolute left-7 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={searchPlaceholder}
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-100 dark:focus:bg-slate-800"
+          className="w-full rounded-xl border border-stone-200 bg-stone-50 py-2.5 pl-9 pr-3 text-sm placeholder:text-stone-400 focus:border-brand-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-800/60 dark:text-stone-100 dark:focus:bg-stone-800"
         />
       </div>
 
@@ -210,7 +210,7 @@ export default function ClientSelectSheetContent({
             maxLength={9}
             inputMode="numeric"
             disabled={quickLoading}
-            className="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none dark:border-amber-500/40 dark:bg-slate-900"
+            className="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm focus:border-amber-500 focus:outline-none dark:border-amber-500/40 dark:bg-stone-900"
           />
           {quickError && (
             <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{quickError}</p>
@@ -245,7 +245,7 @@ export default function ClientSelectSheetContent({
             <button
               type="button"
               onClick={() => onCreateClientRequest(buildClientCreatePrefill(query, tipoDocumentoFilter))}
-              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-stone-50 dark:hover:bg-stone-800/60"
             >
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <PlusIcon className="h-4 w-4" />
@@ -260,7 +260,7 @@ export default function ClientSelectSheetContent({
                 type="button"
                 onClick={() => void callQuickClientApi(query.trim())}
                 disabled={quickLoading}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-slate-50 disabled:opacity-50 dark:hover:bg-slate-800/60"
+                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-stone-50 disabled:opacity-50 dark:hover:bg-stone-800/60"
               >
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
                   {quickLoading
@@ -272,7 +272,7 @@ export default function ClientSelectSheetContent({
                   <p className="text-sm font-medium text-amber-600 dark:text-amber-400">
                     Crear cliente rápido con {query.trim()}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Busca o crea por celular</p>
+                  <p className="text-xs text-stone-500 dark:text-stone-400">Busca o crea por celular</p>
                 </div>
               </button>
             ) : !quickMode ? (
@@ -282,7 +282,7 @@ export default function ClientSelectSheetContent({
                   setQuickMode(true)
                   setTimeout(() => quickInputRef.current?.focus(), 50)
                 }}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-stone-50 dark:hover:bg-stone-800/60"
               >
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
                   <BoltIcon className="h-4 w-4" />
@@ -291,12 +291,12 @@ export default function ClientSelectSheetContent({
                   <p className="text-sm font-medium text-amber-600 dark:text-amber-400">
                     Crear cliente rápido
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Solo con número de celular</p>
+                  <p className="text-xs text-stone-500 dark:text-stone-400">Solo con número de celular</p>
                 </div>
               </button>
             ) : null}
 
-            <div className="mx-2 my-1.5 border-t border-slate-100 dark:border-slate-700/60" />
+            <div className="mx-2 my-1.5 border-t border-stone-100 dark:border-stone-700/60" />
           </>
         )}
 
@@ -309,33 +309,33 @@ export default function ClientSelectSheetContent({
               className={cn(
                 "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition",
                 selected.idCliente === null
-                  ? "bg-slate-100 dark:bg-slate-700/60"
-                  : "hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                  ? "bg-stone-100 dark:bg-stone-700/60"
+                  : "hover:bg-stone-50 dark:hover:bg-stone-800/60"
               )}
             >
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[10px] font-bold uppercase text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-200 text-[10px] font-bold uppercase text-stone-600 dark:bg-stone-700 dark:text-stone-300">
                 G
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-slate-800 dark:text-slate-100">Cliente Generico</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Sin documento</p>
+                <p className="text-sm font-medium text-stone-800 dark:text-stone-100">Cliente Generico</p>
+                <p className="text-xs text-stone-500 dark:text-stone-400">Sin documento</p>
               </div>
               {selected.idCliente === null && (
-                <CheckIcon className="h-4 w-4 shrink-0 text-blue-500" />
+                <CheckIcon className="h-4 w-4 shrink-0 text-brand-ink" />
               )}
             </button>
-            <div className="mx-2 my-1.5 border-t border-slate-100 dark:border-slate-700/60" />
+            <div className="mx-2 my-1.5 border-t border-stone-100 dark:border-stone-700/60" />
           </>
         )}
 
         {/* Lista de clientes */}
         {loading && clientes.length === 0 ? (
-          <div className="flex items-center gap-2 px-3 py-3 text-sm text-slate-500">
+          <div className="flex items-center gap-2 px-3 py-3 text-sm text-stone-500">
             <ArrowPathIcon className="h-4 w-4 animate-spin" />
             Buscando clientes...
           </div>
         ) : clientes.length === 0 ? (
-          <p className="px-3 py-3 text-sm text-slate-500 dark:text-slate-400">
+          <p className="px-3 py-3 text-sm text-stone-500 dark:text-stone-400">
             {debouncedQuery ? "Sin resultados para esta búsqueda." : "No hay clientes registrados."}
           </p>
         ) : (
@@ -355,8 +355,8 @@ export default function ClientSelectSheetContent({
                 className={cn(
                   "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition",
                   isSelected
-                    ? "bg-slate-100 dark:bg-slate-700/60"
-                    : "hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                    ? "bg-stone-100 dark:bg-stone-700/60"
+                    : "hover:bg-stone-50 dark:hover:bg-stone-800/60"
                 )}
               >
                 <span
@@ -369,15 +369,15 @@ export default function ClientSelectSheetContent({
                   {getInitials(client.nombres)}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-100">
+                  <p className="truncate text-sm font-medium text-stone-800 dark:text-stone-100">
                     {client.nombres}
                   </p>
-                  <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                  <p className="truncate text-xs text-stone-500 dark:text-stone-400">
                     {documentLabel}
                     {client.telefono ? ` · ${client.telefono}` : ""}
                   </p>
                 </div>
-                {isSelected && <CheckIcon className="h-4 w-4 shrink-0 text-blue-500" />}
+                {isSelected && <CheckIcon className="h-4 w-4 shrink-0 text-brand-ink" />}
               </button>
             )
           })
@@ -388,7 +388,7 @@ export default function ClientSelectSheetContent({
             type="button"
             onClick={() => void fetchClientes(debouncedQuery, page + 1, true)}
             disabled={loadingMore}
-            className="flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm text-primary transition hover:bg-slate-50 disabled:opacity-50 dark:hover:bg-slate-800/60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm text-primary transition hover:bg-stone-50 disabled:opacity-50 dark:hover:bg-stone-800/60"
           >
             {loadingMore && <ArrowPathIcon className="h-4 w-4 animate-spin" />}
             {loadingMore ? "Cargando..." : "Cargar más"}

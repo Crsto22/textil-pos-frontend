@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { BuildingStorefrontIcon, GlobeAltIcon, PlusIcon } from "@heroicons/react/24/outline"
+import { BuildingStorefrontIcon, GlobeAltIcon, PlusIcon } from "@/components/icons/heroicons"
 
 import { OfertaBuilderSection } from "@/components/productos/ofertas/OfertaBuilderSection"
 import { OfertasRegistradasSection } from "@/components/productos/ofertas/OfertasRegistradasSection"

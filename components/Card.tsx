@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowTrendingUpIcon, ArrowTrendingDownIcon } from "@heroicons/react/24/outline"
+import { ArrowTrendingUpIcon, ArrowTrendingDownIcon } from "@/components/icons/heroicons"
 import type { ComponentType, SVGProps } from "react"
 import { useEffect, useState } from "react"
 
@@ -17,7 +17,7 @@ interface MetricCardProps {
     formatValue?: (value: number) => string
 }
 
-export function MetricCard({ title, value, icon: Icon, trend, iconColor = "text-[#3266E4]", numericValue, formatValue }: MetricCardProps) {
+export function MetricCard({ title, value, icon: Icon, trend, iconColor = "text-brand-ink", numericValue, formatValue }: MetricCardProps) {
     const isPositive = trend && trend.value >= 0
     const [animatedValue, setAnimatedValue] = useState(numericValue ?? 0)
     const valueForDisplay =

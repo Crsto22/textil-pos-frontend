@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import Image from "next/image"
-import { ArrowDownTrayIcon, ArrowUpTrayIcon, BuildingStorefrontIcon, CheckCircleIcon, CubeIcon } from "@heroicons/react/24/outline"
+import { ArrowDownTrayIcon, ArrowUpTrayIcon, BuildingStorefrontIcon, CheckCircleIcon, CubeIcon } from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -99,26 +99,26 @@ function SucursalMiniCard({
       onClick={onSelect}
       className={`relative flex w-full items-center gap-2.5 rounded-xl border-2 p-2.5 text-left transition-all ${
         selected
-          ? "border-blue-500 bg-blue-50 shadow-sm dark:border-blue-500 dark:bg-blue-900/15"
+          ? "border-brand-accent bg-brand-surface shadow-sm dark:border-brand-accent dark:bg-brand-surface/15"
           : "border-border bg-card hover:border-muted-foreground/40 hover:bg-muted/30"
       }`}
     >
-      <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-blue-100 dark:bg-blue-900/40" : "bg-muted"}`}>
-        <BuildingStorefrontIcon className={`h-3.5 w-3.5 ${selected ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground"}`} />
+      <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-brand-surface dark:bg-brand-surface/40" : "bg-muted"}`}>
+        <BuildingStorefrontIcon className={`h-3.5 w-3.5 ${selected ? "text-brand-ink dark:text-brand-ink" : "text-muted-foreground"}`} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className={`truncate text-xs font-semibold ${selected ? "text-blue-700 dark:text-blue-300" : "text-foreground"}`}>
+        <p className={`truncate text-xs font-semibold ${selected ? "text-brand-ink dark:text-brand-ink" : "text-foreground"}`}>
           {sucursal.nombre}
         </p>
         <span className={`inline-flex items-center rounded-full px-1.5 py-0.5 text-[9px] font-medium ${
           isAlmacen
-            ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400"
+            ? "bg-brand-surface text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink"
             : "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
         }`}>
           {isAlmacen ? "Almacen" : "Venta"}
         </span>
       </div>
-      {selected && <CheckCircleIcon className="h-4 w-4 shrink-0 text-blue-500" />}
+      {selected && <CheckCircleIcon className="h-4 w-4 shrink-0 text-brand-ink" />}
     </button>
   )
 }
@@ -287,17 +287,17 @@ export function MovimientoStockVarianteModal({
           <div>
             <label className="mb-2 block text-xs font-semibold text-foreground">Sucursal</label>
             {!isAdmin ? (
-              <div className="flex items-center gap-2.5 rounded-xl border-2 border-blue-500 bg-blue-50 p-2.5 dark:bg-blue-900/15">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/40">
-                  <BuildingStorefrontIcon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <div className="flex items-center gap-2.5 rounded-xl border-2 border-brand-accent bg-brand-surface p-2.5 dark:bg-brand-surface/15">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/40">
+                  <BuildingStorefrontIcon className="h-3.5 w-3.5 text-brand-ink dark:text-brand-ink" />
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-blue-700 dark:text-blue-300">
+                  <p className="truncate text-xs font-semibold text-brand-ink dark:text-brand-ink">
                     {user?.nombreSucursal || `Sucursal #${userSucursalId}`}
                   </p>
-                  <p className="text-[10px] text-blue-600/70 dark:text-blue-400/70">Tu sucursal asignada</p>
+                  <p className="text-[10px] text-brand-ink/70 dark:text-brand-ink/70">Tu sucursal asignada</p>
                 </div>
-                <CheckCircleIcon className="ml-auto h-4 w-4 shrink-0 text-blue-500" />
+                <CheckCircleIcon className="ml-auto h-4 w-4 shrink-0 text-brand-ink" />
               </div>
             ) : loadingSucursales ? (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -377,7 +377,7 @@ export function MovimientoStockVarianteModal({
                 value={cantidad}
                 onChange={(event) => setCantidad(event.target.value)}
                 placeholder="Ej. 10"
-                className={`w-full rounded-lg border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${isInsuficiente ? "border-red-400" : ""}`}
+                className={`w-full rounded-lg border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20 ${isInsuficiente ? "border-red-400" : ""}`}
               />
             </div>
             <div className="space-y-1.5">
@@ -389,7 +389,7 @@ export function MovimientoStockVarianteModal({
                 value={motivo}
                 onChange={(event) => setMotivo(event.target.value.slice(0, 150))}
                 placeholder={isEntrada ? "Ej. Ingreso por compra" : "Ej. Merma de producto"}
-                className="w-full rounded-lg border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="w-full rounded-lg border bg-background px-3 py-2 text-xs placeholder:text-muted-foreground focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
               />
               <p className="text-right text-[10px] text-muted-foreground">{motivo.length}/150</p>
             </div>

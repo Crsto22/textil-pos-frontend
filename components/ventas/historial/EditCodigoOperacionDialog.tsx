@@ -160,21 +160,21 @@ export function EditCodigoOperacionDialog({
           )}
         </div>
       </div>
-      <div className="shrink-0 border-t border-slate-100 px-4 py-4 dark:border-slate-700/60 sm:px-6">
+      <div className="shrink-0 border-t border-stone-100 px-4 py-4 dark:border-stone-700/60 sm:px-6">
         {isMobile ? (
           <SheetFooter className="mt-0">
             <button
               type="button"
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-transparent px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-stone-300 bg-transparent px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100 disabled:pointer-events-none disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !codigoOperacion.trim() || !fechaOperacion}
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-slate-50 transition-colors hover:bg-slate-900/90 disabled:pointer-events-none disabled:opacity-50 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-50/90"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-stone-50 transition-colors hover:bg-stone-900/90 disabled:pointer-events-none disabled:opacity-50 dark:bg-stone-50 dark:text-stone-900 dark:hover:bg-stone-50/90"
             >
               {isSubmitting ? "Guardando..." : "Guardar Cambios"}
             </button>
@@ -185,14 +185,14 @@ export function EditCodigoOperacionDialog({
               type="button"
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-transparent px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-stone-300 bg-transparent px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-100 disabled:pointer-events-none disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !codigoOperacion.trim() || !fechaOperacion}
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-slate-50 transition-colors hover:bg-slate-900/90 disabled:pointer-events-none disabled:opacity-50 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-50/90"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-stone-50 transition-colors hover:bg-stone-900/90 disabled:pointer-events-none disabled:opacity-50 dark:bg-stone-50 dark:text-stone-900 dark:hover:bg-stone-50/90"
             >
               {isSubmitting ? "Guardando..." : "Guardar Cambios"}
             </button>
@@ -206,7 +206,7 @@ export function EditCodigoOperacionDialog({
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-md">
-          <DialogHeader className="border-b border-slate-100 px-6 pb-4 pt-6 dark:border-slate-700/60">
+          <DialogHeader className="border-b border-stone-100 px-6 pb-4 pt-6 dark:border-stone-700/60">
             <DialogTitle className="text-sm">Editar datos del pago</DialogTitle>
             <DialogDescription className="text-xs sm:text-sm">
               Actualiza el codigo de operacion y la fecha real del pago.
@@ -221,7 +221,7 @@ export function EditCodigoOperacionDialog({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="bottom" className="flex h-auto max-h-[70dvh] flex-col gap-0 p-0">
-        <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+        <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
           <SheetTitle className="text-sm">Editar datos del pago</SheetTitle>
           <SheetDescription className="text-xs sm:text-sm">
             Actualiza el codigo de operacion y la fecha real del pago.

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
     ArrowPathIcon,
     MagnifyingGlassIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -453,7 +453,7 @@ export function ClienteCreateDialog({
                     side="bottom"
                     className="flex h-[92dvh] flex-col gap-0 p-0"
                 >
-                    <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+                    <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
                         <SheetTitle className="text-sm">Nuevo Cliente</SheetTitle>
                         <SheetDescription className="text-xs sm:text-sm">
                             Completa los datos para registrar un nuevo cliente.
@@ -464,7 +464,7 @@ export function ClienteCreateDialog({
                         {formBody}
                     </div>
 
-                    <SheetFooter className="shrink-0 border-t border-slate-100 px-4 py-4 dark:border-slate-700/60">
+                    <SheetFooter className="shrink-0 border-t border-stone-100 px-4 py-4 dark:border-stone-700/60">
                         <SheetClose asChild>
                             <Button type="button" variant="outline" className="h-11">
                                 Cancelar

@@ -18,7 +18,7 @@ import {
   TagIcon,
   ScissorsIcon,
   PencilSquareIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 import { Combobox } from "@/components/ui/combobox"
 import { Button } from "@/components/ui/button"
@@ -266,11 +266,11 @@ function ColorHexBulkEditDialog({
             return (
               <div
                 key={colorName}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-700 dark:bg-slate-900/40"
+                className="rounded-xl border border-stone-200 bg-stone-50/70 p-3 dark:border-stone-700 dark:bg-stone-900/40"
               >
                 <div className="mb-3 flex items-center gap-3">
                   <span
-                    className="h-8 w-8 shrink-0 rounded-full border border-slate-300 dark:border-slate-600"
+                    className="h-8 w-8 shrink-0 rounded-full border border-stone-300 dark:border-stone-600"
                     style={{ backgroundColor: validHex ?? "#E2E8F0" }}
                   />
                   <div className="min-w-0">
@@ -1127,14 +1127,14 @@ export function ProductosCargaMasivaPage() {
           <p className="text-sm font-semibold text-foreground">
             {STEPS[currentIndex]?.label}
           </p>
-          <span className="rounded-full bg-blue-600/10 px-3 py-1 text-xs font-semibold text-blue-600">
+          <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand-ink">
             Paso {currentIndex + 1} de {STEPS.length}
           </span>
         </div>
         <div className="relative flex items-start justify-between">
           <div className="absolute left-5 right-5 top-5 h-0.5 bg-border" />
           <div
-            className="absolute left-5 top-5 h-0.5 bg-blue-600 transition-all duration-500 ease-in-out"
+            className="absolute left-5 top-5 h-0.5 bg-brand transition-all duration-500 ease-in-out"
             style={{
               width:
                 currentIndex === 0
@@ -1152,9 +1152,9 @@ export function ProductosCargaMasivaPage() {
                   className={[
                     "flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300",
                     isCompleted
-                      ? "bg-blue-600 shadow-md shadow-blue-600/25"
+                      ? "bg-brand shadow-md shadow-brand/25"
                       : isCurrent
-                      ? "border-[3px] border-blue-600 bg-blue-600 shadow-md shadow-blue-600/20"
+                      ? "border-[3px] border-brand-accent bg-brand shadow-md shadow-brand/20"
                       : "border-2 border-border bg-card",
                   ].join(" ")}
                 >
@@ -1169,7 +1169,7 @@ export function ProductosCargaMasivaPage() {
                 <span
                   className={[
                     "text-center text-[11px] font-medium leading-tight",
-                    isCompleted || isCurrent ? "text-blue-600" : "text-muted-foreground",
+                    isCompleted || isCurrent ? "text-brand-ink" : "text-muted-foreground",
                     isCurrent && "font-semibold",
                   ].filter(Boolean).join(" ")}
                 >
@@ -1211,8 +1211,8 @@ export function ProductosCargaMasivaPage() {
           className={[
             "flex min-h-[280px] flex-col items-center justify-center rounded-xl border-2 border-dashed p-8 text-center transition-colors",
             isDragging
-              ? "border-blue-600 bg-blue-600/5"
-              : "border-border bg-muted/20 hover:border-blue-400 hover:bg-muted/30",
+              ? "border-brand-accent bg-brand/5"
+              : "border-border bg-muted/20 hover:border-brand-accent hover:bg-muted/30",
           ].join(" ")}
           aria-label="Seleccionar archivo de carga masiva"
         >
@@ -1331,7 +1331,7 @@ export function ProductosCargaMasivaPage() {
           type="button"
           onClick={handleContinuarDesdeUpload}
           disabled={!selectedFile || isParsing || selectedSucursalId === null}
-          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isParsing ? (
             <>
@@ -1378,13 +1378,13 @@ export function ProductosCargaMasivaPage() {
 
             {/* Sucursal destino */}
             {selectedSucursalName && (
-              <div className="flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-2 dark:border-blue-700/40 dark:bg-blue-900/10">
-                <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" />
+              <div className="flex items-center gap-1.5 rounded-lg border border-brand-line bg-brand-surface/70 px-3 py-2 dark:border-brand-accent/40 dark:bg-brand-surface/10">
+                <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-brand-ink dark:text-brand-ink" />
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-wide text-blue-500 dark:text-blue-400">
+                  <p className="text-[10px] font-medium uppercase tracking-wide text-brand-ink dark:text-brand-ink">
                     Destino
                   </p>
-                  <p className="text-xs font-semibold text-blue-700 dark:text-blue-300">
+                  <p className="text-xs font-semibold text-brand-ink dark:text-brand-ink">
                     {selectedSucursalName}
                   </p>
                 </div>
@@ -1455,16 +1455,16 @@ export function ProductosCargaMasivaPage() {
             <div className="grid gap-3 sm:grid-cols-3">
               {/* Categorías */}
               {missingCategorias.length > 0 && (
-                <div className="rounded-xl border border-violet-200 bg-violet-50/60 p-4 dark:border-violet-700/40 dark:bg-violet-900/10">
+                <div className="rounded-xl border border-brand-line bg-brand-surface/60 p-4 dark:border-brand-accent/40 dark:bg-brand-surface/10">
                   <div className="mb-3 flex items-center gap-2">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-100 dark:bg-violet-900/30">
-                      <TagIcon className="h-4 w-4 text-violet-600 dark:text-violet-400" />
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/30">
+                      <TagIcon className="h-4 w-4 text-brand-ink dark:text-brand-ink" />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold text-violet-800 dark:text-violet-300">
+                      <p className="text-xs font-semibold text-brand-ink dark:text-brand-ink">
                         Categorías nuevas
                       </p>
-                      <p className="text-[10px] text-violet-500 dark:text-violet-400">
+                      <p className="text-[10px] text-brand-ink dark:text-brand-ink">
                         {missingCategorias.length} por crear
                       </p>
                     </div>
@@ -1473,7 +1473,7 @@ export function ProductosCargaMasivaPage() {
                     {missingCategorias.map((c) => (
                       <span
                         key={c}
-                        className="rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-medium text-violet-800 dark:bg-violet-900/40 dark:text-violet-300"
+                        className="rounded-full bg-brand-surface px-2.5 py-1 text-[11px] font-medium text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink"
                       >
                         {c}
                       </span>
@@ -1594,16 +1594,16 @@ export function ProductosCargaMasivaPage() {
 
               {/* Tallas */}
               {missingTallas.length > 0 && (
-                <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-4 dark:border-sky-700/40 dark:bg-sky-900/10">
+                <div className="rounded-xl border border-brand-line bg-brand-surface/60 p-4 dark:border-brand-accent/40 dark:bg-brand-surface/10">
                   <div className="mb-3 flex items-center gap-2">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-100 dark:bg-sky-900/30">
-                      <ScissorsIcon className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/30">
+                      <ScissorsIcon className="h-4 w-4 text-brand-ink dark:text-brand-ink" />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold text-sky-800 dark:text-sky-300">
+                      <p className="text-xs font-semibold text-brand-ink dark:text-brand-ink">
                         Tallas nuevas
                       </p>
-                      <p className="text-[10px] text-sky-500 dark:text-sky-400">
+                      <p className="text-[10px] text-brand-ink dark:text-brand-ink">
                         {missingTallas.length} por crear
                       </p>
                     </div>
@@ -1612,7 +1612,7 @@ export function ProductosCargaMasivaPage() {
                     {missingTallas.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full bg-sky-100 px-2.5 py-1 text-[11px] font-medium text-sky-800 dark:bg-sky-900/40 dark:text-sky-300"
+                        className="rounded-full bg-brand-surface px-2.5 py-1 text-[11px] font-medium text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink"
                       >
                         {t}
                       </span>
@@ -1651,7 +1651,7 @@ export function ProductosCargaMasivaPage() {
             type="button"
             onClick={handleImportAndAdvance}
             disabled={isImporting || previewProductos.length === 0}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isImporting ? (
               <>

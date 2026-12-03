@@ -53,7 +53,7 @@ interface ProductVariantHeatmapProps {
   emptyMessage?: string
 }
 
-const CHART_COLORS = ["#2563EB", "#0EA5E9", "#14B8A6", "#22C55E", "#F59E0B", "#F97316"]
+const CHART_COLORS = ["#E07A5F", "#E9C46A", "#2A9D8F", "#D1495B", "#6D597A", "#F4A261", "#8AB17D", "#E377C2"]
 
 function useIsDarkMode(): boolean {
   const [isDarkMode, setIsDarkMode] = useState(false)
@@ -79,14 +79,14 @@ function useIsDarkMode(): boolean {
 
 function getChartTheme(isDarkMode: boolean) {
   return {
-    foreground: isDarkMode ? "#E2E8F0" : "#0F172A",
-    mutedForeground: isDarkMode ? "#94A3B8" : "#64748B",
-    border: isDarkMode ? "#334155" : "#E2E8F0",
-    tooltipBg: isDarkMode ? "#0B1220" : "#FFFFFF",
+    foreground: isDarkMode ? "#E2E8F0" : "#171717",
+    mutedForeground: isDarkMode ? "#A8A29E" : "#6B6560",
+    border: isDarkMode ? "#2c2c2c" : "#E2E8F0",
+    tooltipBg: isDarkMode ? "#111111" : "#FFFFFF",
     tooltipShadow: isDarkMode
       ? "0 12px 32px rgba(2, 6, 23, 0.45)"
       : "0 12px 32px rgba(15, 23, 42, 0.12)",
-    pieStroke: isDarkMode ? "#020817" : "#FFFFFF",
+    pieStroke: isDarkMode ? "#111111" : "#FFFFFF",
   }
 }
 
@@ -165,7 +165,7 @@ export function ProductDonutChart({
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+      <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
         {emptyMessage}
       </div>
     )
@@ -246,7 +246,7 @@ export function ProductDonutChart({
           return (
             <div
               key={`${item.label}-${index}`}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/50"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 dark:border-stone-700 dark:bg-stone-900/50"
             >
               <div className="flex min-w-0 items-center gap-3">
                 <span
@@ -254,15 +254,15 @@ export function ProductDonutChart({
                   style={{ backgroundColor: item.color ?? CHART_COLORS[index % CHART_COLORS.length] }}
                 />
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                  <p className="truncate text-sm font-semibold text-stone-900 dark:text-white">
                     {item.label}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-stone-500 dark:text-stone-400">
                     {share.toFixed(1)}% del total
                   </p>
                 </div>
               </div>
-              <span className="shrink-0 text-sm font-semibold text-slate-700 dark:text-slate-200">
+              <span className="shrink-0 text-sm font-semibold text-stone-700 dark:text-stone-200">
                 {formatValueByType(item.value, valueType)}
               </span>
             </div>
@@ -289,7 +289,7 @@ export function ProductRankingAreaChart({
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+      <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
         {emptyMessage}
       </div>
     )
@@ -304,8 +304,8 @@ export function ProductRankingAreaChart({
           <AreaChart data={chartData} margin={{ top: 10, right: 18, left: 0, bottom: 6 }}>
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#2563EB" stopOpacity={0.35} />
-                <stop offset="95%" stopColor="#2563EB" stopOpacity={0.04} />
+                <stop offset="5%" stopColor="#E07A5F" stopOpacity={0.35} />
+                <stop offset="95%" stopColor="#E07A5F" stopOpacity={0.04} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke={theme.border} vertical={false} />
@@ -339,7 +339,7 @@ export function ProductRankingAreaChart({
             <Area
               type="monotone"
               dataKey="value"
-              stroke="#2563EB"
+              stroke="#E07A5F"
               fill={`url(#${gradientId})`}
               strokeWidth={3}
               activeDot={{ r: 5 }}
@@ -352,15 +352,15 @@ export function ProductRankingAreaChart({
         {chartData.slice(0, 4).map((item) => (
           <div
             key={item.rank}
-            className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-700 dark:bg-slate-900/50"
+            className="rounded-2xl border border-stone-200 bg-stone-50 px-4 py-3 dark:border-stone-700 dark:bg-stone-900/50"
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500 dark:text-stone-400">
               {item.rank}
             </p>
-            <p className="mt-1 truncate text-sm font-semibold text-slate-900 dark:text-white">
+            <p className="mt-1 truncate text-sm font-semibold text-stone-900 dark:text-white">
               {item.label}
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
               {formatValueByType(item.value, valueType)}
             </p>
           </div>
@@ -388,7 +388,7 @@ export function ProductRankingBarChart({
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+      <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
         {emptyMessage}
       </div>
     )
@@ -438,7 +438,7 @@ export function ProductRankingBarChart({
           <Bar
             dataKey="value"
             radius={[0, 14, 14, 0]}
-            fill="#2563EB"
+            fill="#E07A5F"
             maxBarSize={26}
             minPointSize={6}
           >
@@ -461,7 +461,7 @@ export function ProductVariantHeatmap({
 }: ProductVariantHeatmapProps) {
   if (data.length === 0) {
     return (
-      <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+      <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
         {emptyMessage}
       </div>
     )
@@ -495,13 +495,13 @@ export function ProductVariantHeatmap({
           gridTemplateColumns: `200px repeat(${tallas.length}, minmax(92px, 1fr))`,
         }}
       >
-        <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400">
+        <div className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 dark:border-stone-700 dark:bg-stone-900/50 dark:text-stone-400">
           Color / talla
         </div>
         {tallas.map((talla) => (
           <div
             key={talla}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-400"
+            className="rounded-xl border border-stone-200 bg-stone-50 px-3 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-stone-500 dark:border-stone-700 dark:bg-stone-900/50 dark:text-stone-400"
           >
             {talla}
           </div>
@@ -509,16 +509,16 @@ export function ProductVariantHeatmap({
 
         {colores.map((row) => (
           <Fragment key={row.color}>
-            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 dark:border-slate-700 dark:bg-slate-900/50">
+            <div className="flex items-center gap-3 rounded-xl border border-stone-200 bg-white px-3 py-3 dark:border-stone-700 dark:bg-stone-900/50">
               <span
                 className="h-3 w-3 shrink-0 rounded-full border border-white/70 shadow-sm"
-                style={{ backgroundColor: normalizeHexColor(row.codigoColor) ?? "#94A3B8" }}
+                style={{ backgroundColor: normalizeHexColor(row.codigoColor) ?? "#A8A29E" }}
               />
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                <p className="truncate text-sm font-semibold text-stone-900 dark:text-white">
                   {row.color}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-stone-500 dark:text-stone-400">
                   {formatPlainNumber(rowTotals.get(row.color) ?? 0)} unidades
                 </p>
               </div>
@@ -558,7 +558,7 @@ export function ProductVariantHeatmap({
                       </p>
                     </>
                   ) : (
-                    <div className="flex h-full items-center justify-center text-sm font-medium text-slate-400">
+                    <div className="flex h-full items-center justify-center text-sm font-medium text-stone-400">
                       0
                     </div>
                   )}

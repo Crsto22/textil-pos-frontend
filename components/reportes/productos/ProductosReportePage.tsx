@@ -6,7 +6,7 @@ import {
   CubeIcon,
   ExclamationTriangleIcon,
   Squares2X2Icon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { MetricCard } from "@/components/Card"
 import {
@@ -86,21 +86,21 @@ function buildProductVariantLabel(item: {
 function ProductoReporteSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
-      <div className="h-48 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-48 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           <div
             key={index}
-            className="h-32 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80"
+            className="h-32 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80"
           />
         ))}
       </div>
-      <div className="h-[420px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-[420px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       <div className="grid gap-6 xl:grid-cols-2">
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       </div>
-      <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
     </div>
   )
 }
@@ -207,7 +207,7 @@ export function ProductosReportePage() {
             numericValue={data.kpis.productosActivos}
             formatValue={formatPlainNumber}
             icon={CubeIcon}
-            iconColor="text-blue-600"
+            iconColor="text-brand-ink"
           />
           <MetricCard
             title="Variantes activas"
@@ -215,7 +215,7 @@ export function ProductosReportePage() {
             numericValue={data.kpis.variantesActivas}
             formatValue={formatPlainNumber}
             icon={Squares2X2Icon}
-            iconColor="text-cyan-600"
+            iconColor="text-brand-ink"
           />
           <MetricCard
             title="Sin stock"
@@ -262,12 +262,12 @@ export function ProductosReportePage() {
       ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Top variantes por unidades
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Mide traccion y rotacion por producto y variante vendida.
             </p>
           </div>
@@ -278,12 +278,12 @@ export function ProductosReportePage() {
           />
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Top variantes por monto
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Participacion de las variantes con mayor impacto economico.
             </p>
           </div>
@@ -297,12 +297,12 @@ export function ProductosReportePage() {
         </section>
       </div>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
         <div className="mb-4 space-y-1">
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
             Ventas por categoria
           </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-stone-500 dark:text-stone-400">
             Descubre donde se concentra el ingreso del catalogo.
           </p>
         </div>
@@ -314,12 +314,12 @@ export function ProductosReportePage() {
         />
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
         <div className="mb-4 space-y-1">
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
             Heatmap por talla y color
           </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-stone-500 dark:text-stone-400">
             Identifica que combinaciones concentran la mayor demanda.
           </p>
         </div>

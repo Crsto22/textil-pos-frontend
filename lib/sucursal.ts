@@ -65,13 +65,13 @@ function normalizeUsuariosDetalle(value: unknown): SucursalUsuarioDetalle[] {
 }
 
 const sucursalAvatarColors = [
-  "bg-blue-500 text-white",
+  "bg-brand text-white",
   "bg-emerald-500 text-white",
-  "bg-indigo-500 text-white",
+  "bg-brand text-white",
   "bg-amber-500 text-white",
   "bg-rose-500 text-white",
-  "bg-cyan-500 text-white",
-  "bg-violet-500 text-white",
+  "bg-brand text-white",
+  "bg-brand text-white",
   "bg-orange-500 text-white",
 ]
 
@@ -109,7 +109,7 @@ export function buildSucursalComboboxOption(input: {
     triggerDescription: description,
     avatarIcon: getSucursalAvatarIcon(input.tipo),
     avatarClassName:
-      "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300",
+      "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
   }
 }
 

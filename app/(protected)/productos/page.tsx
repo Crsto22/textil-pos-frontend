@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
-import { BuildingStorefrontIcon, CheckCircleIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline"
+import { BuildingStorefrontIcon, CheckCircleIcon, MagnifyingGlassIcon } from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { ProductosCards } from "@/components/productos/ProductosCards"
@@ -476,14 +476,14 @@ export default function ProductosPage() {
         {/* ─── Row 1: search + sucursal (admin) ─── */}
         <div className="flex items-center gap-2">
           <div className="relative min-w-0 flex-1">
-            <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
             <input
               type="text"
               placeholder="Buscar por nombre, SKU o categoria..."
               value={search}
               onChange={(event) => handleSearchChange(event.target.value)}
               disabled={!isSucursalResolved}
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800"
+              className="w-full rounded-xl border border-stone-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm transition-all placeholder:text-stone-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20 disabled:opacity-50 dark:border-stone-700 dark:bg-stone-800"
             />
           </div>
         </div>
@@ -531,10 +531,10 @@ export default function ProductosPage() {
             <button
               type="button"
               onClick={() => handleSoloDisponiblesFilterChange(!soloDisponiblesFilter)}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-brand-accent/20 ${
                 soloDisponiblesFilter
                   ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/70 dark:bg-emerald-500/10 dark:text-emerald-200"
-                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700/70"
+                  : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700/70"
               }`}
               title="Mostrar solo productos con stock disponible"
               aria-pressed={soloDisponiblesFilter}
@@ -551,7 +551,7 @@ export default function ProductosPage() {
         </div>
 
         {shouldShowCatalogFilters ? (
-          <div className="rounded-xl border border-slate-100 bg-white px-3.5 py-3 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/60">
+          <div className="rounded-xl border border-stone-100 bg-white px-3.5 py-3 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/60">
             <CategoryFilter
               categories={categoriasDisponibles}
               colors={coloresDisponibles}
@@ -589,14 +589,14 @@ export default function ProductosPage() {
 
       <section className="space-y-4">
         {!isSucursalResolved ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white py-20 text-center dark:border-slate-700 dark:bg-slate-800/40">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700">
-              <BuildingStorefrontIcon className="h-7 w-7 text-slate-400 dark:text-slate-500" />
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-white py-20 text-center dark:border-stone-700 dark:bg-stone-800/40">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-stone-100 dark:bg-stone-700">
+              <BuildingStorefrontIcon className="h-7 w-7 text-stone-400 dark:text-stone-500" />
             </div>
-            <p className="mt-4 text-sm font-semibold text-slate-600 dark:text-slate-300">
+            <p className="mt-4 text-sm font-semibold text-stone-600 dark:text-stone-300">
               Selecciona una sucursal
             </p>
-            <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            <p className="mt-1 text-xs text-stone-400 dark:text-stone-500">
               Elige una sucursal para ver y gestionar sus productos
             </p>
           </div>

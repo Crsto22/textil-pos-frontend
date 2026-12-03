@@ -5,8 +5,8 @@ import {
   PencilSquareIcon,
   TagIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
-import { Barcode } from "lucide-react"
+} from "@/components/icons/heroicons"
+import { Barcode } from "@/components/icons/lucide"
 
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { formatMonedaPen } from "@/components/productos/productos.utils"
@@ -25,7 +25,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 function isLightColor(hex: string): boolean {
@@ -157,7 +157,7 @@ function ProductosVariantesTableComponent({
                     {/* Producto (imagen + nombre) */}
                     <td className="px-4 py-3">
                       <div className="flex min-w-[220px] items-center gap-3">
-                        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-slate-50 dark:bg-slate-900/40">
+                        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-stone-50 dark:bg-stone-900/40">
                           {variant.imageUrl ? (
                             <Image
                               key={`${variant.variantId}-${variant.imageUrl}`}
@@ -201,7 +201,7 @@ function ProductosVariantesTableComponent({
                           />
                           <span className="font-medium text-foreground">{variant.colorName}</span>
                         </div>
-                        <span className="inline-flex rounded-md border border-blue-500 bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                        <span className="inline-flex rounded-md border border-brand-accent bg-brand-surface px-2 py-0.5 text-[10px] font-medium text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
                           {variant.tallaName}
                         </span>
                       </div>
@@ -306,7 +306,7 @@ function ProductosVariantesTableComponent({
                           <button
                             type="button"
                             onClick={() => onShowBarcode(variant)}
-                            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-violet-50 hover:text-violet-600 dark:hover:bg-violet-500/10 dark:hover:text-violet-400"
+                            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-brand-surface hover:text-brand-ink dark:hover:bg-brand/10 dark:hover:text-brand-ink"
                             title="Ver codigo de barras"
                           >
                             <Barcode className="h-4 w-4" />
@@ -316,7 +316,7 @@ function ProductosVariantesTableComponent({
                           type="button"
                           onClick={() => onEditVariante(variant)}
                           disabled={!canManage}
-                          className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+                          className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-brand-surface hover:text-brand-ink disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-brand/10 dark:hover:text-brand-ink"
                           title="Editar variante"
                         >
                           <PencilSquareIcon className="h-4 w-4" />

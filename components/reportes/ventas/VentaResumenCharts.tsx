@@ -84,7 +84,7 @@ export function VentaTendenciaChart({
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-[320px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+      <div className="flex h-[320px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
         {emptyMessage}
       </div>
     )
@@ -97,13 +97,13 @@ export function VentaTendenciaChart({
           <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 12, fill: "#64748B" }}
+            tick={{ fontSize: 12, fill: "#6B6560" }}
             tickLine={false}
             axisLine={{ stroke: "#E2E8F0" }}
             minTickGap={24}
           />
           <YAxis
-            tick={{ fontSize: 12, fill: "#64748B" }}
+            tick={{ fontSize: 12, fill: "#6B6560" }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(value) => formatCompactCurrency(Number(value))}
@@ -128,9 +128,9 @@ export function VentaTendenciaChart({
           <Line
             type="monotone"
             dataKey="monto"
-            stroke="#2563EB"
+            stroke="#E07A5F"
             strokeWidth={3}
-            dot={{ r: 3, fill: "#2563EB" }}
+            dot={{ r: 3, fill: "#E07A5F" }}
             activeDot={{ r: 5 }}
           />
         </LineChart>

@@ -100,7 +100,7 @@ export function ClienteCohortChart({
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-[320px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+      <div className="flex h-[320px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
         {emptyMessage}
       </div>
     )
@@ -113,13 +113,13 @@ export function ClienteCohortChart({
           <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fontSize: 12, fill: "#64748B" }}
+            tick={{ fontSize: 12, fill: "#6B6560" }}
             tickLine={false}
             axisLine={{ stroke: "#E2E8F0" }}
           />
           <YAxis
             yAxisId="left"
-            tick={{ fontSize: 12, fill: "#64748B" }}
+            tick={{ fontSize: 12, fill: "#6B6560" }}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}
@@ -127,7 +127,7 @@ export function ClienteCohortChart({
           <YAxis
             yAxisId="right"
             orientation="right"
-            tick={{ fontSize: 12, fill: "#94A3B8" }}
+            tick={{ fontSize: 12, fill: "#A8A29E" }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(value) => `${value}%`}
@@ -158,27 +158,27 @@ export function ClienteCohortChart({
             yAxisId="left"
             type="monotone"
             dataKey="clientesNuevos"
-            stroke="#2563EB"
+            stroke="#E07A5F"
             strokeWidth={3}
-            dot={{ r: 4, fill: "#2563EB" }}
+            dot={{ r: 4, fill: "#E07A5F" }}
             activeDot={{ r: 5 }}
           />
           <Line
             yAxisId="left"
             type="monotone"
             dataKey="clientesQueRecompran"
-            stroke="#0EA5E9"
+            stroke="#2A9D8F"
             strokeWidth={3}
-            dot={{ r: 4, fill: "#0EA5E9" }}
+            dot={{ r: 4, fill: "#2A9D8F" }}
             activeDot={{ r: 5 }}
           />
           <Line
             yAxisId="right"
             type="monotone"
             dataKey="tasaRecompraPct"
-            stroke="#F59E0B"
+            stroke="#E9C46A"
             strokeWidth={3}
-            dot={{ r: 4, fill: "#F59E0B" }}
+            dot={{ r: 4, fill: "#E9C46A" }}
             activeDot={{ r: 5 }}
           />
         </ComposedChart>
@@ -198,7 +198,7 @@ export function ClienteRfmScatterChart({
 
   if (chartData.length === 0) {
     return (
-      <div className="flex h-[320px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+      <div className="flex h-[320px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
         {emptyMessage}
       </div>
     )
@@ -213,7 +213,7 @@ export function ClienteRfmScatterChart({
             type="number"
             dataKey="recenciaDias"
             name="Recencia"
-            tick={{ fontSize: 12, fill: "#64748B" }}
+            tick={{ fontSize: 12, fill: "#6B6560" }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(value) => `${value}d`}
@@ -222,7 +222,7 @@ export function ClienteRfmScatterChart({
             type="number"
             dataKey="monto"
             name="Monto"
-            tick={{ fontSize: 12, fill: "#64748B" }}
+            tick={{ fontSize: 12, fill: "#6B6560" }}
             tickLine={false}
             axisLine={false}
             width={86}
@@ -237,12 +237,12 @@ export function ClienteRfmScatterChart({
               if (!active || !item) return null
 
               return (
-                <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-[0_12px_32px_rgba(15,23,42,0.12)]">
-                  <p className="text-sm font-semibold text-slate-900">{item.cliente}</p>
-                  <p className="mt-1 text-xs text-slate-500">
+                <div className="rounded-2xl border border-stone-200 bg-white px-4 py-3 shadow-[0_12px_32px_rgba(15,23,42,0.12)]">
+                  <p className="text-sm font-semibold text-stone-900">{item.cliente}</p>
+                  <p className="mt-1 text-xs text-stone-500">
                     {item.nroDocumento ? `Doc. ${item.nroDocumento}` : "Sin documento"}
                   </p>
-                  <div className="mt-3 space-y-1.5 text-xs text-slate-600">
+                  <div className="mt-3 space-y-1.5 text-xs text-stone-600">
                     <p>Recencia: {formatPlainNumber(item.recenciaDias)} dias</p>
                     <p>Frecuencia: {formatPlainNumber(item.frecuencia)} compras</p>
                     <p>Monto: {formatMonedaPen(item.monto)}</p>
@@ -252,7 +252,7 @@ export function ClienteRfmScatterChart({
               )
             }}
           />
-          <Scatter data={chartData} fill="#2563EB" fillOpacity={0.72} />
+          <Scatter data={chartData} fill="#E07A5F" fillOpacity={0.72} />
         </ScatterChart>
       </ResponsiveContainer>
     </div>

@@ -53,9 +53,9 @@ export function SalesLineChart({ data }: SalesLineChartProps) {
                 <Line
                     type="monotone"
                     dataKey="ventas"
-                    stroke="#3266E4"
+                    stroke="#E07A5F"
                     strokeWidth={2.5}
-                    dot={{ r: 4, fill: "#3266E4" }}
+                    dot={{ r: 4, fill: "#E07A5F" }}
                     activeDot={{ r: 6 }}
                 />
             </LineChart>
@@ -74,7 +74,7 @@ interface TopProductsBarChartProps {
     data: ProductData[]
 }
 
-const BAR_COLORS = ["#3266E4", "#5B8DEF", "#84AEF5", "#ADCFFA", "#D6E7FD"]
+const BAR_COLORS = ["#E07A5F", "#E9C46A", "#2A9D8F", "#D1495B", "#6D597A", "#F4A261", "#8AB17D", "#E377C2"]
 
 export function TopProductsBarChart({ data }: TopProductsBarChartProps) {
     return (

@@ -2,7 +2,7 @@ import {
   ArrowPathIcon,
   CalendarDaysIcon,
   UserIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import {
@@ -47,7 +47,7 @@ function CotizacionDetalleContent({
   return (
     <div className="min-h-0 flex-1 overflow-y-auto space-y-4 p-4 sm:p-6">
       {loading && (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-8 flex items-center justify-center dark:border-slate-700 dark:bg-slate-900/20">
+        <div className="rounded-xl border border-stone-200 bg-stone-50 px-4 py-8 flex items-center justify-center dark:border-stone-700 dark:bg-stone-900/20">
           <LoaderSpinner text="Cargando detalle de cotizacion..." />
         </div>
       )}
@@ -68,7 +68,7 @@ function CotizacionDetalleContent({
 
       {!loading && !error && detalle && (
         <article className="overflow-hidden rounded-xl border bg-background">
-          <header className="border-b bg-slate-50 px-5 py-4 dark:bg-slate-900/30">
+          <header className="border-b bg-stone-50 px-5 py-4 dark:bg-stone-900/30">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
@@ -149,7 +149,7 @@ function CotizacionDetalleContent({
           </div>
 
           <div className="grid gap-4 border-b px-5 py-4 md:grid-cols-[1.4fr_0.8fr]">
-            <div className="space-y-2 rounded-xl border bg-slate-50/60 p-4 dark:bg-slate-900/20">
+            <div className="space-y-2 rounded-xl border bg-stone-50/60 p-4 dark:bg-stone-900/20">
               <h4 className="text-sm font-semibold">Observacion</h4>
               <p className="text-sm text-muted-foreground">
                 {detalle.observacion?.trim() || "Sin observaciones registradas"}

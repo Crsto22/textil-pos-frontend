@@ -1,6 +1,6 @@
 "use client"
 
-import { ExclamationTriangleIcon } from "@heroicons/react/24/outline"
+import { ExclamationTriangleIcon } from "@/components/icons/heroicons"
 
 interface PaymentWarningProps {
     visible: boolean

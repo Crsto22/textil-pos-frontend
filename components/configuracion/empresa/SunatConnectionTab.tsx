@@ -19,7 +19,7 @@ import {
   TestTube2,
   Upload,
   XCircle,
-} from "lucide-react"
+} from "@/components/icons/lucide"
 import { toast } from "sonner"
 
 import { useCompany } from "@/lib/company/company-context"
@@ -50,21 +50,21 @@ interface SunatFormErrors {
 const MAX_CERT_SIZE_BYTES = 5 * 1024 * 1024
 
 const card =
-  "rounded-2xl border border-slate-100 bg-white shadow-sm dark:border-slate-800 dark:bg-[#0f0f12]"
+  "rounded-2xl border border-stone-100 bg-white shadow-sm dark:border-stone-800 dark:bg-[#0f0f12]"
 
 const inputBase =
   "w-full rounded-xl border py-3.5 pl-11 pr-4 text-sm font-medium outline-none transition-all duration-200 " +
-  "bg-slate-50 text-slate-900 placeholder:text-slate-400 border-slate-200 " +
-  "hover:border-slate-300 focus:ring-2 focus:ring-blue-500/25 focus:border-blue-500 " +
-  "dark:bg-[#1a1a1e] dark:text-slate-200 dark:placeholder:text-slate-600 dark:border-slate-700/60 " +
-  "dark:hover:border-slate-600 dark:focus:ring-blue-500/20 dark:focus:border-blue-500/60"
+  "bg-stone-50 text-stone-900 placeholder:text-stone-400 border-stone-200 " +
+  "hover:border-stone-300 focus:ring-2 focus:ring-brand-accent/25 focus:border-brand-accent " +
+  "dark:bg-[#1a1a1e] dark:text-stone-200 dark:placeholder:text-stone-600 dark:border-stone-700/60 " +
+  "dark:hover:border-stone-600 dark:focus:ring-brand-accent/20 dark:focus:border-brand-accent/60"
 
 const inputErr =
   "border-red-400 focus:ring-red-400/30 focus:border-red-500 " +
   "dark:border-red-500/50 dark:focus:ring-red-500/20 dark:focus:border-red-500/60"
 
 const lbl =
-  "mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+  "mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400"
 
 function formatDateTime(value?: string | null) {
   if (!value) return "-"
@@ -107,11 +107,11 @@ function SunatField({
     <div>
       <label className={lbl}>{label}</label>
       <div className="relative">
-        <Icon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+        <Icon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-stone-500" />
         {children}
       </div>
       {helper && !error && (
-        <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-600">{helper}</p>
+        <p className="mt-1 text-[11px] text-stone-400 dark:text-stone-600">{helper}</p>
       )}
       {error && (
         <p className="mt-1 flex items-center gap-1 text-[11px] text-red-500 dark:text-red-400">
@@ -125,11 +125,11 @@ function SunatField({
 
 function OverviewItem({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-[#111114]">
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-600">
+    <div className="rounded-xl border border-stone-100 bg-stone-50 px-4 py-3 dark:border-stone-800 dark:bg-[#111114]">
+      <p className="text-[10px] font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-600">
         {label}
       </p>
-      <p className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-300">{value}</p>
+      <p className="mt-1 text-sm font-medium text-stone-700 dark:text-stone-300">{value}</p>
     </div>
   )
 }
@@ -141,7 +141,7 @@ function StatusFlag({ label, active }: { label: string; active: boolean }) {
         "flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold",
         active
           ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
-          : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400",
+          : "bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400",
       ].join(" ")}
     >
       {active ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
@@ -164,13 +164,13 @@ function SectionHeader({
   right?: ReactNode
 }) {
   return (
-    <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+    <div className="mb-5 flex items-center gap-3 border-b border-stone-100 pb-4 dark:border-stone-800">
       <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${color}`}>
         <Icon className="h-4 w-4" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">{title}</p>
-        <p className="text-[11px] text-slate-400 dark:text-slate-600">{subtitle}</p>
+        <p className="text-sm font-semibold text-stone-800 dark:text-stone-200">{title}</p>
+        <p className="text-[11px] text-stone-400 dark:text-stone-600">{subtitle}</p>
       </div>
       {right}
     </div>
@@ -178,7 +178,7 @@ function SectionHeader({
 }
 
 function SunatSkeleton() {
-  const block = "animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800"
+  const block = "animate-pulse rounded-lg bg-stone-100 dark:bg-stone-800"
 
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-[380px_1fr]">
@@ -449,10 +449,10 @@ function SunatConnectionEditor({
       <div className={`${card} p-6`}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            <p className="text-lg font-semibold text-stone-900 dark:text-stone-100">
               Conexion SUNAT
             </p>
-            <p className="mt-1 max-w-3xl text-sm text-slate-500 dark:text-slate-500">
+            <p className="mt-1 max-w-3xl text-sm text-stone-500 dark:text-stone-500">
               Configura la integracion unica de SUNAT para la empresa principal.
               Los secretos no vuelven desde la API, por eso la clave SOL debe
               ingresarse otra vez cada vez que guardes cambios.
@@ -462,7 +462,7 @@ function SunatConnectionEditor({
           <button
             type="button"
             onClick={() => void fetchConfig()}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-4 py-2.5 text-sm font-semibold text-stone-600 transition-colors hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:text-stone-300 dark:hover:border-stone-600 dark:hover:bg-stone-800"
           >
             <RefreshCcw className="h-4 w-4" />
             Recargar configuracion
@@ -503,7 +503,7 @@ function SunatConnectionEditor({
             <div className="p-6">
               <SectionHeader
                 icon={ShieldCheck}
-                color="bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400"
+                color="bg-brand-surface text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink"
                 title="Resumen actual"
                 subtitle="Estado de la configuracion unica"
                 right={
@@ -512,7 +512,7 @@ function SunatConnectionEditor({
                       "rounded-full px-2.5 py-1 text-[11px] font-semibold",
                       form.activo === "ACTIVO"
                         ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
-                        : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400",
+                        : "bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400",
                     ].join(" ")}
                   >
                     {form.activo}
@@ -635,7 +635,7 @@ function SunatConnectionEditor({
             <div className="p-6">
               <SectionHeader
                 icon={BadgeCheck}
-                color="bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400"
+                color="bg-brand-surface text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink"
                 title="Credenciales y ambiente"
                 subtitle="Configuracion principal y secretos protegidos"
               />
@@ -844,7 +844,7 @@ function SunatConnectionEditor({
             <div className="p-6">
               <SectionHeader
                 icon={FileText}
-                color="bg-violet-50 text-violet-600 dark:bg-violet-950/40 dark:text-violet-400"
+                color="bg-brand-surface text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink"
                 title="Certificado digital"
                 subtitle="Carga privada del archivo .pfx o .p12"
               />
@@ -864,14 +864,14 @@ function SunatConnectionEditor({
 
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_220px]">
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-4 dark:border-slate-700 dark:bg-[#111114]">
-                    <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  <div className="rounded-xl border border-dashed border-stone-200 bg-stone-50 px-4 py-4 dark:border-stone-700 dark:bg-[#111114]">
+                    <p className="text-xs font-semibold text-stone-600 dark:text-stone-300">
                       Archivo actual
                     </p>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-500">
+                    <p className="mt-1 text-sm text-stone-500 dark:text-stone-500">
                       {config?.certificadoNombreArchivo ?? "No hay certificado cargado"}
                     </p>
-                    <p className="mt-2 text-[11px] text-slate-400 dark:text-slate-600">
+                    <p className="mt-2 text-[11px] text-stone-400 dark:text-stone-600">
                       Formatos permitidos: .pfx o .p12. Tamano maximo: 5 MB.
                     </p>
                   </div>
@@ -896,12 +896,12 @@ function SunatConnectionEditor({
                   </SunatField>
                 </div>
 
-                <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#111114]">
+                <div className="flex flex-col justify-between gap-3 rounded-xl border border-stone-100 bg-stone-50 p-4 dark:border-stone-800 dark:bg-[#111114]">
                   <div>
-                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                    <p className="text-sm font-semibold text-stone-700 dark:text-stone-300">
                       Upload privado
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-600">
+                    <p className="mt-1 text-[11px] text-stone-400 dark:text-stone-600">
                       Guarda primero la configuracion para habilitar el certificado.
                     </p>
                   </div>
@@ -913,8 +913,8 @@ function SunatConnectionEditor({
                     className={[
                       "flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
                       !config || uploadingCertificate || saving
-                        ? "cursor-not-allowed bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-600"
-                        : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#1a1a1e] dark:text-slate-200 dark:hover:border-slate-600",
+                        ? "cursor-not-allowed bg-stone-100 text-stone-400 dark:bg-stone-800 dark:text-stone-600"
+                        : "border border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:bg-[#1a1a1e] dark:text-stone-200 dark:hover:border-stone-600",
                     ].join(" ")}
                   >
                     {uploadingCertificate ? (
@@ -934,12 +934,12 @@ function SunatConnectionEditor({
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white px-6 py-5 shadow-sm dark:border-slate-800 dark:bg-[#0f0f12] lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 rounded-2xl border border-stone-100 bg-white px-6 py-5 shadow-sm dark:border-stone-800 dark:bg-[#0f0f12] lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+              <p className="text-sm font-semibold text-stone-700 dark:text-stone-300">
                 Acciones de configuracion
               </p>
-              <p className="text-xs text-slate-400 dark:text-slate-600">
+              <p className="text-xs text-stone-400 dark:text-stone-600">
                 Primero guarda la configuracion. Luego carga el certificado y prueba
                 la validacion local.
               </p>
@@ -951,7 +951,7 @@ function SunatConnectionEditor({
                   type="button"
                   onClick={resetForm}
                   disabled={saving || uploadingCertificate || testingConnection}
-                  className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                  className="flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200"
                 >
                   <RefreshCcw className="h-4 w-4" />
                   Restaurar
@@ -965,8 +965,8 @@ function SunatConnectionEditor({
                 className={[
                   "flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
                   !config || saving || uploadingCertificate || testingConnection
-                    ? "cursor-not-allowed bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-600"
-                    : "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#1a1a1e] dark:text-slate-200 dark:hover:border-slate-600",
+                    ? "cursor-not-allowed bg-stone-100 text-stone-400 dark:bg-stone-800 dark:text-stone-600"
+                    : "border border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:bg-[#1a1a1e] dark:text-stone-200 dark:hover:border-stone-600",
                 ].join(" ")}
               >
                 {testingConnection ? (
@@ -989,8 +989,8 @@ function SunatConnectionEditor({
                 className={[
                   "flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold transition-all duration-200",
                   !canSave || uploadingCertificate || testingConnection
-                    ? "cursor-not-allowed bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-600"
-                    : "bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-md shadow-blue-500/20 hover:brightness-110 hover:shadow-blue-500/30 active:scale-[0.98]",
+                    ? "cursor-not-allowed bg-stone-100 text-stone-400 dark:bg-stone-800 dark:text-stone-600"
+                    : "bg-gradient-to-r from-brand to-brand-hover text-white shadow-md shadow-brand/20 hover:brightness-110 hover:shadow-brand/30 active:scale-[0.98]",
                 ].join(" ")}
               >
                 {saving ? (

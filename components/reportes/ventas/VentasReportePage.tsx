@@ -6,7 +6,7 @@ import {
   BanknotesIcon,
   ClipboardDocumentListIcon,
   CreditCardIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { MetricCard } from "@/components/Card"
 import { formatMonedaPen } from "@/components/productos/productos.utils"
@@ -70,28 +70,28 @@ function buildEstadoChartData(
   return (items ?? []).map((item, index) => ({
     label: (item.estado ?? "Sin estado").trim() || "Sin estado",
     value: item.cantidadComprobantes,
-    color: index === 0 ? "#2563EB" : "#F97316",
+    color: index === 0 ? "#E07A5F" : "#E9C46A",
   }))
 }
 
 function VentaResumenReporteSkeleton() {
   return (
     <div className="space-y-6 animate-pulse">
-      <div className="h-48 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-48 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           <div
             key={index}
-            className="h-32 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80"
+            className="h-32 rounded-2xl bg-stone-200/70 dark:bg-stone-800/80"
           />
         ))}
       </div>
-      <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
-        <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
+        <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
       </div>
-      <div className="h-[360px] rounded-2xl bg-slate-200/70 dark:bg-slate-800/80" />
+      <div className="h-[360px] rounded-2xl bg-stone-200/70 dark:bg-stone-800/80" />
     </div>
   )
 }
@@ -202,7 +202,7 @@ export function VentasReportePage() {
             numericValue={data.kpis.ventasDelDia}
             formatValue={formatMonedaPen}
             icon={BanknotesIcon}
-            iconColor="text-blue-600"
+            iconColor="text-brand-ink"
           />
           <MetricCard
             title="Ventas del mes"
@@ -210,7 +210,7 @@ export function VentasReportePage() {
             numericValue={data.kpis.ventasDelMes}
             formatValue={formatMonedaPen}
             icon={ArrowTrendingUpIcon}
-            iconColor="text-cyan-600"
+            iconColor="text-brand-ink"
           />
           <MetricCard
             title="Ticket promedio"
@@ -256,12 +256,12 @@ export function VentasReportePage() {
         </section>
       ) : null}
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
         <div className="mb-4 space-y-1">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-white">
             Tendencia de monto por dia
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-stone-500 dark:text-stone-400">
             Sigue el comportamiento del monto emitido a lo largo del periodo.
           </p>
         </div>
@@ -269,12 +269,12 @@ export function VentasReportePage() {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Ventas por tipo de comprobante
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Compara cuantos comprobantes emitidos aporta cada tipo.
             </p>
           </div>
@@ -285,12 +285,12 @@ export function VentasReportePage() {
           />
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+        <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
           <div className="mb-4 space-y-1">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-semibold text-stone-900 dark:text-white">
               Distribucion por estado
             </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
               Mide la mezcla entre comprobantes emitidos y anulados.
             </p>
           </div>
@@ -304,12 +304,12 @@ export function VentasReportePage() {
         </section>
       </div>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
         <div className="mb-4 space-y-1">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-white">
             Ventas por sucursal
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-stone-500 dark:text-stone-400">
             Identifica donde se concentra el monto vendido dentro del alcance actual.
           </p>
         </div>

@@ -7,7 +7,7 @@ import {
   CalendarDaysIcon,
   EyeIcon,
   EyeSlashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox"
@@ -157,8 +157,8 @@ export function DashboardFilters({
                 }}
                 className={`rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
                   activeFilter === option.key && !useCustomRange
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                    ? "bg-brand text-white shadow-sm"
+                    : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
                 }`}
               >
                 {option.label}
@@ -170,8 +170,8 @@ export function DashboardFilters({
               onClick={openDateModal}
               className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
                 useCustomRange
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                  ? "bg-brand text-white shadow-sm"
+                  : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
               }`}
             >
               <CalendarDaysIcon className="h-3.5 w-3.5" />
@@ -182,7 +182,7 @@ export function DashboardFilters({
               type="button"
               onClick={onRefresh}
               disabled={loading}
-              className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 shadow-sm transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
               title={loading ? "Actualizando" : "Actualizar"}
             >
               <ArrowPathIcon className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
@@ -191,7 +191,7 @@ export function DashboardFilters({
             <button
               type="button"
               onClick={onToggleHideAmounts}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 shadow-sm transition hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
               aria-pressed={hideAmounts}
               title={hideAmounts ? "Mostrar montos" : "Ocultar montos"}
             >
@@ -218,8 +218,8 @@ export function DashboardFilters({
               loading={loadingSucursales}
             />
           ) : (
-            <div className="flex h-[38px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <BuildingStorefrontIcon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <div className="flex h-[38px] items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 text-xs text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
+              <BuildingStorefrontIcon className="h-3.5 w-3.5 text-brand-ink dark:text-brand-ink" />
               <span className="truncate font-medium">
                 {currentSucursalLabel ?? "Sin sucursal asignada"}
               </span>
@@ -227,9 +227,9 @@ export function DashboardFilters({
           )}
 
           {useCustomRange && (
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-stone-500 dark:text-stone-400">
               Período:{" "}
-              <span className="font-medium text-slate-700 dark:text-slate-200">
+              <span className="font-medium text-stone-700 dark:text-stone-200">
                 {fechaDesde} → {fechaHasta}
               </span>
             </p>
@@ -249,8 +249,8 @@ export function DashboardFilters({
                       onClick={() => onFilterChange(option.key)}
                       className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
                         activeFilter === option.key
-                          ? "bg-blue-600 text-white shadow-sm"
-                          : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                          ? "bg-brand text-white shadow-sm"
+                          : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
                       }`}
                     >
                       {option.label}
@@ -260,12 +260,12 @@ export function DashboardFilters({
               </div>
 
               <div className="grid gap-3 md:grid-cols-[220px_repeat(2,minmax(0,180px))]">
-                <label className="inline-flex h-[46px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <label className="inline-flex h-[46px] items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
                   <input
                     type="checkbox"
                     checked={useCustomRange}
                     onChange={(event) => onUseCustomRangeChange(event.target.checked)}
-                    className="h-4 w-4 rounded border-slate-300"
+                    className="h-4 w-4 rounded border-stone-300"
                   />
                   Usar rango de fechas
                 </label>
@@ -275,7 +275,7 @@ export function DashboardFilters({
                   value={fechaDesde}
                   onChange={(event) => onFechaDesdeChange(event.target.value)}
                   disabled={!useCustomRange}
-                  className="h-[46px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  className="h-[46px] rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
                 />
 
                 <input
@@ -283,7 +283,7 @@ export function DashboardFilters({
                   value={fechaHasta}
                   onChange={(event) => onFechaHastaChange(event.target.value)}
                   disabled={!useCustomRange}
-                  className="h-[46px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  className="h-[46px] rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
                 />
               </div>
             </div>
@@ -309,8 +309,8 @@ export function DashboardFilters({
                   />
                 </div>
               ) : (
-                <div className="flex h-[46px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                  <BuildingStorefrontIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                <div className="flex h-[46px] items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
+                  <BuildingStorefrontIcon className="h-4 w-4 text-brand-ink dark:text-brand-ink" />
                   <span className="truncate font-medium">
                     {currentSucursalLabel ?? "Sin sucursal asignada"}
                   </span>
@@ -321,7 +321,7 @@ export function DashboardFilters({
                 type="button"
                 onClick={onRefresh}
                 disabled={loading}
-                className="inline-flex h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex h-[46px] items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-4 text-sm font-medium text-stone-700 shadow-sm transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
               >
                 <ArrowPathIcon className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
                 {loading ? "Actualizando..." : "Actualizar"}
@@ -330,7 +330,7 @@ export function DashboardFilters({
               <button
                 type="button"
                 onClick={onToggleHideAmounts}
-                className="inline-flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-stone-200 bg-white text-stone-700 shadow-sm transition hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
                 aria-pressed={hideAmounts}
                 title={hideAmounts ? "Mostrar montos" : "Ocultar montos"}
               >

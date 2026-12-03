@@ -8,7 +8,7 @@ import {
   useState,
   type ChangeEvent,
 } from "react"
-import { PhotoIcon } from "@heroicons/react/24/outline"
+import { PhotoIcon } from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { MediaColorSection } from "@/components/producto-nuevo/media/MediaColorSection"
@@ -388,7 +388,7 @@ export function ProductoMediaSidebar({
         <div className="flex h-full flex-col">
           <SheetHeader className="space-y-1 border-b px-6 py-5">
             <SheetTitle className="flex items-center gap-2 text-2xl">
-              <PhotoIcon className="h-6 w-6 text-blue-600" />
+              <PhotoIcon className="h-6 w-6 text-brand-ink" />
               Multimedia
             </SheetTitle>
             <SheetDescription>

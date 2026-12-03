@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Store, Warehouse } from "lucide-react"
+import { Store, Warehouse } from "@/components/icons/lucide"
 import { Input } from "@/components/ui/input"
 import type { VariantSucursalStockInput } from "@/lib/types/producto-create"
 import { cn } from "@/lib/utils"
@@ -21,7 +21,7 @@ type TipoTab = "VENTA" | "ALMACEN"
 function getTipoBadgeClass(tipoSucursal: string) {
   return tipoSucursal === "ALMACEN"
     ? "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/40 dark:bg-amber-950/25 dark:text-amber-300"
-    : "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900/40 dark:bg-blue-950/25 dark:text-blue-300"
+    : "border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent/40 dark:bg-brand-surface/25 dark:text-brand-ink"
 }
 
 function formatSucursalDisplayName(nombreSucursal: string, tipoSucursal: string) {
@@ -77,7 +77,7 @@ export function ProductoVariantStockEditor({
             className={cn(
               "flex flex-1 items-center justify-center gap-1.5 border-r py-1 text-[11px] font-semibold transition-colors",
               activeTab === "VENTA"
-                ? "bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300"
+                ? "bg-brand-surface text-brand-ink dark:bg-brand-surface/20 dark:text-brand-ink"
                 : "bg-muted/20 text-muted-foreground hover:bg-muted/40"
             )}
           >
@@ -103,7 +103,7 @@ export function ProductoVariantStockEditor({
       {/* Lista filtrada */}
       <div
         className={cn(
-          "rounded-2xl border bg-slate-50/70 p-3 dark:bg-muted/20",
+          "rounded-2xl border bg-stone-50/70 p-3 dark:bg-muted/20",
           compact && "rounded-xl bg-muted/20 p-2.5"
         )}
       >
@@ -123,7 +123,7 @@ export function ProductoVariantStockEditor({
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <SucursalIcon className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <SucursalIcon className="h-3.5 w-3.5 shrink-0 text-stone-400" />
                     <p
                       className={cn(
                         "truncate font-medium text-foreground",

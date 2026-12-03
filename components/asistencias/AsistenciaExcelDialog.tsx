@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowDownTrayIcon, BuildingStorefrontIcon } from "@heroicons/react/24/outline"
+import { ArrowDownTrayIcon, BuildingStorefrontIcon } from "@/components/icons/heroicons"
 import { toast } from "sonner"
 import { authFetch } from "@/lib/auth/auth-fetch"
 import { asistenciaPeriodRange, type AsistenciaPeriod } from "@/lib/asistencia-utils"

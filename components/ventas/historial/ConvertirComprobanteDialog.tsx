@@ -5,7 +5,7 @@ import {
   ArrowPathIcon,
   CheckCircleIcon,
   PencilSquareIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { ClienteCreateDialog } from "@/components/clientes/modals/ClienteCreateDialog"
@@ -400,7 +400,7 @@ export function ConvertirComprobanteDialog({
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="grid gap-3 rounded-xl border bg-slate-50/70 p-4 dark:bg-slate-900/30 sm:grid-cols-2">
+            <div className="grid gap-3 rounded-xl border bg-stone-50/70 p-4 dark:bg-stone-900/30 sm:grid-cols-2">
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   Nota de venta

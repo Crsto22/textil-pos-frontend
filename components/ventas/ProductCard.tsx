@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import Image from "next/image"
-import { CubeIcon, NoSymbolIcon, PlusCircleIcon } from "@heroicons/react/24/outline"
+import { CubeIcon, NoSymbolIcon, PlusCircleIcon } from "@/components/icons/heroicons"
 
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { formatMonedaPen, formatRangoPrecioPen } from "@/components/productos/productos.utils"
@@ -30,7 +30,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 function getDefaultColorId(product: ProductoResumen): number | null {
@@ -57,7 +57,7 @@ function getPrecioAplicado(talla: ProductoResumenTalla): number | null {
 
 function getStockBadgeClass(stock: number | null) {
   if (stock === null) {
-    return "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+    return "bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400"
   }
 
   if (stock < 5) {
@@ -195,13 +195,13 @@ export default function ProductCard({
       className={cn(
         "group overflow-hidden rounded-2xl border bg-card shadow-sm transition-all",
         canAdd
-          ? "cursor-pointer hover:border-blue-300 hover:bg-muted/20 hover:shadow-md dark:hover:border-blue-500/60"
+          ? "cursor-pointer hover:border-brand-line hover:bg-muted/20 hover:shadow-md dark:hover:border-brand-accent/60"
           : "cursor-not-allowed opacity-85"
       )}
     >
-      <div className="relative h-52 w-full overflow-hidden border-b bg-slate-50 dark:bg-slate-900/40">
+      <div className="relative h-52 w-full overflow-hidden border-b bg-stone-50 dark:bg-stone-900/40">
         {cartQty > 0 && (
-          <div className="absolute right-2 top-2 z-20 flex min-w-[22px] items-center justify-center rounded-full bg-blue-600 px-1.5 py-0.5 text-[11px] font-bold leading-none text-white shadow-md ring-2 ring-white dark:ring-slate-900">
+          <div className="absolute right-2 top-2 z-20 flex min-w-[22px] items-center justify-center rounded-full bg-brand px-1.5 py-0.5 text-[11px] font-bold leading-none text-white shadow-md ring-2 ring-white dark:ring-stone-900">
             {cartQty}
           </div>
         )}
@@ -251,16 +251,16 @@ export default function ProductCard({
             className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-1.5 bg-black/40 opacity-0 backdrop-blur-[1px] transition-opacity group-hover:opacity-100"
           >
             <PlusCircleIcon className="h-7 w-7 text-white drop-shadow" />
-            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-800 shadow">
+            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-stone-800 shadow">
               Agregar stock
             </span>
           </button>
         )}
 
         {isVariantCard && !variantNoStock && (
-          <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/60 bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-700 shadow-sm backdrop-blur dark:border-slate-700/60 dark:bg-slate-900/85 dark:text-slate-200">
-            <span className="text-[9px] text-slate-500 dark:text-slate-400">Talla</span>
-            <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <div className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/60 bg-white/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-stone-700 shadow-sm backdrop-blur dark:border-stone-700/60 dark:bg-stone-900/85 dark:text-stone-200">
+            <span className="text-[9px] text-stone-500 dark:text-stone-400">Talla</span>
+            <span className="rounded-full bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-700 dark:bg-stone-800 dark:text-stone-200">
               {variantSizeLabel}
             </span>
           </div>
@@ -330,7 +330,7 @@ export default function ProductCard({
                 </p>
               </>
             ) : (
-              <p className="mt-1 text-lg font-semibold text-blue-600 dark:text-blue-400">
+              <p className="mt-1 text-lg font-semibold text-brand-ink dark:text-brand-ink">
                 {formatMonedaPen(selectedVariant.displayPrice)}
               </p>
             )
@@ -344,7 +344,7 @@ export default function ProductCard({
               </p>
             </>
           ) : (
-            <p className="mt-1 text-lg font-semibold text-blue-600 dark:text-blue-400">
+            <p className="mt-1 text-lg font-semibold text-brand-ink dark:text-brand-ink">
               {formatRangoPrecioPen(product.precioMin, product.precioMax)}
             </p>
           )}
@@ -371,7 +371,7 @@ export default function ProductCard({
                 className={cn(
                   "h-6 w-6 rounded-full border border-black/10 shadow-sm transition-transform dark:border-white/20",
                   selectedColorId === color.colorId
-                    ? "ring-2 ring-blue-500 ring-offset-1 ring-offset-background"
+                    ? "ring-2 ring-brand-accent ring-offset-1 ring-offset-background"
                     : "opacity-90 hover:scale-110"
                 )}
                 style={{ backgroundColor: normalizeHexColor(color.hex) }}
@@ -414,9 +414,9 @@ export default function ProductCard({
                       className={cn(
                         "rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors",
                         selected
-                          ? "border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/70 dark:bg-blue-500/15 dark:text-blue-200"
+                          ? "border-brand-accent bg-brand-surface text-brand-ink dark:border-brand-accent/70 dark:bg-brand/15 dark:text-brand-ink"
                           : available
-                            ? "border-slate-200 bg-muted/50 text-foreground hover:border-slate-300 hover:bg-muted dark:border-slate-700"
+                            ? "border-stone-200 bg-muted/50 text-foreground hover:border-stone-300 hover:bg-muted dark:border-stone-700"
                             : "cursor-not-allowed border-rose-200 bg-rose-50 text-rose-400 line-through dark:border-rose-900/40 dark:bg-rose-900/20 dark:text-rose-500"
                       )}
                     >
@@ -432,7 +432,7 @@ export default function ProductCard({
                 <span className="text-rose-600 dark:text-rose-400">Producto inactivo</span>
               ) : isQuickMode ? (
                 selectedVariantAvailable ? (
-                  <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400">
+                  <span className="inline-flex items-center gap-1 text-brand-ink dark:text-brand-ink">
                     <PlusCircleIcon className="h-3 w-3" />
                     Toca la card para agregar
                   </span>
@@ -442,7 +442,7 @@ export default function ProductCard({
                   </span>
                 )
               ) : (
-                <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
+                <span className="inline-flex items-center gap-1 text-stone-500 dark:text-stone-400">
                   Toca la card para abrir el detalle
                 </span>
               )}

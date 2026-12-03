@@ -11,7 +11,7 @@ import {
   PhoneIcon,
   TrashIcon,
   UserGroupIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { SucursalesCardsSkeleton } from "@/components/sucursales/SucursalesCardsSkeleton"
 import { UserAvatar } from "@/components/ui/user-avatar"
@@ -35,7 +35,7 @@ interface CardTheme {
 
 const themes: Record<string, CardTheme> = {
   ACTIVO: {
-    headerBg: "bg-slate-50 dark:bg-slate-900/30",
+    headerBg: "bg-stone-50 dark:bg-stone-900/30",
     statusBadge:
       "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300",
     statusText: "Operativa",
@@ -72,10 +72,10 @@ interface TipoTheme {
 
 const tipoThemes: Record<string, TipoTheme> = {
   VENTA: {
-    iconBorder: "border-indigo-400 dark:border-indigo-500",
-    iconBg: "bg-indigo-50 dark:bg-indigo-950/40",
-    iconText: "text-indigo-500 dark:text-indigo-400",
-    badge: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300",
+    iconBorder: "border-brand-accent dark:border-brand-accent",
+    iconBg: "bg-brand-surface dark:bg-brand-surface/40",
+    iconText: "text-brand-ink dark:text-brand-ink",
+    badge: "bg-brand-surface text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink",
     badgeText: "Venta",
     Icon: BuildingStorefrontIcon,
   },
@@ -92,10 +92,10 @@ const tipoThemes: Record<string, TipoTheme> = {
 function getTipoTheme(tipo: string): TipoTheme {
   return (
     tipoThemes[tipo] ?? {
-      iconBorder: "border-slate-400",
-      iconBg: "bg-slate-50 dark:bg-slate-900/40",
-      iconText: "text-slate-500 dark:text-slate-400",
-      badge: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
+      iconBorder: "border-stone-400",
+      iconBg: "bg-stone-50 dark:bg-stone-900/40",
+      iconText: "text-stone-500 dark:text-stone-400",
+      badge: "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300",
       badgeText: tipo,
       Icon: BuildingStorefrontIcon,
     }
@@ -105,13 +105,13 @@ function getTipoTheme(tipo: string): TipoTheme {
 /* ─── Avatar colors for staff ─── */
 
 const avatarColors = [
-  "bg-blue-500",
+  "bg-brand",
   "bg-rose-500",
   "bg-amber-500",
   "bg-emerald-500",
-  "bg-violet-500",
-  "bg-pink-500",
-  "bg-cyan-500",
+  "bg-brand",
+  "bg-brand",
+  "bg-brand",
   "bg-orange-500",
 ]
 
@@ -209,7 +209,7 @@ function SucursalesCardsComponent({
                     </h3>
                     {/* Tags */}
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      <span className="inline-flex items-center rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-semibold text-stone-600 dark:bg-stone-800 dark:text-stone-300">
                         {sucursal.nombreEmpresa}
                       </span>
                       <span
@@ -230,7 +230,7 @@ function SucursalesCardsComponent({
                         {tipoTheme.badgeText}
                       </span>
                       {sucursal.publicarEcommerce && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-surface px-2.5 py-0.5 text-[11px] font-semibold text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink">
                           <GlobeAltIcon className="h-3.5 w-3.5" />
                           Ecommerce
                         </span>
@@ -244,7 +244,7 @@ function SucursalesCardsComponent({
                   <button
                     type="button"
                     onClick={() => onEditSucursal(sucursal)}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-blue-500 transition-colors hover:bg-white/60 dark:hover:bg-blue-500/10"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-brand-ink transition-colors hover:bg-white/60 dark:hover:bg-brand/10"
                     aria-label={`Editar ${sucursal.nombre}`}
                     title="Editar sucursal"
                   >
@@ -273,7 +273,7 @@ function SucursalesCardsComponent({
                     <span className="text-muted-foreground/70"> — {sucursal.ciudad}</span>
                   )}
                   {sucursal.ubigeo && (
-                    <span className="ml-1 inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-mono font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                    <span className="ml-1 inline-flex items-center rounded bg-stone-100 px-1.5 py-0.5 text-[11px] font-mono font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">
                       {sucursal.ubigeo}
                     </span>
                   )}
@@ -338,7 +338,7 @@ function SucursalesCardsComponent({
                     )
                   })}
                   {usuariosHiddenCount > 0 && (
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-card bg-slate-200 text-[10px] font-bold text-slate-600 shadow-sm dark:bg-slate-700 dark:text-slate-300">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-card bg-stone-200 text-[10px] font-bold text-stone-600 shadow-sm dark:bg-stone-700 dark:text-stone-300">
                       +{usuariosHiddenCount}
                     </span>
                   )}
@@ -350,13 +350,13 @@ function SucursalesCardsComponent({
                   {usuariosPreview.map((usuario, idx) => (
                     <span
                       key={`${sucursal.idSucursal}-label-${usuario.idUsuario}-${idx}`}
-                      className="inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
+                      className="inline-flex max-w-full items-center gap-2 rounded-full border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-700 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-200"
                       title={usuario.nombreCompleto}
                     >
                       <span
                         className={cn(
                           "inline-flex h-2 w-2 rounded-full",
-                          usuario.fotoPerfilUrl ? "bg-emerald-500" : "bg-slate-400"
+                          usuario.fotoPerfilUrl ? "bg-emerald-500" : "bg-stone-400"
                         )}
                       />
                       <span className="truncate">{usuario.nombreCompleto}</span>

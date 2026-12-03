@@ -1,6 +1,6 @@
 import { memo, type RefObject } from "react"
 import Image from "next/image"
-import { Building2, ImageIcon, Loader2, Upload } from "lucide-react"
+import { Building2, ImageIcon, Loader2, Upload } from "@/components/icons/lucide"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -39,8 +39,8 @@ function EmpresaLogoCardComponent({
         <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-sm">
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-950/40">
-                        <ImageIcon className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/40">
+                        <ImageIcon className="h-3.5 w-3.5 text-brand-ink dark:text-brand-ink" />
                     </div>
                     Logo de la empresa
                 </CardTitle>

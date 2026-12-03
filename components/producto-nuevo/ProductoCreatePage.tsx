@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
-import { AlertTriangle } from "lucide-react"
+import { AlertTriangle } from "@/components/icons/lucide"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import {

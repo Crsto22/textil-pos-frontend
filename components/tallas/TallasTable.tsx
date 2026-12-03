@@ -3,7 +3,7 @@ import {
   PencilSquareIcon,
   TagIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { TallasTableSkeleton } from "@/components/tallas/TallasTableSkeleton"
 import type { Talla } from "@/lib/types/talla"
@@ -38,8 +38,8 @@ function TallasTableComponent({
         {tallas.map((talla) => (
           <article key={talla.idTalla} className="rounded-xl border bg-card px-4 py-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30">
-                <TagIcon className="h-4 w-4 text-blue-600" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/30">
+                <TagIcon className="h-4 w-4 text-brand-ink" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-sm">{talla.nombre}</p>
@@ -82,8 +82,8 @@ function TallasTableComponent({
                 <td className="px-4 py-3 font-semibold text-muted-foreground">{talla.idTalla}</td>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30">
-                      <TagIcon className="h-4 w-4 text-blue-600" />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/30">
+                      <TagIcon className="h-4 w-4 text-brand-ink" />
                     </div>
                     <span className="font-medium">{talla.nombre}</span>
                   </div>

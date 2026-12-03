@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 
-import { AlertTriangle, Barcode, Eye, Loader2, MapPin, Plus, Sparkles, Trash2 } from "lucide-react"
+import { AlertTriangle, Barcode, Eye, Loader2, MapPin, Plus, Sparkles, Trash2 } from "@/components/icons/lucide"
 import { toast } from "sonner"
 
 import { resolveBackendUrl } from "@/lib/resolve-backend-url"
@@ -462,7 +462,7 @@ export function ProductoVarianteEditDialog({
                       type="button"
                       disabled={isBusy}
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-slate-300 bg-muted/20 text-muted-foreground transition-colors hover:border-blue-400 hover:bg-blue-50 hover:text-blue-600 disabled:pointer-events-none disabled:opacity-50 dark:border-slate-600 dark:hover:border-blue-500 dark:hover:bg-blue-950/30"
+                      className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-stone-300 bg-muted/20 text-muted-foreground transition-colors hover:border-brand-accent hover:bg-brand-surface hover:text-brand-ink disabled:pointer-events-none disabled:opacity-50 dark:border-stone-600 dark:hover:border-brand-accent dark:hover:bg-brand-surface/30"
                     >
                       {isUploadingImage && i === 0 ? (
                         <Loader2 className="h-5 w-5 animate-spin" />
@@ -605,8 +605,8 @@ export function ProductoVarianteEditDialog({
                     </div>
                   ))}
                   <div className="flex items-center justify-between border-t pt-1 text-sm">
-                    <span className="font-medium text-blue-700 dark:text-blue-300">Total</span>
-                    <span className="font-bold tabular-nums text-blue-700 dark:text-blue-300">
+                    <span className="font-medium text-brand-ink dark:text-brand-ink">Total</span>
+                    <span className="font-bold tabular-nums text-brand-ink dark:text-brand-ink">
                       {stockTotal}
                     </span>
                   </div>
@@ -700,13 +700,13 @@ export function ProductoVarianteEditDialog({
       <>
         <Sheet open={open} onOpenChange={handleOpenChange}>
           <SheetContent side="bottom" className="flex h-[90dvh] flex-col gap-0 p-0">
-            <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+            <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
               <SheetTitle className="text-sm">Editar Variante</SheetTitle>
             </SheetHeader>
             <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-3">
               {formBody}
             </div>
-            <div className="shrink-0 border-t border-slate-100 p-4 dark:border-slate-700/60">
+            <div className="shrink-0 border-t border-stone-100 p-4 dark:border-stone-700/60">
               <div className="flex gap-2">
                 <Button type="button" variant="outline" className="flex-1" disabled={isBusy} onClick={() => handleOpenChange(false)}>
                   Cancelar

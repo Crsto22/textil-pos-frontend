@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline"
+import { MagnifyingGlassIcon } from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 import { toast } from "sonner"
 
@@ -433,7 +433,7 @@ export function NuevaNotaCreditoPage() {
             </div>
             <Link
               href="/ventas/nota-credito"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 px-4 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-stone-300 px-4 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
             >
               Volver a notas de credito
             </Link>
@@ -552,7 +552,7 @@ export function NuevaNotaCreditoPage() {
                             setSelectedVentaId(venta.idVenta)
                             void openVentaDetalle(venta.idVenta)
                           }}
-                          className="inline-flex h-9 items-center justify-center rounded-lg border border-blue-300 bg-blue-50 px-3 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-700/50 dark:bg-blue-900/20 dark:text-blue-300 dark:hover:bg-blue-900/35"
+                          className="inline-flex h-9 items-center justify-center rounded-lg border border-brand-line bg-brand-surface px-3 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-surface dark:border-brand-accent/50 dark:bg-brand-surface/20 dark:text-brand-ink dark:hover:bg-brand-surface/35"
                         >
                           Seleccionar
                         </button>
@@ -574,7 +574,7 @@ export function NuevaNotaCreditoPage() {
                 type="button"
                 disabled={page <= 0}
                 onClick={() => setDisplayedPage(page - 1)}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
               >
                 Anterior
               </button>
@@ -582,7 +582,7 @@ export function NuevaNotaCreditoPage() {
                 type="button"
                 disabled={page + 1 >= totalPages}
                 onClick={() => setDisplayedPage(page + 1)}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
               >
                 Siguiente
               </button>
@@ -608,7 +608,7 @@ export function NuevaNotaCreditoPage() {
                   setSelectedVentaId(null)
                   setSelectedCantidades({})
                 }}
-                className="inline-flex h-9 items-center justify-center rounded-lg border border-blue-300 bg-blue-50 px-3 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-700/50 dark:bg-blue-900/20 dark:text-blue-300 dark:hover:bg-blue-900/35"
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-brand-line bg-brand-surface px-3 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-surface dark:border-brand-accent/50 dark:bg-brand-surface/20 dark:text-brand-ink dark:hover:bg-brand-surface/35"
               >
                 Regresar para seleccionar otra boleta/factura
               </button>
@@ -619,7 +619,7 @@ export function NuevaNotaCreditoPage() {
                 onClick={() => {
                   void retryVentaDetalle()
                 }}
-                className="inline-flex h-9 items-center justify-center rounded-lg border border-slate-300 px-3 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-stone-300 px-3 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
               >
                 Recargar
               </button>
@@ -797,7 +797,7 @@ export function NuevaNotaCreditoPage() {
                     !isVentaEmitida(detalle.estado) ||
                     detalleBloqueadoParaNotaCredito
                   }
-                  className="inline-flex h-10 items-center justify-center rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-10 items-center justify-center rounded-lg bg-brand px-4 text-xs font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmittingNotaCredito ? "Emitiendo..." : "Emitir nota de credito"}
                 </button>

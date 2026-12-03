@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { AlertCircle, RotateCcw } from "lucide-react"
+import { AlertCircle, RotateCcw } from "@/components/icons/lucide"
 
 import { Button } from "@/components/ui/button"
 

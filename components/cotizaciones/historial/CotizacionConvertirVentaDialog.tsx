@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowPathIcon, CheckCircleIcon, PencilSquareIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, CheckCircleIcon, PencilSquareIcon } from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { ClienteEditDialog } from "@/components/clientes/modals/ClienteEditDialog"
@@ -381,7 +381,7 @@ export function CotizacionConvertirVentaDialog({
 
   const formBody = (
     <div className="space-y-4">
-      <div className="grid gap-4 rounded-xl border bg-slate-50/60 p-4 md:grid-cols-[1.4fr_0.8fr_0.8fr] dark:bg-slate-900/20">
+      <div className="grid gap-4 rounded-xl border bg-stone-50/60 p-4 md:grid-cols-[1.4fr_0.8fr_0.8fr] dark:bg-stone-900/20">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Cliente
@@ -479,7 +479,7 @@ export function CotizacionConvertirVentaDialog({
               setRequestError(null)
             }}
             placeholder="Obligatorio. Solo numeros"
-            className="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+            className="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none transition focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/15"
           />
         </div>
       )}
@@ -509,7 +509,7 @@ export function CotizacionConvertirVentaDialog({
                   setPaymentDateTimeError("")
                   setRequestError(null)
                 }}
-                className="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                className="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none transition focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/15"
               />
             </div>
             {requiresPaymentTime && (
@@ -529,7 +529,7 @@ export function CotizacionConvertirVentaDialog({
                     setPaymentDateTimeError("")
                     setRequestError(null)
                   }}
-                  className="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                  className="h-10 w-full rounded-md border bg-background px-3 text-sm outline-none transition focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/15"
                 />
               </div>
             )}
@@ -561,7 +561,7 @@ export function CotizacionConvertirVentaDialog({
       <>
         <Sheet open={open} onOpenChange={handleOpenChange}>
           <SheetContent side="bottom" className="flex h-[92dvh] flex-col gap-0 p-0">
-            <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+            <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
               <SheetTitle className="text-sm">Convertir a venta</SheetTitle>
               <SheetDescription className="text-xs sm:text-sm">
                 Registra una venta real a partir de la cotizacion{" "}
@@ -576,7 +576,7 @@ export function CotizacionConvertirVentaDialog({
               {formBody}
             </div>
 
-            <SheetFooter className="shrink-0 border-t border-slate-100 px-4 py-4 dark:border-slate-700/60">
+            <SheetFooter className="shrink-0 border-t border-stone-100 px-4 py-4 dark:border-stone-700/60">
               <SheetClose asChild>
                 <Button type="button" variant="outline" disabled={submitting} className="h-11">
                   Cancelar

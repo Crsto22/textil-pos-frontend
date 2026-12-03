@@ -8,7 +8,7 @@ import {
   EllipsisVerticalIcon,
   EyeIcon,
   PaperAirplaneIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import {
@@ -385,7 +385,7 @@ export function GuiaRemisionTable({
             type="button"
             disabled={!canGoPrev}
             onClick={() => onPageChange(page - 1)}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
           >
             Anterior
           </button>
@@ -393,7 +393,7 @@ export function GuiaRemisionTable({
             type="button"
             disabled={!canGoNext}
             onClick={() => onPageChange(page + 1)}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
           >
             Siguiente
           </button>
@@ -442,7 +442,7 @@ function ActionButtons({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800"
         >
           {isBusy ? (
             <ArrowPathIcon className="h-4 w-4 animate-spin" />
@@ -458,7 +458,7 @@ function ActionButtons({
         <DropdownMenuSeparator />
 
         <DropdownMenuItem onClick={() => onViewDetail(guia)}>
-          <EyeIcon className="mr-2 h-4 w-4 text-slate-500" />
+          <EyeIcon className="mr-2 h-4 w-4 text-stone-500" />
           Ver detalle
         </DropdownMenuItem>
 
@@ -481,7 +481,7 @@ function ActionButtons({
           <DropdownMenuItem
             onClick={() => onConsultarCdr(guia)}
             disabled={consultandoCdr !== null}
-            className="text-cyan-700 focus:text-cyan-700 dark:text-cyan-400"
+            className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
           >
             {consultandoCdr === guia.idGuiaRemision ? (
               <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />
@@ -526,7 +526,7 @@ function ActionButtons({
         <DropdownMenuItem
           onClick={() => onDownloadDocument(guia, "cdr-xml")}
           disabled={!hasCdrAvailable || isDownloading(guia.idGuiaRemision, "cdr-xml")}
-          className="text-blue-700 focus:text-blue-700 dark:text-blue-400"
+          className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
         >
           {isDownloading(guia.idGuiaRemision, "cdr-xml") ? (
             <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />
@@ -539,7 +539,7 @@ function ActionButtons({
         <DropdownMenuItem
           onClick={() => onDownloadDocument(guia, "cdr-zip")}
           disabled={!hasCdrAvailable || isDownloading(guia.idGuiaRemision, "cdr-zip")}
-          className="text-indigo-700 focus:text-indigo-700 dark:text-indigo-400"
+          className="text-brand-ink focus:text-brand-ink dark:text-brand-ink"
         >
           {isDownloading(guia.idGuiaRemision, "cdr-zip") ? (
             <ArrowPathIcon className="mr-2 h-4 w-4 animate-spin" />

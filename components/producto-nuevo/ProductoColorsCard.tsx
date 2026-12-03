@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState, type Dispatch, type SetStateAction } from "react"
-import { Plus } from "lucide-react"
+import { Plus } from "@/components/icons/lucide"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import { ColorCreateDialog } from "@/components/colores/modals/ColorCreateDialog"
@@ -32,7 +32,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 function normalizeName(value: string) {

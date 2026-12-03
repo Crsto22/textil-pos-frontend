@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { ArrowPathIcon, BoltIcon, CheckIcon, ChevronUpDownIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, BoltIcon, CheckIcon, ChevronUpDownIcon, PlusIcon, XMarkIcon } from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { getAvatarColor, getInitials } from "@/components/clientes/clientes.utils"
@@ -52,7 +52,7 @@ interface Props {
 
 function getSelectedAvatarClasses(idCliente: number | null) {
   if (typeof idCliente !== "number" || idCliente <= 0) {
-    return "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+    return "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300"
   }
 
   const color = getAvatarColor(idCliente)
@@ -324,7 +324,7 @@ export default function ClientSelect({
             >
               {selected.idCliente === null ? "G" : getInitials(selected.nombre)}
             </span>
-            <span className={cn("text-left", selected.idCliente === null && "text-slate-500 dark:text-slate-400")}>
+            <span className={cn("text-left", selected.idCliente === null && "text-stone-500 dark:text-stone-400")}>
               {selected.idCliente === null ? placeholder : selected.nombre}
             </span>
           </span>
@@ -456,7 +456,7 @@ export default function ClientSelect({
                 )}
               >
                 <span className="flex min-w-0 flex-1 items-center gap-2.5">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[10px] font-bold uppercase text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-[10px] font-bold uppercase text-stone-600 dark:bg-stone-800 dark:text-stone-300">
                     G
                   </span>
                   <span className="min-w-0">

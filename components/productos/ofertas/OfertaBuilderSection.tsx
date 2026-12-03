@@ -14,7 +14,7 @@ import {
   Squares2X2Icon,
   TableCellsIcon,
   TagIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import { formatMonedaPen } from "@/components/productos/productos.utils"
@@ -81,7 +81,7 @@ function OfertaVariantTablePreview({
     typeof imageUrl === "string" && imageUrl !== "" && imageUrl !== failedImageUrl
 
   return (
-    <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-slate-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-500">
+    <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-stone-200 bg-stone-50 text-stone-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-500">
       {shouldRenderImage ? (
         <Image
           src={imageUrl}
@@ -92,7 +92,7 @@ function OfertaVariantTablePreview({
           onError={() => setFailedImageUrl(imageUrl)}
         />
       ) : (
-        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-slate-200 bg-white dark:border-neutral-700 dark:bg-neutral-950">
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-stone-200 bg-white dark:border-neutral-700 dark:bg-neutral-950">
           {colorDotStyle ? (
             <span
               className="h-3 w-3 rounded-full border border-white/30 shadow-sm"
@@ -132,7 +132,7 @@ function getStockBadgeConfig(stock: number) {
   if (stock <= 5)
     return { className: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300" }
   if (stock <= 15)
-    return { className: "border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-300" }
+    return { className: "border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent/20 dark:bg-brand/10 dark:text-brand-ink" }
   return { className: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300" }
 }
 
@@ -283,20 +283,20 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[420px_minmax(0,1fr)] xl:grid-cols-[500px_minmax(0,1fr)]">
       <div className="lg:sticky lg:top-6">
-        <div className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
+        <div className="overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
 
           {/* Tipo de oferta toggle */}
-          <div className="border-b border-slate-200 px-5 py-4 dark:border-neutral-800">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-neutral-500">
+          <div className="border-b border-stone-200 px-5 py-4 dark:border-neutral-800">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-400 dark:text-neutral-500">
               Tipo de oferta
             </p>
             {isRestrictedRole ? (
               <div className="mt-3">
-                <span className="inline-flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5 text-sm font-semibold text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
+                <span className="inline-flex items-center gap-2 rounded-xl border border-brand-line bg-brand-surface px-3 py-2.5 text-sm font-semibold text-brand-ink dark:border-brand-accent/30 dark:bg-brand/10 dark:text-brand-ink">
                   <BuildingStorefrontIcon className="h-4 w-4" />
                   Por sucursal
                 </span>
-                <p className="mt-2 text-[11px] text-slate-400 dark:text-neutral-500">
+                <p className="mt-2 text-[11px] text-stone-400 dark:text-neutral-500">
                   Tu rol solo permite crear ofertas para tu sucursal.
                 </p>
               </div>
@@ -308,8 +308,8 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   className={cn(
                     "flex flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors",
                     tipoOferta === "GLOBAL"
-                      ? "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-950"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300"
+                      ? "border-stone-900 bg-stone-900 text-white dark:border-white dark:bg-white dark:text-stone-950"
+                      : "border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300"
                   )}
                 >
                   <GlobeAltIcon className="h-4 w-4" />
@@ -321,8 +321,8 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   className={cn(
                     "flex flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors",
                     tipoOferta === "SUCURSAL"
-                      ? "border-violet-600 bg-violet-600 text-white dark:border-violet-400 dark:bg-violet-400 dark:text-white"
-                      : "border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300"
+                      ? "border-brand-accent bg-brand text-white dark:border-brand-accent dark:bg-brand dark:text-white"
+                      : "border-stone-200 bg-white text-stone-600 hover:border-brand-line hover:bg-brand-surface hover:text-brand-ink dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300"
                   )}
                 >
                   <BuildingStorefrontIcon className="h-4 w-4" />
@@ -334,15 +334,15 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
 
           {/* Sucursal selector — solo visible en modo SUCURSAL */}
           {effectiveTipoOferta === "SUCURSAL" && (
-            <div className="border-b border-slate-200 px-5 py-4 dark:border-neutral-800">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-neutral-500">
+            <div className="border-b border-stone-200 px-5 py-4 dark:border-neutral-800">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-400 dark:text-neutral-500">
                 Sucursal
               </p>
               {isRestrictedRole ? (
                 <div className="mt-3">
-                  <div className="flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5 dark:border-violet-500/30 dark:bg-violet-500/10">
-                    <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
-                    <span className="text-sm font-semibold text-violet-700 dark:text-violet-300">
+                  <div className="flex items-center gap-2 rounded-xl border border-brand-line bg-brand-surface px-3 py-2.5 dark:border-brand-accent/30 dark:bg-brand/10">
+                    <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-brand-ink dark:text-brand-ink" />
+                    <span className="text-sm font-semibold text-brand-ink dark:text-brand-ink">
                       {effectiveSucursalName || "Tu sucursal"}
                     </span>
                   </div>
@@ -370,7 +370,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                     loadingMessage="Cargando sucursales..."
                   />
                   {selectedSucursalId && (
-                    <p className="flex items-center gap-1.5 text-xs text-violet-700 dark:text-violet-300">
+                    <p className="flex items-center gap-1.5 text-xs text-brand-ink dark:text-brand-ink">
                       <BuildingStorefrontIcon className="h-3.5 w-3.5 shrink-0" />
                       {selectedSucursalName} · override de sucursal
                     </p>
@@ -386,8 +386,8 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
           )}
 
           {/* Producto selector */}
-          <div className="border-b border-slate-200 px-5 py-5 dark:border-neutral-800">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-neutral-500">
+          <div className="border-b border-stone-200 px-5 py-5 dark:border-neutral-800">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-400 dark:text-neutral-500">
               Producto
             </p>
             <div className="mt-3 space-y-2">
@@ -409,9 +409,9 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                 disabled={effectiveTipoOferta === "SUCURSAL" && !effectiveSucursalId}
               />
               {selectedProduct && (
-                <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+                <div className="flex items-center justify-between rounded-2xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs text-stone-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
                   <span className="truncate">{selectedProduct.nombre}</span>
-                  <span className="rounded-full bg-slate-200 px-2 py-0.5 font-semibold text-slate-700 dark:bg-neutral-800 dark:text-neutral-200">
+                  <span className="rounded-full bg-stone-200 px-2 py-0.5 font-semibold text-stone-700 dark:bg-neutral-800 dark:text-neutral-200">
                     {displayedItems.length}
                   </span>
                 </div>
@@ -424,11 +424,11 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
 
           <div className="space-y-6 px-5 py-5">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-neutral-500">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-400 dark:text-neutral-500">
                 Regla de precio
               </p>
               <div className="mt-3 space-y-2">
-                <label className="text-sm font-medium text-slate-700 dark:text-neutral-200">
+                <label className="text-sm font-medium text-stone-700 dark:text-neutral-200">
                   Precio fijo
                 </label>
                 <Input
@@ -443,14 +443,14 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   placeholder="Ej. 79.90"
                   className="h-11 rounded-xl"
                 />
-                <p className="text-xs text-slate-500 dark:text-neutral-400">
+                <p className="text-xs text-stone-500 dark:text-neutral-400">
                   Se refleja automaticamente en las variantes seleccionadas.
                 </p>
               </div>
             </div>
 
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-neutral-500">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-400 dark:text-neutral-500">
                 Vigencia
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -464,7 +464,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                     className={cn(
                       "rounded-full",
                       bulkForm.schedulePreset === option.value &&
-                        "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-950"
+                        "border-stone-900 bg-stone-900 text-white dark:border-white dark:bg-white dark:text-stone-950"
                     )}
                   >
                     {option.label}
@@ -473,11 +473,11 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <label className="block text-xs font-medium text-slate-500 dark:text-neutral-400">
+                  <label className="block text-xs font-medium text-stone-500 dark:text-neutral-400">
                     Inicio
                   </label>
                   <div className="relative">
-                    <CalendarDaysIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-neutral-500" />
+                    <CalendarDaysIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-neutral-500" />
                     <Input
                       type="datetime-local"
                       step="60"
@@ -490,11 +490,11 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="block text-xs font-medium text-slate-500 dark:text-neutral-400">
+                  <label className="block text-xs font-medium text-stone-500 dark:text-neutral-400">
                     Fin
                   </label>
                   <div className="relative">
-                    <CalendarDaysIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-neutral-500" />
+                    <CalendarDaysIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-neutral-500" />
                     <Input
                       type="datetime-local"
                       step="60"
@@ -516,7 +516,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
             )}
           </div>
 
-          <div className="border-t border-slate-200 px-5 py-5 dark:border-neutral-800">
+          <div className="border-t border-stone-200 px-5 py-5 dark:border-neutral-800">
             <Button
               type="button"
               onClick={() => {
@@ -528,7 +528,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
               className={cn(
                 "mt-4 h-11 w-full rounded-xl text-white",
                 effectiveTipoOferta === "SUCURSAL"
-                  ? "border-violet-500/30 bg-violet-600 hover:bg-violet-700"
+                  ? "border-brand-accent/30 bg-brand hover:bg-brand"
                   : "border-amber-500/30 bg-amber-500 hover:bg-amber-600"
               )}
             >
@@ -554,7 +554,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                 type="button"
                 variant="ghost"
                 onClick={() => clearSelectedVariants()}
-                className="mt-2 h-10 w-full rounded-xl text-slate-500 hover:text-slate-700 dark:text-neutral-400 dark:hover:text-neutral-200"
+                className="mt-2 h-10 w-full rounded-xl text-stone-500 hover:text-stone-700 dark:text-neutral-400 dark:hover:text-neutral-200"
               >
                 Limpiar seleccion
               </Button>
@@ -564,18 +564,18 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
       </div>
 
       {/* Tabla de variantes */}
-      <div className="min-w-0 overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
-        <div className="border-b border-slate-200 px-5 py-4 dark:border-neutral-800">
+      <div className="min-w-0 overflow-hidden rounded-[28px] border border-stone-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-950">
+        <div className="border-b border-stone-200 px-5 py-4 dark:border-neutral-800">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <div>
-              <p className="text-sm font-semibold text-slate-950 dark:text-white">
+              <p className="text-sm font-semibold text-stone-950 dark:text-white">
                 Variantes del producto
               </p>
-              <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-neutral-400">
+              <p className="mt-1 flex items-center gap-1.5 text-xs text-stone-500 dark:text-neutral-400">
                 {effectiveTipoOferta === "SUCURSAL" && effectiveSucursalName ? (
                   <>
-                    <BuildingStorefrontIcon className="h-3.5 w-3.5 shrink-0 text-violet-500" />
-                    <span className="font-semibold text-violet-700 dark:text-violet-300">
+                    <BuildingStorefrontIcon className="h-3.5 w-3.5 shrink-0 text-brand-ink" />
+                    <span className="font-semibold text-brand-ink dark:text-brand-ink">
                       {effectiveSucursalName}
                     </span>
                     <span>· override de sucursal</span>
@@ -588,7 +588,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
                 <div className="relative min-w-0 xl:w-80">
-                  <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-neutral-500" />
+                  <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-neutral-500" />
                   <Input
                     value={variantQuery}
                     onChange={(event) => setVariantQuery(event.target.value)}
@@ -614,7 +614,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   </TabsList>
                 </Tabs>
               </div>
-              <label className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-neutral-300">
+              <label className="inline-flex items-center gap-2 text-sm text-stone-600 dark:text-neutral-300">
                 <Checkbox
                   checked={allDisplayedSelected}
                   onCheckedChange={() => handleToggleDisplayedVariants()}
@@ -627,10 +627,10 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
           </div>
         </div>
 
-        <div className="border-b border-slate-200 px-5 py-4 dark:border-neutral-800">
+        <div className="border-b border-stone-200 px-5 py-4 dark:border-neutral-800">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
             <div className="flex flex-1 flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+              <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
                 <FunnelIcon className="h-3.5 w-3.5" />
                 Tallas
               </span>
@@ -641,8 +641,8 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                   selectedTallaFilter === "all"
-                    ? "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-950"
-                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                    ? "border-stone-900 bg-stone-900 text-white dark:border-white dark:bg-white dark:text-stone-950"
+                    : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900"
                 )}
               >
                 Todas
@@ -656,8 +656,8 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   className={cn(
                     "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                     selectedTallaFilter === option.value
-                      ? "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-950"
-                      : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                      ? "border-stone-900 bg-stone-900 text-white dark:border-white dark:bg-white dark:text-stone-950"
+                      : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900"
                   )}
                 >
                   {option.label}
@@ -666,7 +666,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
             </div>
 
             <div className="flex flex-wrap items-center gap-2 lg:max-w-[40%] lg:justify-end">
-              <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-neutral-400">
+              <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-500 dark:text-neutral-400">
                 Colores
               </span>
               <button
@@ -676,8 +676,8 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                 className={cn(
                   "inline-flex h-7 min-w-7 items-center justify-center rounded-full border px-2 text-[11px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                   selectedColorFilter === "all"
-                    ? "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-950"
-                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                    ? "border-stone-900 bg-stone-900 text-white dark:border-white dark:bg-white dark:text-stone-950"
+                    : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900"
                 )}
               >
                 Todas
@@ -693,7 +693,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   className={cn(
                     "inline-flex h-7 w-7 items-center justify-center rounded-full border-2 transition-all disabled:cursor-not-allowed disabled:opacity-50",
                     selectedColorFilter === option.value
-                      ? "border-slate-900 ring-2 ring-slate-200 dark:border-white dark:ring-neutral-700"
+                      ? "border-stone-900 ring-2 ring-stone-200 dark:border-white dark:ring-neutral-700"
                       : "border-white/70 hover:scale-105 dark:border-neutral-700"
                   )}
                   style={
@@ -703,7 +703,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   }
                 >
                   {!option.colorHex ? (
-                    <span className="text-[10px] font-bold text-slate-600 dark:text-neutral-300">
+                    <span className="text-[10px] font-bold text-stone-600 dark:text-neutral-300">
                       {option.label.slice(0, 1)}
                     </span>
                   ) : null}
@@ -714,7 +714,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
         </div>
 
         {!selectedProduct ? (
-          <div className="px-6 py-16 text-center text-sm text-slate-500 dark:text-neutral-400">
+          <div className="px-6 py-16 text-center text-sm text-stone-500 dark:text-neutral-400">
             {effectiveTipoOferta === "SUCURSAL" && !effectiveSucursalId
               ? "Selecciona primero una sucursal, luego busca un producto."
               : "Selecciona un producto en el panel izquierdo para cargar su tabla de variantes."}
@@ -728,23 +728,23 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
             {variantsError}
           </div>
         ) : displayedItems.length === 0 ? (
-          <div className="px-6 py-16 text-center text-sm text-slate-500 dark:text-neutral-400">
+          <div className="px-6 py-16 text-center text-sm text-stone-500 dark:text-neutral-400">
             No hay variantes para mostrar con el filtro actual.
           </div>
         ) : variantsViewMode === "table" ? (
           <div className="overflow-x-auto">
             <table className="min-w-full border-separate border-spacing-0 text-sm">
               <thead>
-                <tr className="text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-neutral-500">
-                  <th className="w-14 border-b border-slate-200 px-4 py-3 dark:border-neutral-800" />
-                  <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Variante</th>
-                  <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Color talla</th>
-                  <th className="border-b border-slate-200 px-4 py-3 text-right dark:border-neutral-800">Precio</th>
+                <tr className="text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-400 dark:text-neutral-500">
+                  <th className="w-14 border-b border-stone-200 px-4 py-3 dark:border-neutral-800" />
+                  <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Variante</th>
+                  <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Color talla</th>
+                  <th className="border-b border-stone-200 px-4 py-3 text-right dark:border-neutral-800">Precio</th>
                   {shouldShowStockColumn ? (
-                    <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Stock</th>
+                    <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Stock</th>
                   ) : null}
-                  <th className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">Oferta</th>
-                  <th className="border-b border-slate-200 px-4 py-3 text-right dark:border-neutral-800">Desc.</th>
+                  <th className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">Oferta</th>
+                  <th className="border-b border-stone-200 px-4 py-3 text-right dark:border-neutral-800">Desc.</th>
                 </tr>
               </thead>
               <tbody>
@@ -781,18 +781,18 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                         }
                       }}
                       className={cn(
-                        "cursor-pointer transition-colors hover:bg-slate-50/80 focus-visible:outline-none focus-visible:ring-2 dark:hover:bg-neutral-900/60",
+                        "cursor-pointer transition-colors hover:bg-stone-50/80 focus-visible:outline-none focus-visible:ring-2 dark:hover:bg-neutral-900/60",
                         effectiveTipoOferta === "SUCURSAL"
-                          ? "focus-visible:ring-violet-200 dark:focus-visible:ring-violet-500/20"
+                          ? "focus-visible:ring-brand-line dark:focus-visible:ring-brand-accent/20"
                           : "focus-visible:ring-amber-200 dark:focus-visible:ring-amber-500/20",
                         item.selected
                           ? effectiveTipoOferta === "SUCURSAL"
-                            ? "bg-violet-50/60 dark:bg-violet-500/5"
+                            ? "bg-brand-surface/60 dark:bg-brand/5"
                             : "bg-amber-50/60 dark:bg-amber-500/5"
                           : "bg-transparent"
                       )}
                     >
-                      <td className="border-b border-slate-200 px-4 py-3 align-top dark:border-neutral-800">
+                      <td className="border-b border-stone-200 px-4 py-3 align-top dark:border-neutral-800">
                         <Checkbox
                           checked={item.selected}
                           onCheckedChange={() =>
@@ -804,7 +804,7 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                           className="mt-1 rounded-md"
                         />
                       </td>
-                      <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                      <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                         <div className="flex items-center gap-3">
                           <OfertaVariantTablePreview
                             imageUrl={item.imageUrl}
@@ -814,37 +814,37 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                             colorDotStyle={colorDotStyle}
                           />
                           <div className="min-w-0">
-                            <p className="truncate font-medium text-slate-900 dark:text-white">
+                            <p className="truncate font-medium text-stone-900 dark:text-white">
                               {selectedProduct.nombre}
                             </p>
                             {item.variant.sku ? (
-                              <p className="mt-0.5 text-[11px] lowercase tracking-[0.02em] text-slate-400 dark:text-neutral-500">
+                              <p className="mt-0.5 text-[11px] lowercase tracking-[0.02em] text-stone-400 dark:text-neutral-500">
                                 sku: {item.variant.sku}
                               </p>
                             ) : (
-                              <p className="mt-0.5 text-[11px] text-slate-400 dark:text-neutral-500">
+                              <p className="mt-0.5 text-[11px] text-stone-400 dark:text-neutral-500">
                                 Sin SKU
                               </p>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                      <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                         <div className="flex flex-wrap gap-2">
-                          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-700 dark:border-neutral-800 dark:text-neutral-200">
+                          <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 px-2.5 py-1 text-xs text-stone-700 dark:border-neutral-800 dark:text-neutral-200">
                             <span className="h-2.5 w-2.5 rounded-full" style={colorDotStyle} />
                             {item.variant.colorNombre}
                           </span>
-                          <span className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-700 dark:border-neutral-800 dark:text-neutral-200">
+                          <span className="rounded-full border border-stone-200 px-2.5 py-1 text-xs text-stone-700 dark:border-neutral-800 dark:text-neutral-200">
                             {item.variant.tallaNombre}
                           </span>
                         </div>
                       </td>
-                      <td className="border-b border-slate-200 px-4 py-3 text-right font-semibold text-slate-900 dark:border-neutral-800 dark:text-white">
+                      <td className="border-b border-stone-200 px-4 py-3 text-right font-semibold text-stone-900 dark:border-neutral-800 dark:text-white">
                         {formatMonedaPen(item.variant.precio)}
                       </td>
                       {shouldShowStockColumn ? (
-                        <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                        <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                           {stockBadge ? (
                             <div className="flex min-w-[96px]">
                               <span
@@ -859,10 +859,10 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                           ) : null}
                         </td>
                       ) : null}
-                      <td className="border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
+                      <td className="border-b border-stone-200 px-4 py-3 dark:border-neutral-800">
                         <div className="space-y-1.5">
                           <div className="relative">
-                            <TagIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-neutral-500" />
+                            <TagIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-neutral-500" />
                             <Input
                               type="number"
                               min="0"
@@ -893,13 +893,13 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                           )}
                         </div>
                       </td>
-                      <td className="border-b border-slate-200 px-4 py-3 text-right dark:border-neutral-800">
+                      <td className="border-b border-stone-200 px-4 py-3 text-right dark:border-neutral-800">
                         {item.discountPercent !== null ? (
                           <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
                             -{item.discountPercent}%
                           </span>
                         ) : (
-                          <span className="text-slate-400 dark:text-neutral-600">-</span>
+                          <span className="text-stone-400 dark:text-neutral-600">-</span>
                         )}
                       </td>
                     </tr>
@@ -943,15 +943,15 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                     }
                   }}
                   className={cn(
-                    "flex h-full flex-col rounded-2xl border bg-white p-4 text-left shadow-sm transition-colors outline-none hover:bg-slate-50/80 focus-visible:ring-2 dark:bg-neutral-950 dark:hover:bg-neutral-900/60",
+                    "flex h-full flex-col rounded-2xl border bg-white p-4 text-left shadow-sm transition-colors outline-none hover:bg-stone-50/80 focus-visible:ring-2 dark:bg-neutral-950 dark:hover:bg-neutral-900/60",
                     effectiveTipoOferta === "SUCURSAL"
-                      ? "focus-visible:ring-violet-200 dark:focus-visible:ring-violet-500/20"
+                      ? "focus-visible:ring-brand-line dark:focus-visible:ring-brand-accent/20"
                       : "focus-visible:ring-amber-200 dark:focus-visible:ring-amber-500/20",
                     item.selected
                       ? effectiveTipoOferta === "SUCURSAL"
-                        ? "border-violet-300 bg-violet-50/60 dark:border-violet-500/40 dark:bg-violet-500/5"
+                        ? "border-brand-line bg-brand-surface/60 dark:border-brand-accent/40 dark:bg-brand/5"
                         : "border-amber-300 bg-amber-50/60 dark:border-amber-500/40 dark:bg-amber-500/5"
-                      : "border-slate-200 dark:border-neutral-800"
+                      : "border-stone-200 dark:border-neutral-800"
                   )}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -964,10 +964,10 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                         colorDotStyle={colorDotStyle}
                       />
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-slate-900 dark:text-white">
+                        <p className="truncate font-semibold text-stone-900 dark:text-white">
                           {selectedProduct.nombre}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-slate-400 dark:text-neutral-500">
+                        <p className="mt-0.5 text-[11px] text-stone-400 dark:text-neutral-500">
                           {item.variant.sku || `Variante #${item.variant.idProductoVariante}`}
                         </p>
                       </div>
@@ -985,11 +985,11 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                   </div>
 
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-700 dark:border-neutral-800 dark:text-neutral-200">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 px-2.5 py-1 text-xs text-stone-700 dark:border-neutral-800 dark:text-neutral-200">
                       <span className="h-2.5 w-2.5 rounded-full" style={colorDotStyle} />
                       {item.variant.colorNombre}
                     </span>
-                    <span className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-700 dark:border-neutral-800 dark:text-neutral-200">
+                    <span className="rounded-full border border-stone-200 px-2.5 py-1 text-xs text-stone-700 dark:border-neutral-800 dark:text-neutral-200">
                       {item.variant.tallaNombre}
                     </span>
                     {shouldShowStockColumn && stockBadge ? (
@@ -1006,15 +1006,15 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
 
                   <div className="mt-4 grid grid-cols-2 gap-3">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-neutral-500">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-400 dark:text-neutral-500">
                         Precio base
                       </p>
-                      <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
+                      <p className="mt-1 text-lg font-bold text-stone-900 dark:text-white">
                         {formatMonedaPen(item.variant.precio)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-neutral-500">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-400 dark:text-neutral-500">
                         Descuento
                       </p>
                       <div className="mt-1">
@@ -1023,18 +1023,18 @@ export function OfertaBuilderSection({ onOfferSaved }: OfertaBuilderSectionProps
                             -{item.discountPercent}%
                           </span>
                         ) : (
-                          <span className="text-sm text-slate-400 dark:text-neutral-500">-</span>
+                          <span className="text-sm text-stone-400 dark:text-neutral-500">-</span>
                         )}
                       </div>
                     </div>
                   </div>
 
                   <div className="mt-4">
-                    <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-neutral-500">
+                    <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-400 dark:text-neutral-500">
                       Precio oferta
                     </label>
                     <div className="relative">
-                      <TagIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-neutral-500" />
+                      <TagIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-neutral-500" />
                       <Input
                         type="number"
                         min="0"

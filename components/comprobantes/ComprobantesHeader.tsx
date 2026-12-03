@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { ArrowPathIcon, EyeIcon, PlusIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, EyeIcon, PlusIcon } from "@/components/icons/heroicons"
 
 interface ComprobantesHeaderProps {
   canManage: boolean
@@ -27,7 +27,7 @@ function ComprobantesHeaderComponent({
     return (
       <div className="flex items-center gap-2">
         {refreshBtn}
-        <div className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700 dark:border-blue-900/40 dark:bg-blue-950/30 dark:text-blue-300">
+        <div className="inline-flex items-center gap-2 rounded-lg border border-brand-line bg-brand-surface px-3 py-2 text-sm font-medium text-brand-ink dark:border-brand-accent/40 dark:bg-brand-surface/30 dark:text-brand-ink">
           <EyeIcon className="h-4 w-4" />
           Modo consulta
         </div>
@@ -40,7 +40,7 @@ function ComprobantesHeaderComponent({
       {refreshBtn}
       <button
         onClick={onOpenCreate}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-700 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand sm:w-auto"
       >
         <PlusIcon className="h-4 w-4" />
         Nueva Configuracion

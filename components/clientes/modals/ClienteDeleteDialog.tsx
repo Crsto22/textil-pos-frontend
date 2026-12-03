@@ -52,7 +52,7 @@ export function ClienteDeleteDialog({
                 side="bottom"
                 className="flex h-auto max-h-[60dvh] flex-col gap-0 p-0"
             >
-                <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+                <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
                     <SheetTitle className="text-sm">Eliminar Cliente</SheetTitle>
                     <SheetDescription className="text-xs sm:text-sm">
                         Estas seguro de eliminar a{" "}

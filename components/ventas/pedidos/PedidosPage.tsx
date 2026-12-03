@@ -22,7 +22,7 @@ import {
   TruckIcon,
   UserIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { getMetodoPagoLabel, getMetodoPagoLogo } from "@/components/pagos/pagos.utils"
@@ -89,7 +89,7 @@ function estadoClass(value: string) {
   if (key === "ACEPTADO") return "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
   if (key === "PAGO_EN_REVISION") return "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-300"
   if (key === "CANCELADO" || key === "CANCELADO_POR_TIEMPO") return "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950 dark:text-rose-300"
-  return "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300"
+  return "border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent dark:bg-brand-surface dark:text-brand-ink"
 }
 
 function estadoDotClass(value: string) {
@@ -97,7 +97,7 @@ function estadoDotClass(value: string) {
   if (key === "ACEPTADO") return "bg-emerald-500"
   if (key === "PAGO_EN_REVISION") return "bg-amber-500"
   if (key === "CANCELADO" || key === "CANCELADO_POR_TIEMPO") return "bg-rose-500"
-  return "bg-blue-500"
+  return "bg-brand"
 }
 
 function countdown(expiraAt: string | null | undefined, now: number) {
@@ -145,9 +145,9 @@ function DetailRow({
 }) {
   if (value === null || value === undefined || value === "") return null
   return (
-    <div className="flex min-w-0 items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-slate-800/70">
+    <div className="flex min-w-0 items-center gap-2 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-800/70">
       {Icon ? (
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
+        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-brand-surface text-brand-ink dark:bg-brand-surface dark:text-brand-ink">
           <Icon className="h-3.5 w-3.5" />
         </span>
       ) : null}
@@ -175,15 +175,15 @@ function SectionTitle({
         <span className={`flex h-8 w-8 items-center justify-center rounded-xl ${tone}`}>
           <Icon className="h-4 w-4" />
         </span>
-        <p className="font-semibold text-slate-950 dark:text-slate-100">{title}</p>
+        <p className="font-semibold text-stone-950 dark:text-stone-100">{title}</p>
       </div>
-      {badge ? <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase text-blue-600 dark:bg-blue-950 dark:text-blue-300">{badge}</span> : null}
+      {badge ? <span className="rounded-full bg-brand-surface px-2.5 py-1 text-[10px] font-bold uppercase text-brand-ink dark:bg-brand-surface dark:text-brand-ink">{badge}</span> : null}
     </div>
   )
 }
 
 function avatarClass(index: number) {
-  return ["bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300", "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300", "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300", "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300", "bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300"][index % 5]
+  return ["bg-brand-surface text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink", "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300", "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300", "bg-brand-surface text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink", "bg-brand-surface text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink"][index % 5]
 }
 
 function message(data: unknown, fallback: string) {
@@ -230,7 +230,7 @@ function ProductCircles({ detalles }: { detalles: EcommercePedidoAdmin["detalles
         return (
           <div
             key={`${detalle.idProductoVariante ?? "producto"}-${index}`}
-            className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-slate-100 text-[10px] font-bold text-slate-500 shadow-sm dark:border-slate-900 dark:bg-slate-800 dark:text-slate-300"
+            className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-stone-100 text-[10px] font-bold text-stone-500 shadow-sm dark:border-stone-900 dark:bg-stone-800 dark:text-stone-300"
             title={detalle.nombreProducto ?? "Producto"}
           >
             {src ? (
@@ -242,7 +242,7 @@ function ProductCircles({ detalles }: { detalles: EcommercePedidoAdmin["detalles
         )
       })}
       {extra > 0 ? (
-        <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-slate-200 text-[10px] font-bold text-slate-600 shadow-sm dark:border-slate-900 dark:bg-slate-700 dark:text-slate-200">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-stone-200 text-[10px] font-bold text-stone-600 shadow-sm dark:border-stone-900 dark:bg-stone-700 dark:text-stone-200">
           +{extra}
         </div>
       ) : null}
@@ -626,7 +626,7 @@ export function PedidosPage() {
       label: "Ganancias completadas",
       value: money(estadisticas.gananciasCompletadas ?? 0),
       icon: DocumentTextIcon,
-      className: "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-300",
+      className: "border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent dark:bg-brand-surface dark:text-brand-ink",
     },
   ]
 
@@ -636,18 +636,18 @@ export function PedidosPage() {
         {statsCards.map((card) => {
           const Icon = card.icon
           return (
-            <article key={card.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <article key={card.label} className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-700 dark:bg-stone-900">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   {loading ? (
                     <>
-                      <div className="h-3 w-32 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-                      <div className="mt-3 h-8 w-24 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+                      <div className="h-3 w-32 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+                      <div className="mt-3 h-8 w-24 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
                     </>
                   ) : (
                     <>
-                      <p className="text-xs font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">{card.label}</p>
-                      <p className="mt-2 text-2xl font-bold text-slate-950 dark:text-slate-100">{card.value}</p>
+                      <p className="text-xs font-medium uppercase tracking-[0.08em] text-stone-500 dark:text-stone-400">{card.label}</p>
+                      <p className="mt-2 text-2xl font-bold text-stone-950 dark:text-stone-100">{card.value}</p>
                     </>
                   )}
                 </div>
@@ -660,15 +660,15 @@ export function PedidosPage() {
         })}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+      <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-700 dark:bg-stone-900">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex overflow-x-auto rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+          <div className="flex overflow-x-auto rounded-xl bg-stone-100 p-1 dark:bg-stone-800">
             {PERIODOS.map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => setPeriodo(option)}
-                className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-medium transition-colors ${option === periodo ? "bg-white text-slate-950 shadow-sm dark:bg-slate-700 dark:text-slate-100" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"}`}
+                className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-medium transition-colors ${option === periodo ? "bg-white text-stone-950 shadow-sm dark:bg-stone-700 dark:text-stone-100" : "text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200"}`}
               >
                 {periodoLabel(option)}
               </button>
@@ -688,7 +688,7 @@ export function PedidosPage() {
               type="button"
               onClick={() => void exportEnviosPdf()}
               disabled={enviosPdfLoading}
-              className="inline-flex h-10 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-900/50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+              className="inline-flex h-10 items-center justify-center rounded-xl bg-stone-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:bg-stone-900/50 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
             >
               {enviosPdfLoading ? "Descargando..." : "Envios PDF"}
             </button>
@@ -697,36 +697,36 @@ export function PedidosPage() {
         {periodo === "FECHA" && (
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <div className="flex-1">
-              <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">Desde</label>
+              <label className="mb-1 block text-xs font-medium text-stone-500 dark:text-stone-400">Desde</label>
               <input
                 type="date"
                 value={fechaDesde}
                 onChange={(e) => setFechaDesde(e.target.value)}
-                className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+                className="h-10 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200"
               />
             </div>
             <div className="flex-1">
-              <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">Hasta</label>
+              <label className="mb-1 block text-xs font-medium text-stone-500 dark:text-stone-400">Hasta</label>
               <input
                 type="date"
                 value={fechaHasta}
                 onChange={(e) => setFechaHasta(e.target.value)}
-                className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+                className="h-10 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200"
               />
             </div>
           </div>
         )}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 dark:border-slate-800 md:flex-row md:items-center md:justify-between">
-          <div className="flex overflow-x-auto rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+      <section className="rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-700 dark:bg-stone-900">
+        <div className="flex flex-col gap-3 border-b border-stone-200 p-4 dark:border-stone-800 md:flex-row md:items-center md:justify-between">
+          <div className="flex overflow-x-auto rounded-xl bg-stone-100 p-1 dark:bg-stone-800">
             {ESTADOS.map((option) => (
               <button
                 key={option}
                 type="button"
                 onClick={() => setEstado(option)}
-                className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-medium transition-colors ${option === estado ? "bg-white text-slate-950 shadow-sm dark:bg-slate-700 dark:text-slate-100" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"}`}
+                className={`whitespace-nowrap rounded-lg px-4 py-2 text-xs font-medium transition-colors ${option === estado ? "bg-white text-stone-950 shadow-sm dark:bg-stone-700 dark:text-stone-100" : "text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200"}`}
               >
                 {estadoLabel(option)}
               </button>
@@ -734,7 +734,7 @@ export function PedidosPage() {
           </div>
           <div className="flex gap-2 md:w-[420px]">
             <div className="relative flex-1">
-              <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+              <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-stone-500" />
               <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar pedido o cliente..." className="h-10 rounded-xl pl-10" />
             </div>
             <Button variant="outline" className="h-10 rounded-xl" onClick={() => void fetchPedidos()}>
@@ -746,7 +746,7 @@ export function PedidosPage() {
         <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[1260px] text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-400">
+              <tr className="border-b border-stone-200 bg-stone-50/70 text-[11px] font-bold uppercase tracking-[0.08em] text-stone-500 dark:border-stone-700 dark:bg-stone-800/50 dark:text-stone-400">
                 <th className="px-5 py-3 text-left">Pedido / Fecha</th>
                 <th className="px-5 py-3 text-left">Cliente</th>
                 <th className="px-5 py-3 text-left">Productos</th>
@@ -769,18 +769,18 @@ export function PedidosPage() {
                   const tiempo = pedido.estado === "ESPERANDO_COMPROBANTE" ? countdown(pedido.reservaExpiraAt, now) : "-"
                   const factura = wantsInvoice(pedido)
                   return (
-                    <tr key={pedido.idEcommercePedido} className="border-b border-slate-100 transition-colors last:border-0 hover:bg-slate-50/70 dark:border-slate-800 dark:hover:bg-slate-800/50">
+                    <tr key={pedido.idEcommercePedido} className="border-b border-stone-100 transition-colors last:border-0 hover:bg-stone-50/70 dark:border-stone-800 dark:hover:bg-stone-800/50">
                       <td className="px-5 py-4">
-                        <p className="font-bold text-slate-950 dark:text-slate-100">#{pedido.codigo.replace(/^#?/, "")}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">{dateOnly(pedido.fecha)}, {timeOnly(pedido.fecha)} • {pedido.detalles?.length ?? 0} item(s)</p>
+                        <p className="font-bold text-stone-950 dark:text-stone-100">#{pedido.codigo.replace(/^#?/, "")}</p>
+                        <p className="text-xs text-stone-500 dark:text-stone-400">{dateOnly(pedido.fecha)}, {timeOnly(pedido.fecha)} • {pedido.detalles?.length ?? 0} item(s)</p>
                         {tiempo !== "-" ? <p className="mt-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">Reserva {tiempo}</p> : null}
                       </td>
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           <div className={`flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold ${avatarClass(index)}`}>{initials(pedido)}</div>
                           <div>
-                            <p className="font-semibold text-slate-950 dark:text-slate-100">{pedido.cliente.nombres} {pedido.cliente.apellidos}</p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">{pedido.cliente.telefono || pedido.cliente.dni}</p>
+                            <p className="font-semibold text-stone-950 dark:text-stone-100">{pedido.cliente.nombres} {pedido.cliente.apellidos}</p>
+                            <p className="text-xs text-stone-500 dark:text-stone-400">{pedido.cliente.telefono || pedido.cliente.dni}</p>
                           </div>
                         </div>
                       </td>
@@ -788,8 +788,8 @@ export function PedidosPage() {
                         <ProductCircles detalles={pedido.detalles ?? []} />
                       </td>
                       <td className="px-5 py-4">
-                        <p className="font-bold text-slate-950 dark:text-slate-100">{money(pedido.total)}</p>
-                        <p className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+                        <p className="font-bold text-stone-950 dark:text-stone-100">{money(pedido.total)}</p>
+                        <p className="inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400">
                           {metodoLogo ? <Image src={metodoLogo.src} alt={metodoLogo.alt} width={13} height={13} className="h-3 w-3 object-contain" /> : null}
                           {getMetodoPagoLabel(pedido.metodoPago ?? "")}
                         </p>
@@ -803,25 +803,25 @@ export function PedidosPage() {
                       <td className="px-5 py-4">
                         {factura ? (
                           <div>
-                            <p className="text-xs font-bold text-blue-600 dark:text-blue-300">Necesita factura</p>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">RUC {pedido.cliente.ruc}</p>
+                            <p className="text-xs font-bold text-brand-ink dark:text-brand-ink">Necesita factura</p>
+                            <p className="text-xs text-stone-500 dark:text-stone-400">RUC {pedido.cliente.ruc}</p>
                           </div>
-                        ) : <span className="text-xs text-slate-400">No</span>}
+                        ) : <span className="text-xs text-stone-400">No</span>}
                       </td>
                       <td className="px-5 py-4 text-center">
                         {comprobanteSrc ? (
-                          <button type="button" onClick={() => setSelected(pedido)} className="inline-flex overflow-hidden rounded-lg border border-slate-200 hover:ring-2 hover:ring-blue-400 dark:border-slate-600 dark:hover:ring-blue-500 transition-all">
+                          <button type="button" onClick={() => setSelected(pedido)} className="inline-flex overflow-hidden rounded-lg border border-stone-200 hover:ring-2 hover:ring-brand-accent dark:border-stone-600 dark:hover:ring-brand-accent transition-all">
                             <img src={comprobanteSrc} alt={`Comprobante ${pedido.codigo}`} className="h-14 w-20 object-cover" />
                           </button>
                         ) : (
-                          <button type="button" onClick={() => setSelected(pedido)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-blue-400 hover:bg-blue-50 hover:text-blue-600 dark:text-blue-300 dark:hover:bg-blue-900/30 dark:hover:text-blue-200">
+                          <button type="button" onClick={() => setSelected(pedido)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-brand-ink hover:bg-brand-surface hover:text-brand-ink dark:text-brand-ink dark:hover:bg-brand-surface/30 dark:hover:text-brand-ink">
                             <DocumentTextIcon className="h-5 w-5" />
                           </button>
                         )}
                       </td>
                       <td className="px-5 py-4 text-right">
                         <Button variant="ghost" size="icon-sm" title="Ver detalle" onClick={() => setSelected(pedido)}>
-                          <EyeIcon className="h-5 w-5 text-slate-400 dark:text-slate-500" />
+                          <EyeIcon className="h-5 w-5 text-stone-400 dark:text-stone-500" />
                         </Button>
                       </td>
                     </tr>
@@ -834,7 +834,7 @@ export function PedidosPage() {
 
         <div className="space-y-3 p-4 lg:hidden">
           {loading ? <LoaderSpinner text="Cargando pedidos..." /> : pedidos.map((pedido, index) => (
-            <article key={pedido.idEcommercePedido} className="rounded-2xl border bg-slate-50 p-4 transition-colors dark:border-slate-700 dark:bg-slate-800/50">
+            <article key={pedido.idEcommercePedido} className="rounded-2xl border bg-stone-50 p-4 transition-colors dark:border-stone-700 dark:bg-stone-800/50">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold ${avatarClass(index)}`}>{initials(pedido)}</div>
@@ -849,7 +849,7 @@ export function PedidosPage() {
                 </span>
               </div>
               {wantsInvoice(pedido) ? (
-                <p className="mt-2 text-xs font-semibold text-blue-600 dark:text-blue-300">Necesita factura - RUC {pedido.cliente.ruc}</p>
+                <p className="mt-2 text-xs font-semibold text-brand-ink dark:text-brand-ink">Necesita factura - RUC {pedido.cliente.ruc}</p>
               ) : null}
               <div className="mt-3 flex items-center justify-between text-sm">
                 <span>{getMetodoPagoLabel(pedido.metodoPago ?? "")}</span>
@@ -877,10 +877,10 @@ export function PedidosPage() {
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
         <DialogContent className="max-h-[92vh] overflow-y-auto p-0 sm:max-w-6xl">
           {selected ? (
-            <div className="bg-slate-50 dark:bg-slate-950">
-              <DialogHeader className="border-b border-slate-200 bg-white px-5 py-4 text-left dark:border-slate-800 dark:bg-slate-900">
+            <div className="bg-stone-50 dark:bg-stone-950">
+              <DialogHeader className="border-b border-stone-200 bg-white px-5 py-4 text-left dark:border-stone-800 dark:bg-stone-900">
                 <div className="flex flex-wrap items-center gap-3">
-                  <DialogTitle className="text-xl">Pedido <span className="text-blue-600 dark:text-blue-300">{selected.codigo}</span></DialogTitle>
+                  <DialogTitle className="text-xl">Pedido <span className="text-brand-ink dark:text-brand-ink">{selected.codigo}</span></DialogTitle>
                   <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold ${estadoClass(selected.estado)}`}>
                     <span className={`h-1.5 w-1.5 rounded-full ${estadoDotClass(selected.estado)}`} />
                     {estadoDisplay(selected.estado)}
@@ -893,16 +893,16 @@ export function PedidosPage() {
               <div className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,0.85fr)]">
                 <div className="space-y-4">
                   <div className="grid gap-4 md:grid-cols-2">
-                    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                      <SectionTitle icon={UserIcon} tone="bg-violet-50 text-violet-600 dark:bg-violet-950 dark:text-violet-300" title="Cliente" />
-                      <p className="mt-3 font-semibold text-slate-950 dark:text-slate-100">{selected.cliente.nombres} {selected.cliente.apellidos}</p>
+                    <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+                      <SectionTitle icon={UserIcon} tone="bg-brand-surface text-brand-ink dark:bg-brand-surface dark:text-brand-ink" title="Cliente" />
+                      <p className="mt-3 font-semibold text-stone-950 dark:text-stone-100">{selected.cliente.nombres} {selected.cliente.apellidos}</p>
                       <div className="mt-3 grid gap-2">
                         <DetailRow icon={IdentificationIcon} label="DNI" value={selected.cliente.dni} />
                         <DetailRow icon={PhoneIcon} label="Telefono" value={selected.cliente.telefono} />
                         <DetailRow icon={EnvelopeIcon} label="Correo" value={selected.cliente.correo} />
                       </div>
                       {wantsInvoice(selected) ? (
-                        <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm text-blue-700 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-200">
+                        <div className="mt-3 rounded-xl border border-brand-line bg-brand-surface p-3 text-sm text-brand-ink dark:border-brand-accent dark:bg-brand-surface dark:text-brand-ink">
                           <div className="flex items-center gap-2 font-semibold">
                             <DocumentTextIcon className="h-4 w-4" />
                             Solicita factura
@@ -913,8 +913,8 @@ export function PedidosPage() {
                     </section>
 
                     {(hasText(selected.envio.tipo) || hasText(selected.envio.direccion) || hasText(selected.envio.referencia) || hasText(selected.envio.departamento) || hasText(selected.envio.provincia) || hasText(selected.envio.distrito) || hasText(selected.envio.tarifa)) ? (
-                      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <SectionTitle icon={TruckIcon} tone="bg-sky-50 text-sky-600 dark:bg-sky-950 dark:text-sky-300" title="Entrega" badge={deliveryTypeLabel(selected.envio.tipo)} />
+                      <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+                        <SectionTitle icon={TruckIcon} tone="bg-brand-surface text-brand-ink dark:bg-brand-surface dark:text-brand-ink" title="Entrega" badge={deliveryTypeLabel(selected.envio.tipo)} />
                         <div className="mt-3 grid gap-2">
                           <DetailRow icon={BuildingStorefrontIcon} label="Tipo" value={deliveryTypeLabel(selected.envio.tipo)} />
                           {isPickup(selected.envio.tipo) ? (
@@ -931,8 +931,8 @@ export function PedidosPage() {
                     ) : null}
                   </div>
 
-                  <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <div className="flex items-center justify-between border-b border-slate-200 p-4 dark:border-slate-800">
+                  <section className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+                    <div className="flex items-center justify-between border-b border-stone-200 p-4 dark:border-stone-800">
                       <SectionTitle icon={ShoppingBagIcon} tone="bg-rose-50 text-rose-600 dark:bg-rose-950 dark:text-rose-300" title={`Articulos (${selected.detalles.length})`} />
                       <b>{money(selected.total)}</b>
                     </div>
@@ -940,13 +940,13 @@ export function PedidosPage() {
                       {selected.detalles.map((detalle, index) => {
                         const imagen = detalle.imagenUrl ? resolveBackendUrl(detalle.imagenUrl) : null
                         return (
-                        <div key={`${detalle.idProductoVariante}-${index}`} className="flex items-center justify-between gap-3 border-b border-slate-100 p-4 last:border-0 dark:border-slate-800">
+                        <div key={`${detalle.idProductoVariante}-${index}`} className="flex items-center justify-between gap-3 border-b border-stone-100 p-4 last:border-0 dark:border-stone-800">
                           <div className="flex min-w-0 items-center gap-3">
-                            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-xs font-bold text-slate-400 dark:bg-slate-800">
+                            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-stone-100 text-xs font-bold text-stone-400 dark:bg-stone-800">
                               {imagen ? <img src={imagen} alt={detalle.nombreProducto || "Producto"} className="h-full w-full object-cover" /> : "IMG"}
                             </div>
                             <div className="min-w-0">
-                              <p className="truncate font-semibold text-slate-950 dark:text-slate-100">{detalle.nombreProducto || "Producto"}</p>
+                              <p className="truncate font-semibold text-stone-950 dark:text-stone-100">{detalle.nombreProducto || "Producto"}</p>
                               <p className="text-xs text-muted-foreground">{detalle.colorNombre || "-"} / Talla {detalle.tallaNombre || "-"} / Cant. {detalle.cantidad}</p>
                               <p className="text-xs text-muted-foreground">{money(detalle.precioUnitario)} c/u</p>
                             </div>
@@ -956,18 +956,18 @@ export function PedidosPage() {
                       )})}
                     </div>
                     {hasPromotionDiscount(selected) ? (
-                      <div className="space-y-3 border-t border-slate-200 bg-emerald-50/60 p-4 dark:border-slate-800 dark:bg-emerald-950/20">
+                      <div className="space-y-3 border-t border-stone-200 bg-emerald-50/60 p-4 dark:border-stone-800 dark:bg-emerald-950/20">
                         <SectionTitle
                           icon={TagIcon}
                           tone="bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-200"
                           title="Promocion aplicada"
                           badge="Combo"
                         />
-                        <div className="grid gap-2 rounded-xl bg-white p-3 text-sm dark:bg-slate-900">
+                        <div className="grid gap-2 rounded-xl bg-white p-3 text-sm dark:bg-stone-900">
                           {hasText(selected.promocionResumen) ? (
-                            <p className="font-medium text-slate-950 dark:text-slate-100">{selected.promocionResumen}</p>
+                            <p className="font-medium text-stone-950 dark:text-stone-100">{selected.promocionResumen}</p>
                           ) : null}
-                          <div className="space-y-1 text-slate-600 dark:text-slate-300">
+                          <div className="space-y-1 text-stone-600 dark:text-stone-300">
                             <div className="flex items-center justify-between gap-3">
                               <span>Subtotal sin promocion</span>
                               <span className="font-semibold">{money(selected.subtotal)}</span>
@@ -976,7 +976,7 @@ export function PedidosPage() {
                               <span>Descuento por combo</span>
                               <span className="font-bold">-{money(selected.descuentoPromocion)}</span>
                             </div>
-                            <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-2 text-slate-950 dark:border-slate-800 dark:text-slate-100">
+                            <div className="flex items-center justify-between gap-3 border-t border-stone-200 pt-2 text-stone-950 dark:border-stone-800 dark:text-stone-100">
                               <span className="font-semibold">Total final</span>
                               <span className="font-black">{money(selected.total)}</span>
                             </div>
@@ -987,12 +987,12 @@ export function PedidosPage() {
                   </section>
                 </div>
 
-                <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div className="rounded-3xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-800 dark:bg-stone-900">
                   <div className="mb-4">
                     <SectionTitle icon={CreditCardIcon} tone="bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-300" title="Validacion de pago" />
                     <div className="mt-3 flex items-center justify-between gap-3">
-                      <p className="font-semibold text-slate-950 dark:text-slate-100">{getMetodoPagoLabel(selected.metodoPago ?? "") || "Comprobante"}</p>
-                      <b className="shrink-0 text-slate-950 dark:text-slate-100">{money(selected.total)}</b>
+                      <p className="font-semibold text-stone-950 dark:text-stone-100">{getMetodoPagoLabel(selected.metodoPago ?? "") || "Comprobante"}</p>
+                      <b className="shrink-0 text-stone-950 dark:text-stone-100">{money(selected.total)}</b>
                     </div>
                   </div>
                   {selected.comprobanteUrl ? (() => {
@@ -1001,16 +1001,16 @@ export function PedidosPage() {
                       <button
                         type="button"
                         onClick={() => setPreviewImage({ src, filename: `comprobante-${selected.codigo}.jpg` })}
-                        className="group relative flex min-h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-950"
+                        className="group relative flex min-h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl border border-stone-200 bg-stone-100 dark:border-stone-700 dark:bg-stone-950"
                       >
                         <img src={src} alt={`Comprobante ${selected.codigo}`} className="h-full max-h-[520px] w-full object-contain" />
-                        <span className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm transition group-hover:scale-105 dark:bg-slate-900/90 dark:text-slate-100">
+                        <span className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-stone-700 shadow-sm transition group-hover:scale-105 dark:bg-stone-900/90 dark:text-stone-100">
                           <EyeIcon className="h-5 w-5" />
                         </span>
                       </button>
                     ) : null
                   })() : (
-                    <div className="flex min-h-[420px] items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-100 p-4 dark:border-slate-700 dark:bg-slate-950">
+                    <div className="flex min-h-[420px] items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-stone-100 p-4 dark:border-stone-700 dark:bg-stone-950">
                       <p className="text-sm text-muted-foreground">Sin comprobante</p>
                     </div>
                   )}
@@ -1032,7 +1032,7 @@ export function PedidosPage() {
       </Dialog>
 
       <Dialog open={Boolean(previewImage)} onOpenChange={(open) => !open && setPreviewImage(null)}>
-        <DialogContent className="border-0 bg-slate-950 p-4 text-white sm:max-w-5xl">
+        <DialogContent className="border-0 bg-stone-950 p-4 text-white sm:max-w-5xl">
           {previewImage ? (
             <div className="flex min-h-[80vh] flex-col items-center justify-center gap-4">
               <DialogHeader className="sr-only">
@@ -1064,7 +1064,7 @@ export function PedidosPage() {
             </div>
           ) : null}
           {acceptTarget ? (
-            <section className="rounded-lg border bg-slate-50 p-3 text-sm dark:border-slate-700 dark:bg-slate-800/50">
+            <section className="rounded-lg border bg-stone-50 p-3 text-sm dark:border-stone-700 dark:bg-stone-800/50">
               <div className="grid gap-2 sm:grid-cols-2">
                 <p><span className="text-muted-foreground">Cliente:</span> {acceptTarget.cliente.nombres} {acceptTarget.cliente.apellidos}</p>
                 <p><span className="text-muted-foreground">Telefono:</span> {acceptTarget.cliente.telefono || "-"}</p>
@@ -1074,8 +1074,8 @@ export function PedidosPage() {
                 {wantsInvoice(acceptTarget) ? <p><span className="text-muted-foreground">RUC:</span> {rucInput || acceptTarget.cliente.ruc}</p> : null}
               </div>
               {wantsInvoice(acceptTarget) ? (
-                <div className="mt-3 border-t pt-3 text-sm dark:border-slate-700">
-                  {loadingDocumento ? <p className="text-blue-600">Consultando RUC...</p> : null}
+                <div className="mt-3 border-t pt-3 text-sm dark:border-stone-700">
+                  {loadingDocumento ? <p className="text-brand-ink">Consultando RUC...</p> : null}
                   {rucData ? (
                     <div className="space-y-1">
                       <p><span className="text-muted-foreground">Razon social:</span> <b>{rucData.razonSocial}</b></p>
@@ -1097,15 +1097,15 @@ export function PedidosPage() {
                 </div>
               ) : null}
               {mostrarDniBoleta ? (
-                <div className="mt-3 border-t pt-3 text-sm dark:border-slate-700">
+                <div className="mt-3 border-t pt-3 text-sm dark:border-stone-700">
                   {requiereDniBoleta ? <p className="mb-2 text-amber-700 dark:text-amber-300">Esta boleta supera S/ 700 y requiere DNI valido.</p> : null}
                   {consumidorFinal ? (
-                    <div className="rounded-md border border-slate-200 bg-white p-2 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+                    <div className="rounded-md border border-stone-200 bg-white p-2 text-stone-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200">
                       <p><span className="text-muted-foreground">DNI enviado:</span> <b>{dniInput}</b></p>
                       <p className="text-xs text-muted-foreground">Se emitira sin DNI.</p>
                     </div>
                   ) : null}
-                  {loadingDocumento && !consumidorFinal ? <p className="text-blue-600">Consultando DNI...</p> : null}
+                  {loadingDocumento && !consumidorFinal ? <p className="text-brand-ink">Consultando DNI...</p> : null}
                   {dniData && !consumidorFinal ? (
                     <div className="space-y-1">
                       <p><span className="text-muted-foreground">DNI:</span> <b>{dniData.dni}</b></p>
@@ -1124,7 +1124,7 @@ export function PedidosPage() {
                     </Button>
                   ) : null}
                   {puedeConsumidorFinal ? (
-                    <label className="mt-3 flex items-center justify-between gap-3 rounded-md border border-slate-200 bg-white p-2 text-sm dark:border-slate-700 dark:bg-slate-900">
+                    <label className="mt-3 flex items-center justify-between gap-3 rounded-md border border-stone-200 bg-white p-2 text-sm dark:border-stone-700 dark:bg-stone-900">
                       <span>Emitir sin DNI</span>
                       <input
                         type="checkbox"
@@ -1136,12 +1136,12 @@ export function PedidosPage() {
                         }}
                         className="peer sr-only"
                       />
-                      <span className="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-blue-600 after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" />
+                      <span className="relative h-6 w-11 rounded-full bg-stone-300 transition peer-checked:bg-brand after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" />
                     </label>
                   ) : null}
                 </div>
               ) : emitirComprobanteGenerico ? (
-                <p className="mt-3 border-t pt-3 text-sm text-muted-foreground dark:border-slate-700">
+                <p className="mt-3 border-t pt-3 text-sm text-muted-foreground dark:border-stone-700">
                   Se emitira como consumidor final, sin DNI.
                 </p>
               ) : null}

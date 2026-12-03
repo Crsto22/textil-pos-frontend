@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo, useState, type Dispatch, type SetStateAction } from "react"
-import { Plus } from "lucide-react"
+import { Plus } from "@/components/icons/lucide"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import { AttributeSearchInput } from "@/components/producto-nuevo/AttributeSearchInput"

@@ -12,7 +12,7 @@ import {
     PhoneIcon,
     ShieldCheckIcon,
     UserIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { CuentaProfileDialog } from "@/components/configuracion/cuenta/CuentaProfileDialog"
 import {

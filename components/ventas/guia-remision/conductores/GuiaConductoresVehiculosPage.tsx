@@ -1,6 +1,6 @@
 "use client"
 
-import { BuildingOfficeIcon, TruckIcon, UserIcon } from "@heroicons/react/24/outline"
+import { BuildingOfficeIcon, TruckIcon, UserIcon } from "@/components/icons/heroicons"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {

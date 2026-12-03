@@ -3,7 +3,7 @@ import {
   PencilSquareIcon,
   SwatchIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { ColoresTableSkeleton } from "@/components/colores/ColoresTableSkeleton"
 import { toPickerColor } from "@/components/colores/colores.utils"
@@ -100,8 +100,8 @@ function ColoresTableComponent({
               <tr key={color.idColor} className="border-b transition-colors last:border-0 hover:bg-muted/30">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30">
-                      <SwatchIcon className="h-4 w-4 text-blue-600" />
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-surface dark:bg-brand-surface/30">
+                      <SwatchIcon className="h-4 w-4 text-brand-ink" />
                     </div>
                     <span className="font-medium">{color.nombre}</span>
                   </div>
@@ -110,7 +110,7 @@ function ColoresTableComponent({
                   <span className="inline-block h-7 w-7 rounded-full border-2 border-muted shadow-sm" style={{ backgroundColor: toPickerColor(color.codigo) }} />
                 </td>
                 <td className="px-4 py-3">
-                  <span className="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-1 font-mono text-xs font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
                     {color.codigo || "Sin codigo"}
                   </span>
                 </td>

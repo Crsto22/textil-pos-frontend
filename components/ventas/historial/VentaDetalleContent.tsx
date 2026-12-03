@@ -15,7 +15,7 @@ import {
   MapPinIcon,
   PencilSquareIcon,
   UserIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 import { useRouter } from "next/navigation"
 import { useState, type ComponentType } from "react"
@@ -136,7 +136,7 @@ function getFilmPresentation(status: string | null, paid: boolean) {
   }
   return {
     label: "Sin film protector",
-    className: "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300",
+    className: "border-stone-200 bg-stone-50 text-stone-600 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-300",
   }
 }
 
@@ -273,7 +273,7 @@ export function VentaDetalleContent({
             <button
               type="button"
               onClick={onRetry}
-              className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl border border-stone-300 px-4 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
             >
               <ArrowPathIcon className="h-4 w-4" />
               Reintentar
@@ -307,7 +307,7 @@ export function VentaDetalleContent({
                         {formatComprobante(detalle)}
                       </span>
                     </h3>
-                    <p className="mt-2 text-sm font-semibold text-blue-600 dark:text-blue-400 sm:text-base">
+                    <p className="mt-2 text-sm font-semibold text-brand-ink dark:text-brand-ink sm:text-base">
                       Pedido #{detalle.idVenta}
                     </p>
                     {detalle.conversionOrigen && (
@@ -381,7 +381,7 @@ export function VentaDetalleContent({
                       type="button"
                       onClick={() => { void handleDocumentAction("cdr-xml") }}
                       disabled={downloadingKind !== null}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5"
                     >
                       {isDownloadingCdrXml ? <ArrowPathIcon className="h-4 w-4 shrink-0 animate-spin" /> : <DocumentTextIcon className="h-4 w-4 shrink-0" />}
                       <span>{isDownloadingCdrXml ? "Descargando..." : "Ver CDR"}</span>
@@ -392,7 +392,7 @@ export function VentaDetalleContent({
                       type="button"
                       onClick={() => { void handleDocumentAction("cdr-zip") }}
                       disabled={downloadingKind !== null}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5"
                     >
                       {isDownloadingCdrZip ? <ArrowPathIcon className="h-4 w-4 shrink-0 animate-spin" /> : <ArrowDownTrayIcon className="h-4 w-4 shrink-0" />}
                       <span>{isDownloadingCdrZip ? "Descargando..." : "Descargar CDR"}</span>
@@ -442,7 +442,7 @@ export function VentaDetalleContent({
                         type="button"
                         onClick={() => { void handleDocumentAction("baja-cdr") }}
                         disabled={downloadingKind !== null}
-                        className="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-500 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5"
+                        className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5"
                       >
                         {isDownloadingBajaCdr ? <ArrowPathIcon className="h-4 w-4 shrink-0 animate-spin" /> : <ArrowDownTrayIcon className="h-4 w-4 shrink-0" />}
                         <span>{isDownloadingBajaCdr ? "Descargando..." : "CDR de baja"}</span>
@@ -454,9 +454,9 @@ export function VentaDetalleContent({
             </header>
 
             {detalle.entrega && (
-              <section className="border-b border-border/60 bg-sky-50/40 px-4 py-5 dark:bg-sky-950/10 sm:px-6">
+              <section className="border-b border-border/60 bg-brand-surface/40 px-4 py-5 dark:bg-brand-surface/10 sm:px-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-white shadow-sm dark:bg-slate-950">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-white shadow-sm dark:bg-stone-950">
                     {isShalomDelivery ? (
                       <Image
                         src="/img/shalom-delivery.png"
@@ -673,7 +673,7 @@ export function VentaDetalleContent({
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[560px] text-sm">
                     <thead>
-                      <tr className="bg-slate-800 text-xs font-semibold uppercase tracking-wide text-white dark:bg-slate-700">
+                      <tr className="bg-stone-800 text-xs font-semibold uppercase tracking-wide text-white dark:bg-stone-700">
                         <th className="px-3 py-3 text-center">Cant</th>
                         <th className="px-3 py-3 text-left">Unidad</th>
                         <th className="px-3 py-3 text-left">Codigo</th>
@@ -710,7 +710,7 @@ export function VentaDetalleContent({
                                 </p>
                               ) : null}
                             </td>
-                            <td className="px-3 py-3 text-right font-medium text-blue-600 dark:text-blue-400">
+                            <td className="px-3 py-3 text-right font-medium text-brand-ink dark:text-brand-ink">
                               {formatMonto(item.precioUnitario, detalle.moneda)}
                             </td>
                             <td className="px-3 py-3 text-right font-semibold text-foreground">
@@ -863,7 +863,7 @@ export function VentaDetalleContent({
                     type="button"
                     onClick={handleOpenNotaCredito}
                     disabled={disableVentaActions || anulandoVenta}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-1.5 sm:text-sm"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-1.5 sm:text-sm"
                   >
                     <DocumentTextIcon className="h-4 w-4 shrink-0" />
                     GENERAR NOTA DE CREDITO

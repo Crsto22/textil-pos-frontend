@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { ArrowPathIcon, MagnifyingGlassIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, MagnifyingGlassIcon, PlusIcon, XMarkIcon } from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -155,7 +155,7 @@ export function EntitySmartSearch<T = Record<string, unknown>>({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-slate-900 dark:text-slate-100">
+        <label className="text-sm font-medium text-stone-900 dark:text-stone-100">
           {label}
         </label>
         {onAddNew && (
@@ -174,9 +174,9 @@ export function EntitySmartSearch<T = Record<string, unknown>>({
       </div>
 
       <div className="relative">
-        <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
         {loading && (
-          <ArrowPathIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-slate-400" />
+          <ArrowPathIcon className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-stone-400" />
         )}
         <Input
           type="text"
@@ -191,13 +191,13 @@ export function EntitySmartSearch<T = Record<string, unknown>>({
 
         {/* Dropdown */}
         {showDropdown && !loading && filteredResults.length === 0 && (debouncedSearch.trim() || eagerTrigger > 0) && (
-          <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-500 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+          <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-lg border border-stone-200 bg-white px-4 py-3 text-sm text-stone-500 shadow-lg dark:border-stone-700 dark:bg-stone-900">
             Sin resultados
           </div>
         )}
 
         {showDropdown && filteredResults.length > 0 && (
-          <div className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+          <div className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-stone-200 bg-white shadow-lg dark:border-stone-700 dark:bg-stone-900">
             <div className="max-h-60 overflow-y-auto">
               {filteredResults.map((result) => (
                 <button
@@ -207,12 +207,12 @@ export function EntitySmartSearch<T = Record<string, unknown>>({
                     e.preventDefault()
                     handleSelect(result)
                   }}
-                  className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-stone-50 dark:hover:bg-stone-800"
                 >
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{result.label}</p>
                     {result.subtitle && (
-                      <p className="truncate text-xs text-slate-500">{result.subtitle}</p>
+                      <p className="truncate text-xs text-stone-500">{result.subtitle}</p>
                     )}
                   </div>
                 </button>
@@ -228,19 +228,19 @@ export function EntitySmartSearch<T = Record<string, unknown>>({
           {selectedItems.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900"
+              className="flex items-center justify-between gap-3 rounded-lg border border-stone-200 bg-white px-3 py-2 dark:border-stone-700 dark:bg-stone-900"
             >
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium truncate">{item.label}</p>
                 {item.subtitle && (
-                  <p className="text-xs text-slate-500 truncate">{item.subtitle}</p>
+                  <p className="text-xs text-stone-500 truncate">{item.subtitle}</p>
                 )}
               </div>
               {onRemoveItem && (
                 <button
                   type="button"
                   onClick={() => onRemoveItem(item.id)}
-                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-stone-200 text-stone-500 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-400 dark:hover:bg-stone-800"
                   title="Eliminar"
                 >
                   <XMarkIcon className="h-4 w-4" />

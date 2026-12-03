@@ -5,7 +5,7 @@ import {
   NoSymbolIcon,
   PencilSquareIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { ProductosCardsSkeleton } from "@/components/productos/ProductosCardsSkeleton"
@@ -27,7 +27,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 function isLightColor(hex: string): boolean {
@@ -152,7 +152,7 @@ function ProductoCard({
         : "bg-card"
     )}>
       {/* ── Imagen con badges ─────────────────────── */}
-      <div className="relative flex h-40 w-full items-center justify-center overflow-hidden border-b bg-slate-50 sm:h-56 dark:bg-slate-900/40">
+      <div className="relative flex h-40 w-full items-center justify-center overflow-hidden border-b bg-stone-50 sm:h-56 dark:bg-stone-900/40">
         {imagenSrc && !imgError ? (
           <img
             src={imagenSrc}
@@ -184,13 +184,13 @@ function ProductoCard({
             {estadoActivo ? "Activo" : "Inactivo"}
           </span>
           {producto.publicarEcommerce && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-sky-700 dark:bg-sky-900/30 dark:text-sky-300">
+            <span className="inline-flex items-center gap-1 rounded-full bg-brand-surface px-2 py-0.5 text-[10px] font-semibold uppercase text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
               <GlobeAltIcon className="h-3 w-3" />
               Ecommerce
             </span>
           )}
           {producto.preventa && (
-            <span className="inline-flex rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-violet-700 dark:bg-violet-900/30 dark:text-violet-300">
+            <span className="inline-flex rounded-full bg-brand-surface px-2 py-0.5 text-[10px] font-semibold uppercase text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
               Preventa {formatPreventaDate(producto.fechaEnvioPreventa)}
             </span>
           )}
@@ -207,7 +207,7 @@ function ProductoCard({
         )}
         {/* Badge SKUs - top right */}
         <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
-          <span className="inline-flex rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+          <span className="inline-flex rounded-full bg-brand-surface px-2 py-0.5 text-[10px] font-semibold text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
             {totalSkus} SKU{totalSkus !== 1 ? "s" : ""}
           </span>
           {hasPartialStock && (
@@ -245,7 +245,7 @@ function ProductoCard({
                   </span>
                 </>
               ) : (
-                <span className="text-sm font-semibold text-blue-600 sm:text-lg dark:text-blue-400">
+                <span className="text-sm font-semibold text-brand-ink sm:text-lg dark:text-brand-ink">
                   {formatMonedaPen(precioVariante)}
                 </span>
               )}
@@ -256,7 +256,7 @@ function ProductoCard({
               )}
             </div>
           ) : (
-            <p className="text-sm font-semibold text-blue-600 sm:text-lg dark:text-blue-400">
+            <p className="text-sm font-semibold text-brand-ink sm:text-lg dark:text-brand-ink">
               {formatRangoPrecioPen(producto.precioMin, producto.precioMax)}
             </p>
           )}
@@ -275,7 +275,7 @@ function ProductoCard({
                 className={cn(
                   "h-5 w-5 rounded-full transition-transform",
                   colorActivoIdx === idx
-                    ? "ring-2 ring-blue-500 ring-offset-1 ring-offset-background"
+                    ? "ring-2 ring-brand-accent ring-offset-1 ring-offset-background"
                     : "opacity-85 hover:scale-110",
                   light ? "border border-gray-300 dark:border-gray-500" : "border border-transparent"
                 )}
@@ -299,7 +299,7 @@ function ProductoCard({
                 className={cn(
                   "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
                   tallaActivaIdx === idx
-                    ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
+                    ? "border-brand-accent bg-brand-surface text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink"
                     : "border-muted bg-muted/30 text-muted-foreground hover:bg-muted/60"
                 )}
               >
@@ -385,7 +385,7 @@ function ProductoCard({
         <div className="flex items-center justify-end gap-1 border-t pt-2 sm:pt-3">
           <button
             type="button"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-blue-50 hover:text-blue-600 sm:w-auto sm:gap-1.5 sm:px-3 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-brand-surface hover:text-brand-ink sm:w-auto sm:gap-1.5 sm:px-3 dark:hover:bg-brand/10 dark:hover:text-brand-ink"
             title="Editar producto"
             onClick={() => onEditProducto(producto)}
           >

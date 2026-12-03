@@ -1,6 +1,6 @@
 "use client"
 
-import { GlobeAltIcon } from "@heroicons/react/24/outline"
+import { GlobeAltIcon } from "@/components/icons/heroicons"
 
 import { Card, CardContent } from "@/components/ui/card"
 import { ProductoLabelPreview } from "@/components/producto-nuevo/ProductoLabelPreview"
@@ -206,7 +206,7 @@ export function ProductoGeneralInfoCard({
               <div className="min-w-0">
                 <Label
                   htmlFor="producto-create-page-ecommerce"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-sky-700 dark:text-sky-300"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-ink dark:text-brand-ink"
                 >
                   <GlobeAltIcon className="h-4 w-4" />
                   Mostrar en ecommerce

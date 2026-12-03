@@ -1,6 +1,6 @@
 "use client"
 
-import { PhotoIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline"
+import { PhotoIcon, PlusIcon, XMarkIcon } from "@/components/icons/heroicons"
 
 import type { MediaItem } from "@/lib/types/producto-create"
 
@@ -47,7 +47,7 @@ export function MediaUploadSlot({
       type="button"
       onClick={onSelect}
       disabled={disabled}
-      className="relative flex h-24 w-full items-center justify-center rounded-xl border border-dashed border-[#D7DCE8] bg-transparent text-[#98A2B3] transition-colors hover:border-blue-400 hover:text-blue-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-24"
+      className="relative flex h-24 w-full items-center justify-center rounded-xl border border-dashed border-[#D7DCE8] bg-transparent text-[#98A2B3] transition-colors hover:border-brand-accent hover:text-brand-ink disabled:cursor-not-allowed disabled:opacity-50 sm:w-24"
       aria-label="Agregar imagen"
     >
       <PhotoIcon className="h-6 w-6" />

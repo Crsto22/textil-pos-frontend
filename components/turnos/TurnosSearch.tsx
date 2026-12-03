@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline"
+import { MagnifyingGlassIcon } from "@/components/icons/heroicons"
 
 interface TurnosSearchProps {
   search: string

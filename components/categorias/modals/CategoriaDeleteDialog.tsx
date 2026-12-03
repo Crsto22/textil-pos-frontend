@@ -52,11 +52,11 @@ export function CategoriaDeleteDialog({ open, target, onOpenChange, onDelete }: 
     return (
       <Sheet open={open} onOpenChange={handleOpenChange}>
         <SheetContent side="bottom" className="flex flex-col gap-0 p-0">
-          <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+          <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
             <SheetTitle className="text-sm">Eliminar Categoria</SheetTitle>
           </SheetHeader>
           <div className="px-4 py-4"><p className="text-sm text-muted-foreground">{description}</p></div>
-          <div className="shrink-0 border-t border-slate-100 p-4 dark:border-slate-700/60">
+          <div className="shrink-0 border-t border-stone-100 p-4 dark:border-stone-700/60">
             <div className="flex gap-2">
               <Button type="button" variant="outline" className="flex-1" disabled={isDeleting} onClick={() => handleOpenChange(false)}>Cancelar</Button>
               <Button type="button" variant="destructive" className="flex-1" onClick={handleDelete} disabled={isDeleting}>{isDeleting ? "Eliminando..." : "Eliminar"}</Button>

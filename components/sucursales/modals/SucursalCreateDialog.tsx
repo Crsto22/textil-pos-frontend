@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
-import { GlobeAltIcon } from "@heroicons/react/24/outline"
+import { GlobeAltIcon } from "@/components/icons/heroicons"
 
 import {
   Dialog,
@@ -281,7 +281,7 @@ export function SucursalCreateDialog({
                   <button
                     type="button"
                     onClick={() => void fetchEmpresas()}
-                    className="text-xs text-blue-600 underline hover:no-underline"
+                    className="text-xs text-brand-ink underline hover:no-underline"
                   >
                     Reintentar
                   </button>
@@ -322,7 +322,7 @@ export function SucursalCreateDialog({
               <div className="min-w-0">
                 <Label
                   htmlFor="c-ecommerce-sucursal"
-                  className="inline-flex items-center gap-1.5 text-sky-700 dark:text-sky-300"
+                  className="inline-flex items-center gap-1.5 text-brand-ink dark:text-brand-ink"
                 >
                   <GlobeAltIcon className="h-4 w-4" />
                   Usar como sucursal ecommerce

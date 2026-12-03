@@ -7,7 +7,7 @@ import {
   QueueListIcon,
   Squares2X2Icon,
   ExclamationTriangleIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { cn } from "@/lib/utils"
 
 // ─── Helpers de color (igual que ProductosCards) ─────────────────────────────
@@ -16,7 +16,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8" // slate-400 fallback
+  return "#a8a29e" // stone-400 fallback
 }
 
 function isLightColor(hex: string): boolean {
@@ -131,13 +131,13 @@ function PreviewProductoCard({ producto }: { producto: ProductoPreview }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-colors hover:bg-muted/20">
       {/* ── Área de imagen ────────────────────────── */}
-      <div className="relative flex h-56 w-full items-center justify-center overflow-hidden border-b bg-slate-50 dark:bg-slate-900/40">
+      <div className="relative flex h-56 w-full items-center justify-center overflow-hidden border-b bg-stone-50 dark:bg-stone-900/40">
         <div className="flex h-full w-full items-center justify-center text-muted-foreground">
           <PhotoIcon className="h-10 w-10" />
         </div>
 
         {/* Badge SKUs — top right */}
-        <span className="absolute right-2 top-2 inline-flex rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+        <span className="absolute right-2 top-2 inline-flex rounded-full bg-brand-surface px-2 py-0.5 text-[10px] font-semibold text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
           {totalSkus} SKU{totalSkus !== 1 ? "s" : ""}
         </span>
       </div>
@@ -158,7 +158,7 @@ function PreviewProductoCard({ producto }: { producto: ProductoPreview }) {
         <div>
           {activeVariant && activePrecio !== null ? (
             <div className="flex flex-wrap items-baseline gap-2">
-              <span className="text-lg font-semibold text-blue-600 dark:text-blue-400">
+              <span className="text-lg font-semibold text-brand-ink dark:text-brand-ink">
                 S/ {activePrecio.toFixed(2)}
               </span>
               {activePrecioMayor !== null && (
@@ -168,7 +168,7 @@ function PreviewProductoCard({ producto }: { producto: ProductoPreview }) {
               )}
             </div>
           ) : precioMin !== null ? (
-            <p className="text-lg font-semibold text-blue-600 dark:text-blue-400">
+            <p className="text-lg font-semibold text-brand-ink dark:text-brand-ink">
               {precioMin === precioMax
                 ? `S/ ${precioMin.toFixed(2)}`
                 : `S/ ${precioMin.toFixed(2)} – S/ ${precioMax!.toFixed(2)}`}
@@ -196,7 +196,7 @@ function PreviewProductoCard({ producto }: { producto: ProductoPreview }) {
                       ? "border border-gray-300 dark:border-gray-500"
                       : "border border-transparent",
                     colorActivoIdx === idx
-                      ? "ring-2 ring-blue-500 ring-offset-1 ring-offset-background"
+                      ? "ring-2 ring-brand-accent ring-offset-1 ring-offset-background"
                       : "opacity-85 hover:scale-110"
                   )}
                   title={color.nombre}
@@ -219,7 +219,7 @@ function PreviewProductoCard({ producto }: { producto: ProductoPreview }) {
                 className={cn(
                   "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
                   tallaActivaIdx === idx
-                    ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
+                    ? "border-brand-accent bg-brand-surface text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink"
                     : "border-muted bg-muted/30 text-muted-foreground hover:bg-muted/60"
                 )}
               >
@@ -305,7 +305,7 @@ function ModelosTabla({ productos }: { productos: ProductoPreview[] }) {
                   <p className="truncate">{p.descripcion || "—"}</p>
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-center">
-                  <span className="rounded-full bg-blue-600/10 px-2.5 py-0.5 text-xs font-semibold text-blue-600">
+                  <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand-ink">
                     {p.variantes.length}
                   </span>
                 </td>
@@ -414,7 +414,7 @@ function VariantesCards({
                   value={v.sku}
                   onChange={(e) => onVarianteChange?.(v.codigoModelo, v.colorNombre, v.tallaNombre, "sku", e.target.value)}
                   placeholder="Ingresa SKU"
-                  className="h-7 w-full rounded-md border border-input bg-background px-2 font-mono text-xs outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+                  className="h-7 w-full rounded-md border border-input bg-background px-2 font-mono text-xs outline-none transition focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20"
                 />
               )}
             </div>
@@ -432,7 +432,7 @@ function VariantesCards({
                   value={v.codigoBarras}
                   onChange={(e) => onVarianteChange?.(v.codigoModelo, v.colorNombre, v.tallaNombre, "codigoBarras", e.target.value)}
                   placeholder="Cód. Barras"
-                  className="h-7 w-full rounded-md border border-input bg-background px-2 font-mono text-xs outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+                  className="h-7 w-full rounded-md border border-input bg-background px-2 font-mono text-xs outline-none transition focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20"
                 />
               )}
             </div>
@@ -530,7 +530,7 @@ function VariantesTabla({
                     value={v.sku}
                     onChange={(e) => onVarianteChange?.(v.codigoModelo, v.colorNombre, v.tallaNombre, "sku", e.target.value)}
                     placeholder="SKU"
-                    className="h-7 w-28 rounded-md border border-input bg-background px-2 font-mono text-xs outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+                    className="h-7 w-28 rounded-md border border-input bg-background px-2 font-mono text-xs outline-none transition focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20"
                   />
                 )}
               </td>
@@ -547,7 +547,7 @@ function VariantesTabla({
                     value={v.codigoBarras}
                     onChange={(e) => onVarianteChange?.(v.codigoModelo, v.colorNombre, v.tallaNombre, "codigoBarras", e.target.value)}
                     placeholder="Cód. Barras"
-                    className="h-7 w-32 rounded-md border border-input bg-background px-2 font-mono text-xs outline-none transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+                    className="h-7 w-32 rounded-md border border-input bg-background px-2 font-mono text-xs outline-none transition focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20"
                   />
                 )}
               </td>
@@ -654,18 +654,18 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
       {/* ── Barra de búsqueda + toggles ── */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
           <input
             type="text"
             placeholder="Buscar por nombre, código, SKU, color, talla..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800"
+            className="w-full rounded-xl border border-stone-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-sm placeholder:text-stone-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-800"
           />
         </div>
 
         {/* Cards / Tabla toggle */}
-        <div className="inline-flex h-[42px] shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/70">
+        <div className="inline-flex h-[42px] shrink-0 items-center gap-1 rounded-xl border border-stone-200 bg-stone-50 p-1 shadow-sm dark:border-stone-700 dark:bg-stone-900/70">
           <button
             type="button"
             onClick={() => setDisplayMode("tabla")}
@@ -673,8 +673,8 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
             className={[
               "flex h-8 w-8 items-center justify-center rounded-lg transition-all",
               displayMode === "tabla"
-                ? "bg-white shadow text-slate-900 dark:bg-slate-800 dark:text-slate-50"
-                : "text-slate-400 hover:text-slate-600 dark:text-slate-500",
+                ? "bg-white shadow text-stone-900 dark:bg-stone-800 dark:text-stone-50"
+                : "text-stone-400 hover:text-stone-600 dark:text-stone-500",
             ].join(" ")}
           >
             <QueueListIcon className="h-4 w-4" />
@@ -686,8 +686,8 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
             className={[
               "flex h-8 w-8 items-center justify-center rounded-lg transition-all",
               displayMode === "cards"
-                ? "bg-white shadow text-slate-900 dark:bg-slate-800 dark:text-slate-50"
-                : "text-slate-400 hover:text-slate-600 dark:text-slate-500",
+                ? "bg-white shadow text-stone-900 dark:bg-stone-800 dark:text-stone-50"
+                : "text-stone-400 hover:text-stone-600 dark:text-stone-500",
             ].join(" ")}
           >
             <Squares2X2Icon className="h-4 w-4" />
@@ -697,7 +697,7 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
 
       {/* ── Filtros de categoría y color ── */}
       {(uniqueCategorias.length > 0 || uniqueColores.length > 0) && (
-        <div className="rounded-xl border border-slate-100 bg-white px-3.5 py-3 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/60">
+        <div className="rounded-xl border border-stone-100 bg-white px-3.5 py-3 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/60">
           <div className="flex flex-wrap items-center gap-3">
             {uniqueCategorias.length > 0 && (
               <div className="flex flex-wrap items-center gap-2">
@@ -710,8 +710,8 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
                   className={[
                     "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-150",
                     categoriaFilter === null
-                      ? "bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900"
-                      : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
+                      ? "bg-stone-900 text-white shadow-sm dark:bg-white dark:text-stone-900"
+                      : "border border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300",
                   ].join(" ")}
                 >
                   Todas
@@ -724,8 +724,8 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
                     className={[
                       "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-150",
                       categoriaFilter === cat
-                        ? "bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900"
-                        : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
+                        ? "bg-stone-900 text-white shadow-sm dark:bg-white dark:text-stone-900"
+                        : "border border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300",
                     ].join(" ")}
                   >
                     {cat}
@@ -749,8 +749,8 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
                   className={[
                     "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-150",
                     colorFilter === null
-                      ? "bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900"
-                      : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
+                      ? "bg-stone-900 text-white shadow-sm dark:bg-white dark:text-stone-900"
+                      : "border border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300",
                   ].join(" ")}
                 >
                   Todos
@@ -768,8 +768,8 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
                         className={cn(
                           "h-6 w-6 shrink-0 rounded-full border-2 transition-all duration-150",
                           isActive
-                            ? "border-blue-500 scale-110 shadow-md"
-                            : "border-white hover:scale-110 dark:border-slate-800"
+                            ? "border-brand-accent scale-110 shadow-md"
+                            : "border-white hover:scale-110 dark:border-stone-800"
                         )}
                         style={{ backgroundColor: hex }}
                       />
@@ -783,8 +783,8 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
                       className={[
                         "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-150",
                         isActive
-                          ? "bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900"
-                          : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300",
+                          ? "bg-stone-900 text-white shadow-sm dark:bg-white dark:text-stone-900"
+                          : "border border-stone-200 bg-white text-stone-600 hover:border-stone-300 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300",
                       ].join(" ")}
                     >
                       {color.nombre}
@@ -798,7 +798,7 @@ export function PreviewCargaMasivaView({ productos, autoSku, autoBarcode, onVari
       )}
 
       {/* ── Contador de resultados ── */}
-      <p className="text-xs text-slate-500 dark:text-slate-400">
+      <p className="text-xs text-stone-500 dark:text-stone-400">
         Mostrando <strong>{totalVariantes}</strong> variante(s) de{" "}
         <strong>{productos.reduce((a, p) => a + p.variantes.length, 0)}</strong> en el archivo
       </p>

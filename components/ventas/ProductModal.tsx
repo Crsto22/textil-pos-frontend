@@ -8,7 +8,7 @@ import {
   PlusIcon,
   ShoppingBagIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { formatMonedaPen } from "@/components/productos/productos.utils"
@@ -55,7 +55,7 @@ function normalizeHexColor(value: string | null | undefined): string {
   const trimmed = String(value ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 function isAbortError(error: unknown): boolean {
@@ -95,7 +95,7 @@ function buildColorOptions(
         previous.nombre.startsWith("Color #") && !nextValue.nombre.startsWith("Color #")
           ? nextValue.nombre
           : previous.nombre,
-      hex: previous.hex === "#94a3b8" ? nextValue.hex : previous.hex,
+      hex: previous.hex === "#a8a29e" ? nextValue.hex : previous.hex,
     })
   }
 
@@ -579,7 +579,7 @@ export default function ProductModal({
       }}
     >
       <DialogContent
-        className="max-h-[92vh] xl:max-w-[70rem] overflow-hidden rounded-3xl border-0 bg-white p-0 shadow-2xl dark:bg-slate-900"
+        className="max-h-[92vh] xl:max-w-[70rem] overflow-hidden rounded-3xl border-0 bg-white p-0 shadow-2xl dark:bg-stone-900"
         showCloseButton={false}
       >
         <DialogHeader className="sr-only">
@@ -592,7 +592,7 @@ export default function ProductModal({
           variant="outline"
           size="icon"
           onClick={onClose}
-          className="absolute right-4 top-4 z-20 rounded-full border-slate-200 bg-white/90 text-slate-600 backdrop-blur-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="absolute right-4 top-4 z-20 rounded-full border-stone-200 bg-white/90 text-stone-600 backdrop-blur-sm hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900/80 dark:text-stone-300 dark:hover:bg-stone-800"
           aria-label="Cerrar"
         >
           <XMarkIcon className="h-4 w-4" />
@@ -601,7 +601,7 @@ export default function ProductModal({
         <div className="flex max-h-[92vh] w-full flex-col overflow-hidden sm:flex-row">
         <section className="relative h-[300px] w-full shrink-0 overflow-hidden sm:h-auto sm:w-[44%]">
           {detalleLoading && !detalle ? (
-            <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-slate-200 via-slate-100 to-slate-200 dark:from-slate-800 dark:via-slate-700 dark:to-slate-800" />
+            <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-stone-200 via-stone-100 to-stone-200 dark:from-stone-800 dark:via-stone-700 dark:to-stone-800" />
           ) : galleryImages.length > 0 ? (
             <Image
               src={galleryImages[currentImgIdx]}
@@ -618,7 +618,7 @@ export default function ProductModal({
           )}
 
           {detalleLoading && detalle && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/20 backdrop-blur-[1px]">
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-stone-900/20 backdrop-blur-[1px]">
               <ArrowPathIcon className="h-7 w-7 animate-spin text-white" />
             </div>
           )}
@@ -646,30 +646,30 @@ export default function ProductModal({
           {detalleLoading && !detalle ? (
             <div className="flex-1 overflow-y-auto p-5 sm:p-7">
             <div className="space-y-5">
-              <div className="h-3 w-24 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-              <div className="h-8 w-2/3 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-              <div className="h-7 w-28 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+              <div className="h-3 w-24 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+              <div className="h-8 w-2/3 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+              <div className="h-7 w-28 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
 
               <div className="space-y-2">
-                <div className="h-3 w-16 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+                <div className="h-3 w-16 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
                 <div className="flex gap-2">
-                  <div className="h-8 w-20 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-                  <div className="h-8 w-20 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-                  <div className="h-8 w-20 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+                  <div className="h-8 w-20 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+                  <div className="h-8 w-20 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+                  <div className="h-8 w-20 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <div className="h-3 w-14 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+                <div className="h-3 w-14 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="h-16 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-                  <div className="h-16 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-                  <div className="h-16 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
-                  <div className="h-16 animate-pulse rounded bg-slate-200 dark:bg-slate-700" />
+                  <div className="h-16 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+                  <div className="h-16 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+                  <div className="h-16 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
+                  <div className="h-16 animate-pulse rounded bg-stone-200 dark:bg-stone-700" />
                 </div>
               </div>
 
-              <div className="h-12 w-full animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-700" />
+              <div className="h-12 w-full animate-pulse rounded-2xl bg-stone-200 dark:bg-stone-700" />
             </div>
             </div>
           ) : null}
@@ -679,19 +679,19 @@ export default function ProductModal({
               <div className="flex-1 overflow-y-auto p-5 sm:p-7">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="inline-flex rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-stone-600 dark:bg-stone-800 dark:text-stone-300">
                     {detalle?.producto.nombreCategoria || product.nombreCategoria || "Sin categoria"}
                   </span>
-                  <span className="inline-flex rounded-full border border-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                  <span className="inline-flex rounded-full border border-stone-200 px-2 py-0.5 text-[10px] font-semibold text-stone-500 dark:border-stone-700 dark:text-stone-400">
                     {detalle?.producto.estado || product.estado}
                   </span>
                 </div>
 
-                <h3 className="text-3xl leading-tight text-slate-900 dark:text-white" style={{ fontWeight: 900 }}>
+                <h3 className="text-3xl leading-tight text-stone-900 dark:text-white" style={{ fontWeight: 900 }}>
                   {detalle?.producto.nombre || product.nombre}
                 </h3>
 
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-stone-400 dark:text-stone-500">
                   {selectedVariante?.sku ? (
                     <span className="font-mono">
                       SKU: {selectedVariante.sku}
@@ -704,17 +704,17 @@ export default function ProductModal({
                 </div>
 
                 {showBasePriceReference && selectedVariante && (
-                  <p className="pt-1 text-sm font-semibold text-slate-500 line-through dark:text-slate-400">
+                  <p className="pt-1 text-sm font-semibold text-stone-500 line-through dark:text-stone-400">
                     {formatMonedaPen(selectedVariante.precio)}
                   </p>
                 )}
                 <div className="flex items-center gap-2 pt-0.5">
-                  <p className="text-2xl font-extrabold text-blue-600 dark:text-blue-400">
+                  <p className="text-2xl font-extrabold text-brand-ink dark:text-brand-ink">
                     {formatMonedaPen(displayPrice)}
                   </p>
                 </div>
                 {selectedPriceOption?.description ? (
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
                     {selectedPriceOption.description}
                   </p>
                 ) : null}
@@ -738,12 +738,12 @@ export default function ProductModal({
 
               <div className="mt-5 space-y-4">
                 <div className="space-y-2">
-                  <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+                  <p className="text-sm font-semibold text-stone-700 dark:text-stone-200">
                     Color{selectedColor ? `: ${selectedColor.nombre}` : ""}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {colorOptions.length === 0 ? (
-                      <span className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                      <span className="rounded-md border border-stone-200 px-2 py-1 text-xs text-stone-500 dark:border-stone-700 dark:text-stone-400">
                         Sin colores
                       </span>
                     ) : (
@@ -755,12 +755,12 @@ export default function ProductModal({
                             style={{ backgroundColor: color.hex }}
                             className={`cursor-pointer h-11 w-11 rounded-full transition-colors border-2 border-white/30 dark:border-white/20 ${
                               selectedColorId === color.colorId
-                                ? "ring-2 ring-blue-400 dark:ring-blue-400"
-                                : "hover:ring-2 hover:ring-slate-300 dark:hover:ring-slate-600"
+                                ? "ring-2 ring-brand-accent dark:ring-brand-accent"
+                                : "hover:ring-2 hover:ring-stone-300 dark:hover:ring-stone-600"
                             }`}
                             aria-label={color.nombre}
                           />
-                          <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-slate-800 px-2 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 dark:bg-white dark:text-slate-800 z-10">
+                          <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-stone-800 px-2 py-1 text-[11px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 dark:bg-white dark:text-stone-800 z-10">
                             {color.nombre}
                           </span>
                         </div>
@@ -772,14 +772,14 @@ export default function ProductModal({
                 {selectedColor && (
                   <div className="p-3">
                     <div className="mb-2 flex items-center justify-end">
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] text-stone-500 dark:text-stone-400">
                         Stock color: {variantesPorColor.reduce((sum, item) => sum + getEffectiveStock(item, idSucursal), 0)}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                       {variantesPorColor.length === 0 ? (
-                        <div className="col-span-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                        <div className="col-span-full rounded-lg border border-stone-200 px-3 py-2 text-xs text-stone-500 dark:border-stone-700 dark:text-stone-400">
                           Sin tallas registradas para este color
                         </div>
                       ) : (
@@ -802,14 +802,14 @@ export default function ProductModal({
                               variant="outline"
                               className={`cursor-pointer h-auto flex-col items-center justify-center rounded-xl px-3 py-2 text-center transition-colors ${
                                 selected
-                                  ? "border-blue-400 bg-blue-50 dark:border-blue-500/50 dark:bg-blue-500/15"
-                                  : "border-slate-200 bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+                                  ? "border-brand-accent bg-brand-surface dark:border-brand-accent/50 dark:bg-brand/15"
+                                  : "border-stone-200 bg-white hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
                               } ${agotado ? "opacity-60" : ""}`}
                             >
-                              <span className="text-base font-bold text-slate-800 dark:text-slate-100">
+                              <span className="text-base font-bold text-stone-800 dark:text-stone-100">
                                 {variante.tallaNombre}
                               </span>
-                              <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+                              <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-stone-500 dark:text-stone-400">
                                 <span
                                   className={`h-2 w-2 rounded-full ${getStockLevelClass(stockVariante)}`}
                                 />
@@ -831,21 +831,21 @@ export default function ProductModal({
               </div>
 
               {selectedColor && (
-                <div className="shrink-0 border-t border-slate-200 p-4 dark:border-slate-700">
+                <div className="shrink-0 border-t border-stone-200 p-4 dark:border-stone-700">
                 <div className="flex items-end gap-3">
                   <div>
-                    <p className="mb-1 text-sm font-semibold text-slate-700 dark:text-slate-200">Cantidad</p>
-                    <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-800">
+                    <p className="mb-1 text-sm font-semibold text-stone-700 dark:text-stone-200">Cantidad</p>
+                    <div className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-stone-50 p-1 dark:border-stone-700 dark:bg-stone-800">
                       <Button
                         type="button"
                         onClick={() => setCantidad((previous) => Math.max(1, previous - 1))}
                         variant="ghost"
                         size="icon"
-                        className="h-9 w-9 rounded-lg text-slate-600 hover:bg-white dark:text-slate-300 dark:hover:bg-slate-700"
+                        className="h-9 w-9 rounded-lg text-stone-600 hover:bg-white dark:text-stone-300 dark:hover:bg-stone-700"
                       >
                         <MinusIcon className="h-4 w-4" />
                       </Button>
-                      <span className="w-9 text-center text-lg font-bold tabular-nums text-slate-900 dark:text-white">
+                      <span className="w-9 text-center text-lg font-bold tabular-nums text-stone-900 dark:text-white">
                         {cantidad}
                       </span>
                       <Button
@@ -856,7 +856,7 @@ export default function ProductModal({
                         disabled={!selectedVariante || effectiveStock <= 0}
                         variant="ghost"
                         size="icon"
-                        className="h-9 w-9 rounded-lg text-slate-600 hover:bg-white disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-700"
+                        className="h-9 w-9 rounded-lg text-stone-600 hover:bg-white disabled:opacity-40 dark:text-stone-300 dark:hover:bg-stone-700"
                       >
                         <PlusIcon className="h-4 w-4" />
                       </Button>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
-import { ArrowPathIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon } from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 
 import { Button } from "@/components/ui/button"
@@ -217,13 +217,13 @@ export function ComprobanteEditDialog({
     return (
       <Sheet open={open} onOpenChange={handleOpenChange}>
         <SheetContent side="bottom" className="flex h-[85dvh] flex-col gap-0 p-0">
-          <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+          <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
             <SheetTitle className="text-sm">Editar Configuracion</SheetTitle>
           </SheetHeader>
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4 pt-3">
             {formBody}
           </div>
-          <div className="shrink-0 border-t border-slate-100 p-4 dark:border-slate-700/60">
+          <div className="shrink-0 border-t border-stone-100 p-4 dark:border-stone-700/60">
             <div className="flex gap-2">
               <Button type="button" variant="outline" className="flex-1" disabled={isUpdating} onClick={() => handleOpenChange(false)}>
                 Cancelar

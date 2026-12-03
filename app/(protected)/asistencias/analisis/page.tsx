@@ -7,7 +7,7 @@ import {
   ExclamationTriangleIcon,
   UserGroupIcon,
   XCircleIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import {
   Bar,
   BarChart,
@@ -36,8 +36,8 @@ const STATE_COLORS: Record<string, string> = {
   TARDANZA: "#f59e0b",
   FALTA: "#ef4444",
   REGISTRO_INCOMPLETO: "#f97316",
-  EN_CURSO: "#3b82f6",
-  TRABAJO_EN_DESCANSO: "#06b6d4",
+  EN_CURSO: "#6D597A",
+  TRABAJO_EN_DESCANSO: "#2A9D8F",
 }
 
 const PERIODS: Array<{ value: Exclude<AsistenciaPeriod, "RANGO">; label: string }> = [
@@ -100,11 +100,11 @@ export default function AnalisisAsistenciaPage() {
           <div className="overflow-x-auto pb-1">
             <div className="flex min-w-max items-center gap-2">
               {PERIODS.map((option) => (
-                <button key={option.value} type="button" onClick={() => selectPeriod(option.value)} className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${period === option.value ? "bg-blue-600 text-white shadow-sm" : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"}`}>
+                <button key={option.value} type="button" onClick={() => selectPeriod(option.value)} className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${period === option.value ? "bg-brand text-white shadow-sm" : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"}`}>
                   {option.label}
                 </button>
               ))}
-              <button type="button" onClick={() => setPeriod("RANGO")} className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${period === "RANGO" ? "bg-blue-600 text-white shadow-sm" : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"}`}>
+              <button type="button" onClick={() => setPeriod("RANGO")} className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${period === "RANGO" ? "bg-brand text-white shadow-sm" : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"}`}>
                 Rango personalizado
               </button>
             </div>
@@ -117,7 +117,7 @@ export default function AnalisisAsistenciaPage() {
             <Combobox value={worker} options={workerOptions} searchValue={workers.search} onSearchValueChange={workers.setSearch} onValueChange={(value) => filter(setWorker, value)} placeholder="Trabajador" loading={workers.loading} />
             <SucursalFilter value={branch} onChange={(value) => filter(setBranch, value)} />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Periodo: <span className="font-medium text-slate-700 dark:text-slate-200">{desde} al {hasta}</span></p>
+          <p className="text-xs text-stone-500 dark:text-stone-400">Periodo: <span className="font-medium text-stone-700 dark:text-stone-200">{desde} al {hasta}</span></p>
         </div>
       </section>
 
@@ -125,14 +125,14 @@ export default function AnalisisAsistenciaPage() {
 
       {loading ? <AnalysisSkeleton /> : <>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <MetricCard title="Trabajadores" value={String(indicators?.trabajadoresEvaluados ?? 0)} numericValue={indicators?.trabajadoresEvaluados ?? 0} formatValue={String} icon={UserGroupIcon} iconColor="text-blue-600" />
+        <MetricCard title="Trabajadores" value={String(indicators?.trabajadoresEvaluados ?? 0)} numericValue={indicators?.trabajadoresEvaluados ?? 0} formatValue={String} icon={UserGroupIcon} iconColor="text-brand-ink" />
         <MetricCard title="Dias asistidos" value={String(indicators?.diasAsistidos ?? 0)} numericValue={indicators?.diasAsistidos ?? 0} formatValue={String} icon={CheckCircleIcon} iconColor="text-green-600" />
-        <MetricCard title="Asistencia" value={`${indicators?.porcentajeAsistencia ?? 0}%`} numericValue={indicators?.porcentajeAsistencia ?? 0} formatValue={(value) => `${value.toFixed(1)}%`} icon={CheckCircleIcon} iconColor="text-cyan-600" />
-        <MetricCard title="Horas trabajadas" value={formatDurationSeconds(indicators?.segundosTrabajados ?? 0)} numericValue={indicators?.segundosTrabajados ?? 0} formatValue={formatDurationSeconds} icon={ClockIcon} iconColor="text-purple-600" />
+        <MetricCard title="Asistencia" value={`${indicators?.porcentajeAsistencia ?? 0}%`} numericValue={indicators?.porcentajeAsistencia ?? 0} formatValue={(value) => `${value.toFixed(1)}%`} icon={CheckCircleIcon} iconColor="text-brand-ink" />
+        <MetricCard title="Horas trabajadas" value={formatDurationSeconds(indicators?.segundosTrabajados ?? 0)} numericValue={indicators?.segundosTrabajados ?? 0} formatValue={formatDurationSeconds} icon={ClockIcon} iconColor="text-brand-ink" />
         <MetricCard title="Faltas" value={String(indicators?.faltas ?? 0)} numericValue={indicators?.faltas ?? 0} formatValue={String} icon={XCircleIcon} iconColor="text-red-600" />
         <MetricCard title="Tardanzas" value={String(indicators?.tardanzas ?? 0)} numericValue={indicators?.tardanzas ?? 0} formatValue={String} icon={ExclamationTriangleIcon} iconColor="text-amber-500" />
         <MetricCard title="Salidas anticipadas" value={String(indicators?.salidasAnticipadas ?? 0)} numericValue={indicators?.salidasAnticipadas ?? 0} formatValue={String} icon={ExclamationTriangleIcon} iconColor="text-orange-500" />
-        <MetricCard title="Registros incompletos" value={String(indicators?.registrosIncompletos ?? 0)} numericValue={indicators?.registrosIncompletos ?? 0} formatValue={String} icon={ExclamationTriangleIcon} iconColor="text-slate-500" />
+        <MetricCard title="Registros incompletos" value={String(indicators?.registrosIncompletos ?? 0)} numericValue={indicators?.registrosIncompletos ?? 0} formatValue={String} icon={ExclamationTriangleIcon} iconColor="text-stone-500" />
       </div>
 
       <div className="grid gap-4 sm:gap-6 lg:grid-cols-[0.85fr_1.15fr]">
@@ -175,21 +175,21 @@ export default function AnalisisAsistenciaPage() {
               <XAxis type="number" unit=" h" />
               <YAxis type="category" dataKey="sucursal" width={130} tick={{ fontSize: 12 }} />
               <Tooltip formatter={(value) => [`${value} h`, "Horas"]} />
-              <Bar dataKey="horas" fill="#2563eb" radius={[0, 4, 4, 0]} maxBarSize={28} />
+              <Bar dataKey="horas" fill="#2A9D8F" radius={[0, 4, 4, 0]} maxBarSize={28} />
             </BarChart>
           </ResponsiveContainer>
         )}
       </ChartSection>
 
-      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
-        <div className="px-4 pt-4 sm:px-5 sm:pt-5"><h2 className="text-sm font-semibold text-slate-900 sm:text-lg dark:text-white">Trabajadores con incidencias</h2><p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">Personas con faltas, tardanzas o registros que requieren revision.</p></div>
+      <section className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
+        <div className="px-4 pt-4 sm:px-5 sm:pt-5"><h2 className="text-sm font-semibold text-stone-900 sm:text-lg dark:text-white">Trabajadores con incidencias</h2><p className="mt-1 text-xs text-stone-500 sm:text-sm dark:text-stone-400">Personas con faltas, tardanzas o registros que requieren revision.</p></div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[920px] text-sm">
             <thead><tr className="border-b bg-muted/50"><Th>Trabajador</Th><Th>Sucursal base</Th><Th center>Faltas</Th><Th center>Tardanzas</Th><Th center>Salidas</Th><Th center>Incompletos</Th><Th>Horas</Th></tr></thead>
             <tbody>
               {loading || !data?.trabajadores.content.length ? <TableMessage loading={loading} empty="No se encontraron incidencias" colSpan={7} /> : data.trabajadores.content.map((item) => (
                 <tr key={item.idTrabajador} className="border-b last:border-0 hover:bg-muted/30">
-                  <Td><div className="flex min-w-[220px] items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">{initials(item.trabajador)}</span><span><span className="block font-medium">{item.trabajador}</span><span className="block font-mono text-xs text-muted-foreground">Codigo {item.codigoZkteco}</span></span></div></Td>
+                  <Td><div className="flex min-w-[220px] items-center gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-surface text-xs font-bold text-brand-ink dark:bg-brand/15 dark:text-brand-ink">{initials(item.trabajador)}</span><span><span className="block font-medium">{item.trabajador}</span><span className="block font-mono text-xs text-muted-foreground">Codigo {item.codigoZkteco}</span></span></div></Td>
                   <Td>{item.sucursal ?? "Sin sucursal base"}</Td>
                   <Td center>{item.faltas}</Td><Td center>{item.tardanzas}</Td><Td center>{item.salidasAnticipadas}</Td><Td center>{item.registrosIncompletos}</Td><Td>{formatDurationSeconds(item.segundosTrabajados)}</Td>
                 </tr>
@@ -219,11 +219,11 @@ function AnalysisSkeleton() {
 }
 
 function ChartSection({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
-  return <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-700 dark:bg-slate-900/60"><div className="mb-3 space-y-0.5 sm:mb-4 sm:space-y-1"><h2 className="text-sm font-semibold text-slate-900 sm:text-lg dark:text-white">{title}</h2><p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">{description}</p></div>{children}</section>
+  return <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5 dark:border-stone-700 dark:bg-stone-900/60"><div className="mb-3 space-y-0.5 sm:mb-4 sm:space-y-1"><h2 className="text-sm font-semibold text-stone-900 sm:text-lg dark:text-white">{title}</h2><p className="text-xs text-stone-500 sm:text-sm dark:text-stone-400">{description}</p></div>{children}</section>
 }
 
 function EmptyChart() {
-  return <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">Sin datos para el periodo</div>
+  return <div className="flex h-[280px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">Sin datos para el periodo</div>
 }
 
 function initials(name: string) {

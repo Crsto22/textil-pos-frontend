@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { PencilSquareIcon, TrashIcon } from "@heroicons/react/24/outline"
+import { PencilSquareIcon, TrashIcon } from "@/components/icons/heroicons"
 
 import { DIA_LABEL, type DiaSemana } from "@/lib/types/turno"
 import type { Turno } from "@/lib/types/turno"
@@ -98,7 +98,7 @@ function TurnosTableComponent({
                           turno.dias.map((dia) => (
                             <span
                               key={dia}
-                              className="inline-flex items-center rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300"
+                              className="inline-flex items-center rounded bg-brand-surface px-1.5 py-0.5 text-[10px] font-semibold text-brand-ink dark:bg-brand/10 dark:text-brand-ink"
                             >
                               {DIA_LABEL[dia as DiaSemana] ?? dia.slice(0, 3)}
                             </span>
@@ -116,7 +116,7 @@ function TurnosTableComponent({
                         className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                           turno.estado === "ACTIVO"
                             ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
-                            : "bg-slate-100 text-slate-700 dark:bg-slate-500/10 dark:text-slate-300"
+                            : "bg-stone-100 text-stone-700 dark:bg-stone-500/10 dark:text-stone-300"
                         }`}
                       >
                         {turno.estado}
@@ -127,7 +127,7 @@ function TurnosTableComponent({
                         <button
                           type="button"
                           onClick={() => onEditTurno(turno)}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-blue-600 transition-colors hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-500/10"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-brand-ink transition-colors hover:bg-brand-surface dark:text-brand-ink dark:hover:bg-brand/10"
                           title="Editar turno"
                         >
                           <PencilSquareIcon className="h-4 w-4" />

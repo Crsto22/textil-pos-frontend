@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react"
 import {
   AdjustmentsHorizontalIcon,
   MagnifyingGlassIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { ALL_PAGO_METHOD_FILTER } from "@/components/pagos/pagos.utils"
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox"
@@ -114,7 +114,7 @@ function FilterFields({
                 estadoVenta: event.target.value,
               })
             }
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm outline-none dark:border-stone-700 dark:bg-stone-800"
           >
             {ESTADO_VENTA_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -141,7 +141,7 @@ function FilterFields({
               })
             }}
             disabled={loadingMethods}
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-800"
           >
             <option value={ALL_PAGO_METHOD_FILTER}>Metodo: Todos</option>
             {methodSelectOptions.map((option) => (
@@ -219,7 +219,7 @@ function FilterFields({
               })
             }
             disabled={filters.usarRangoFechas}
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800"
+            className="h-11 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-800"
           >
             {PAGO_PERIOD_OPTIONS.map((period) => (
               <option key={period.value} value={period.value}>
@@ -231,7 +231,7 @@ function FilterFields({
 
         <div className="space-y-1">
           <label className="text-xs font-medium text-muted-foreground">Fecha de operacion</label>
-          <label className="inline-flex h-11 w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <label className="inline-flex h-11 w-full items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
             <input
               type="checkbox"
               checked={filters.usarRangoFechas}
@@ -241,7 +241,7 @@ function FilterFields({
                   usarRangoFechas: event.target.checked,
                 })
               }
-              className="h-4 w-4 rounded border-slate-300"
+              className="h-4 w-4 rounded border-stone-300"
             />
             Usar rango de fechas
           </label>
@@ -446,14 +446,14 @@ export function PagosFilters({
 
   return (
     <>
-      <section className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+      <section className="rounded-2xl border border-stone-100 bg-white p-4 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80">
         <div className="flex flex-col gap-4">
           <div className="space-y-1">
-            <label className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-medium text-stone-500 dark:text-stone-400">
               Buscar pago
             </label>
             <div className="relative">
-              <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <MagnifyingGlassIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
               <Input
                 value={filters.search}
                 onChange={(event) =>
@@ -463,28 +463,28 @@ export function PagosFilters({
                   })
                 }
                 placeholder="Buscar por cliente, comprobante o id..."
-                className="h-11 border-slate-200 bg-white pl-10 text-sm dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 border-stone-200 bg-white pl-10 text-sm dark:border-stone-700 dark:bg-stone-800"
               />
             </div>
           </div>
 
-          <div className="sm:hidden rounded-2xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-700 dark:bg-slate-900/40">
+          <div className="sm:hidden rounded-2xl border border-stone-100 bg-stone-50/80 p-3 dark:border-stone-700 dark:bg-stone-900/40">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                   Resumen
                 </p>
-                <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                <p className="mt-1 text-sm font-semibold text-stone-800 dark:text-stone-100">
                   {numberOfElements} pago(s) visibles
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
                   {totalElements} total
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 text-xs font-semibold text-stone-700 shadow-sm transition hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
               >
                 <AdjustmentsHorizontalIcon className="h-4 w-4" />
                 Filtros{activeFiltersCount > 0 ? ` (${activeFiltersCount})` : ""}
@@ -526,7 +526,7 @@ export function PagosFilters({
                 <button
                   type="button"
                   onClick={onClear}
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-stone-300 px-4 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
                 >
                   Limpiar
                 </button>
@@ -554,7 +554,7 @@ export function PagosFilters({
 
       <Sheet open={mobileFiltersOpen} onOpenChange={setMobileFiltersOpen}>
         <SheetContent side="bottom" className="flex h-[92dvh] flex-col gap-0 p-0 sm:hidden">
-          <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+          <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
             <SheetTitle className="text-sm">Filtros de pagos</SheetTitle>
             <SheetDescription className="text-xs">
               Ajusta estado, metodo, usuario, sucursal y fecha de operacion.
@@ -563,25 +563,25 @@ export function PagosFilters({
 
           <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
             <FilterFields {...fieldsProps} />
-            <div className="mt-4 rounded-2xl border border-slate-100 bg-slate-50/80 p-3 dark:border-slate-700 dark:bg-slate-900/40">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-4 rounded-2xl border border-stone-100 bg-stone-50/80 p-3 dark:border-stone-700 dark:bg-stone-900/40">
+              <p className="text-xs text-stone-500 dark:text-stone-400">
                 Mostrando {numberOfElements} pago(s) en la pagina actual ({totalElements} total)
               </p>
             </div>
           </div>
 
-          <SheetFooter className="shrink-0 border-t border-slate-100 px-4 py-4 dark:border-slate-700/60">
+          <SheetFooter className="shrink-0 border-t border-stone-100 px-4 py-4 dark:border-stone-700/60">
             <button
               type="button"
               onClick={onClear}
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-stone-300 px-4 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
             >
               Limpiar
             </button>
             <SheetClose asChild>
               <button
                 type="button"
-                className="inline-flex h-11 items-center justify-center rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+                className="inline-flex h-11 items-center justify-center rounded-xl bg-stone-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
               >
                 Aplicar
               </button>

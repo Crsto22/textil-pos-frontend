@@ -1,12 +1,12 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { ArrowPathIcon, MagnifyingGlassIcon, PlusIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, MagnifyingGlassIcon, PlusIcon } from "@/components/icons/heroicons"
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useSucursalOptions } from "@/lib/hooks/useSucursalOptions"
 
-export function PageHeading({ title, actionLabel, actionIcon, actionClassName = "bg-blue-600 hover:bg-blue-700", onAction, onRefresh, refreshing = false }: { title: string; actionLabel?: string; actionIcon?: ReactNode; actionClassName?: string; onAction?: () => void; onRefresh?: () => void; refreshing?: boolean }) {
+export function PageHeading({ title, actionLabel, actionIcon, actionClassName = "bg-brand hover:bg-brand", onAction, onRefresh, refreshing = false }: { title: string; actionLabel?: string; actionIcon?: ReactNode; actionClassName?: string; onAction?: () => void; onRefresh?: () => void; refreshing?: boolean }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <h1 className="text-xl font-semibold">{title}</h1>
@@ -57,7 +57,7 @@ export function SucursalFilter({ value, onChange }: { value: string; onChange: (
 
 export function StatusBadge({ status }: { status: string }) {
   const active = status === "ACTIVO"
-  return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${active ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-slate-100 text-slate-700 dark:bg-slate-500/10 dark:text-slate-300"}`}>{status}</span>
+  return <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${active ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300" : "bg-stone-100 text-stone-700 dark:bg-stone-500/10 dark:text-stone-300"}`}>{status}</span>
 }
 
 export function TableMessage({ loading, empty, colSpan }: { loading: boolean; empty: string; colSpan: number }) {

@@ -43,7 +43,7 @@ import {
     GlobeAltIcon,
     FingerPrintIcon,
     ComputerDesktopIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import {
     BanknotesIcon as BanknotesIconSolid,
     Squares2X2Icon as Squares2X2IconSolid,
@@ -74,7 +74,7 @@ import {
     GlobeAltIcon as GlobeAltIconSolid,
     FingerPrintIcon as FingerPrintIconSolid,
     ComputerDesktopIcon as ComputerDesktopIconSolid,
-} from "@heroicons/react/24/solid"
+} from "@/components/icons/heroicons-solid"
 
 interface SidebarProps {
     isOpen: boolean
@@ -306,13 +306,13 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
             "group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
             collapsed ? "justify-center" : "",
             disabled
-                ? "cursor-not-allowed text-slate-500 opacity-70"
+                ? "cursor-not-allowed text-stone-400 opacity-70 dark:text-stone-500"
                 : "",
             active
-                ? "bg-gradient-to-r from-white to-slate-100 text-slate-900 shadow-[0_8px_22px_rgba(15,23,42,0.28)]"
+                ? "bg-stone-700 text-white shadow-[0_8px_22px_rgba(60,60,59,0.25)] dark:shadow-[0_8px_22px_rgba(0,0,0,0.35)]"
                 : disabled
                     ? ""
-                    : "text-slate-300 hover:bg-white/[0.08] hover:text-white",
+                    : "text-stone-600 hover:bg-black/[0.06] hover:text-[#171717] dark:text-stone-300 dark:hover:bg-white/[0.08] dark:hover:text-white",
         ].join(" ")
 
     const renderNavItem = (item: SidebarItem) => {
@@ -330,10 +330,10 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                 >
                     <span
                         className={`absolute left-1 top-1/2 h-6 w-1 -translate-y-1/2 rounded-full transition-all duration-200 ${
-                            active ? "bg-blue-500 opacity-100" : "bg-slate-500 opacity-0 group-hover:opacity-70"
+                            active ? "bg-[#171717] opacity-100 dark:bg-[#eee9e2]" : "bg-stone-400 opacity-0 group-hover:opacity-70 dark:bg-stone-500"
                         }`}
                     />
-                    <Icon className={`h-5 w-5 shrink-0 ${active ? "text-blue-600" : ""}`} />
+                    <Icon className={`h-5 w-5 shrink-0 ${active ? "text-[#eee9e2]" : ""}`} />
                     {!collapsed && (
                         <>
                             <span className="min-w-0 flex-1 truncate text-left">{item.label}</span>
@@ -342,7 +342,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                                     className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1 ${
                                         active
                                             ? "bg-emerald-100 text-emerald-700 ring-emerald-300"
-                                            : "bg-emerald-400/15 text-emerald-300 ring-emerald-400/25"
+                                            : "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:bg-emerald-400/15 dark:text-emerald-300 dark:ring-emerald-400/25"
                                     }`}
                                 >
                                     {item.badge}
@@ -359,7 +359,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
         <>
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-40 bg-slate-900/45 lg:hidden"
+                    className="fixed inset-0 z-40 bg-stone-900/45 lg:hidden"
                     onClick={onClose}
                 />
             )}
@@ -367,17 +367,17 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
             <aside
                 className={`
           fixed top-0 left-0 z-50 h-screen overflow-visible flex flex-col border-r rounded-r-2xl
-          border-slate-800/50 bg-slate-900 text-slate-100
-          shadow-[0_12px_30px_rgba(0,0,0,0.3)] transition-all duration-300 ease-in-out
+          border-[#e8e1dc] bg-[#eee9e2] text-[#3c3c3b] dark:border-white/10 dark:bg-black dark:text-stone-100
+          shadow-[0_12px_30px_rgba(60,60,59,0.12)] dark:shadow-[0_12px_30px_rgba(0,0,0,0.3)] transition-all duration-300 ease-in-out
           ${collapsed ? "lg:w-[88px]" : "lg:w-[260px]"}
           ${isOpen ? "w-[260px] translate-x-0" : "w-[260px] -translate-x-full lg:translate-x-0"}
         `}
             >
                 <div
-                    className={`flex h-16 shrink-0 items-center border-b border-slate-700/50 ${collapsed ? "justify-center px-0" : "justify-between px-4"}`}
+                    className={`flex h-16 shrink-0 items-center border-b border-[#e8e1dc] dark:border-stone-700/50 ${collapsed ? "justify-center px-0" : "justify-between px-4"}`}
                 >
                     <div className={`flex items-center ${collapsed ? "justify-center" : "min-w-0 gap-3"}`}>
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-lg">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#171717] shadow-lg dark:text-white">
                             {company?.logoUrl ? (
                                 <Image
                                     src={company.logoUrl}
@@ -393,7 +393,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                         </div>
                         {!collapsed && (
                             <div className="min-w-0">
-                                <KimentsLogo size="sm" className="!text-white" />
+                                <KimentsLogo size="sm" className="!text-[#171717] dark:!text-white" />
                             </div>
                         )}
                     </div>
@@ -401,7 +401,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                     <div className={`flex items-center gap-1 ${collapsed ? "lg:hidden" : ""}`}>
                         <button
                             onClick={onToggleCollapse}
-                            className="hidden h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-white lg:flex"
+                            className="hidden h-8 w-8 items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-black/[0.06] hover:text-[#171717] dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white lg:flex"
                             title={collapsed ? "Expandir sidebar" : "Colapsar sidebar"}
                             aria-label={collapsed ? "Expandir sidebar" : "Colapsar sidebar"}
                         >
@@ -409,7 +409,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                         </button>
                         <button
                             onClick={onClose}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-white lg:hidden"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg text-stone-500 transition-colors hover:bg-black/[0.06] hover:text-[#171717] dark:text-stone-400 dark:hover:bg-white/10 dark:hover:text-white lg:hidden"
                             aria-label="Cerrar menu"
                         >
                             <XMarkIcon className="h-4 w-4" />
@@ -420,7 +420,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                 {collapsed && (
                     <button
                         onClick={onToggleCollapse}
-                        className="absolute -right-4 top-5 hidden h-8 w-8 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-300 shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-colors hover:text-white lg:flex"
+                        className="absolute -right-4 top-5 hidden h-8 w-8 items-center justify-center rounded-full border border-[#d6cdc3] bg-white text-[#3c3c3b] shadow-[0_6px_18px_rgba(60,60,59,0.18)] transition-colors hover:text-[#171717] dark:border-white/15 dark:bg-black dark:text-stone-300 dark:shadow-[0_6px_18px_rgba(0,0,0,0.35)] dark:hover:text-white lg:flex"
                         title="Expandir sidebar"
                         aria-label="Expandir sidebar"
                     >
@@ -435,14 +435,14 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                                 Buscar modulo
                             </label>
                             <div className="relative">
-                                <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                                <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a7f72] dark:text-stone-500" />
                                 <input
                                     id="sidebar-search"
                                     type="text"
                                     value={searchTerm}
                                     onChange={(event) => setSearchTerm(event.target.value)}
                                     placeholder="Buscar modulo..."
-                                    className="w-full rounded-xl border border-slate-700/70 bg-slate-800/70 py-2 pl-9 pr-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-colors focus:border-slate-500"
+                                    className="w-full rounded-xl border border-[#d6cdc3] bg-white/70 py-2 pl-9 pr-3 text-sm text-[#171717] placeholder:text-[#8a7f72] outline-none transition-colors focus:border-[#a89a8c] dark:border-stone-700/70 dark:bg-stone-800/70 dark:text-stone-100 dark:placeholder:text-stone-500 dark:focus:border-stone-500"
                                 />
                             </div>
                         </div>
@@ -459,7 +459,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                                         <button
                                             type="button"
                                             onClick={() => toggleSection(section.subtitle)}
-                                            className="flex w-full items-center justify-between px-2 text-left text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500 transition-colors hover:text-slate-300"
+                                            className="flex w-full items-center justify-between px-2 text-left text-[11px] font-medium uppercase tracking-[0.14em] text-[#6b6560] transition-colors hover:text-[#171717] dark:text-stone-500 dark:hover:text-stone-300"
                                         >
                                             <span>{section.subtitle}</span>
                                             <ChevronDownIcon
@@ -476,7 +476,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
 
                                     {sectionIndex < filteredSections.length - 1 && (
                                         <div className="px-2 pt-2">
-                                            <div className="border-t border-slate-700/50" />
+                                            <div className="border-t border-[#e8e1dc] dark:border-stone-700/50" />
                                         </div>
                                     )}
                                 </section>
@@ -484,7 +484,7 @@ export function Sidebar({ isOpen, collapsed, onClose, onToggleCollapse }: Sideba
                         })}
 
                         {showNoResults && !collapsed && (
-                            <div className="rounded-xl border border-slate-700/70 bg-slate-800/60 px-3 py-3 text-xs text-slate-400">
+                            <div className="rounded-xl border border-[#e8e1dc] bg-white/60 px-3 py-3 text-xs text-[#6b6560] dark:border-stone-700/70 dark:bg-stone-800/60 dark:text-stone-400">
                                 No se encontraron modulos para &quot;{effectiveSearchTerm}&quot;.
                             </div>
                         )}

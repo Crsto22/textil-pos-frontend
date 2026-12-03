@@ -1,14 +1,14 @@
 const avatarColors = [
-    { bg: "bg-blue-500", text: "text-white" },
+    { bg: "bg-brand", text: "text-white" },
     { bg: "bg-emerald-500", text: "text-white" },
-    { bg: "bg-purple-500", text: "text-white" },
+    { bg: "bg-brand", text: "text-white" },
     { bg: "bg-amber-500", text: "text-white" },
     { bg: "bg-rose-500", text: "text-white" },
-    { bg: "bg-cyan-500", text: "text-white" },
-    { bg: "bg-indigo-500", text: "text-white" },
+    { bg: "bg-brand", text: "text-white" },
+    { bg: "bg-brand", text: "text-white" },
     { bg: "bg-orange-500", text: "text-white" },
     { bg: "bg-teal-500", text: "text-white" },
-    { bg: "bg-pink-500", text: "text-white" },
+    { bg: "bg-brand", text: "text-white" },
 ]
 
 export function getAvatarColor(id: number) {
@@ -65,15 +65,15 @@ export const estadoBadge: Record<string, { label: string; dot: string; cls: stri
 export const tipoDocumentoBadge: Record<string, { label: string; cls: string }> = {
     SIN_DOC: {
         label: "Sin doc.",
-        cls: "bg-slate-100 text-slate-600 dark:bg-slate-500/15 dark:text-slate-400",
+        cls: "bg-stone-100 text-stone-600 dark:bg-stone-500/15 dark:text-stone-400",
     },
     DNI: {
         label: "DNI",
-        cls: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400",
+        cls: "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
     },
     RUC: {
         label: "RUC",
-        cls: "bg-purple-100 text-purple-700 dark:bg-purple-500/15 dark:text-purple-400",
+        cls: "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
     },
     CE: {
         label: "CE",

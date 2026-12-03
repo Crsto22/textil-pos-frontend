@@ -9,7 +9,7 @@ import {
   PlusIcon,
   Squares2X2Icon,
   TagIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import {
   DropdownMenu,
@@ -100,7 +100,7 @@ function ProductosHeaderComponent({
         <div className="flex items-center gap-2 sm:hidden">
           <Link
             href="/productos/nuevo"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-500"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-brand"
           >
             <PlusIcon className="h-4 w-4" />
             Nuevo
@@ -109,7 +109,7 @@ function ProductosHeaderComponent({
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200 bg-white text-stone-600 shadow-sm transition-colors hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
               >
                 <EllipsisVerticalIcon className="h-5 w-5" />
               </button>
@@ -123,7 +123,7 @@ function ProductosHeaderComponent({
               </DropdownMenuItem>
               {onOpenBarcodeList && (
                 <DropdownMenuItem onClick={onOpenBarcodeList}>
-                  <svg className="mr-2 h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
+                  <svg className="mr-2 h-4 w-4 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
                     <path d="M2 4v16M6 4v16M10 4v16M14 4v16M18 4v16M22 4v16" />
                   </svg>
                   Código de Barras
@@ -139,7 +139,7 @@ function ProductosHeaderComponent({
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/reportes/productos" className="flex items-center gap-2">
-                  <ChartBarIcon className="h-4 w-4 text-indigo-500" />
+                  <ChartBarIcon className="h-4 w-4 text-brand-ink" />
                   Reporte analitico
                 </Link>
               </DropdownMenuItem>
@@ -167,7 +167,7 @@ function ProductosHeaderComponent({
             <button
               type="button"
               onClick={onOpenBarcodeList}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-500/30 bg-slate-700 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-slate-600"
+              className="inline-flex items-center gap-2 rounded-lg border border-stone-500/30 bg-stone-700 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-stone-600"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
                 <path d="M2 4v16M6 4v16M10 4v16M14 4v16M18 4v16M22 4v16" />
@@ -186,7 +186,7 @@ function ProductosHeaderComponent({
           </button>
           <Link
             href="/reportes/productos"
-            className="inline-flex items-center gap-2 rounded-lg border border-indigo-500/30 bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500"
+            className="inline-flex items-center gap-2 rounded-lg border border-brand-accent/30 bg-brand px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand"
           >
             <ChartBarIcon className="h-4 w-4" />
             Reporte analitico
@@ -200,7 +200,7 @@ function ProductosHeaderComponent({
           </Link>
           <Link
             href="/productos/nuevo"
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-500"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-brand"
           >
             <PlusIcon className="h-4 w-4" />
             Nuevo Producto

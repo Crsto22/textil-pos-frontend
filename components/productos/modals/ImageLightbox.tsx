@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, X } from "@/components/icons/lucide"
 import { VisuallyHidden } from "radix-ui"
 
 import {
@@ -57,7 +57,7 @@ export function ImageLightbox({
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-slate-700 shadow-md transition hover:bg-white"
+              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-stone-700 shadow-md transition hover:bg-white"
               aria-label="Cerrar vista previa de imagen"
             >
               <X className="h-5 w-5" />
@@ -70,7 +70,7 @@ export function ImageLightbox({
                   event.stopPropagation()
                   handlePrevious()
                 }}
-                className="absolute left-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-700 shadow-md transition hover:bg-white"
+                className="absolute left-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-stone-700 shadow-md transition hover:bg-white"
                 aria-label="Imagen anterior"
               >
                 <ChevronLeft className="h-6 w-6" />
@@ -84,7 +84,7 @@ export function ImageLightbox({
                   event.stopPropagation()
                   handleNext()
                 }}
-                className="absolute right-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-slate-700 shadow-md transition hover:bg-white"
+                className="absolute right-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-stone-700 shadow-md transition hover:bg-white"
                 aria-label="Imagen siguiente"
               >
                 <ChevronRight className="h-6 w-6" />

@@ -14,7 +14,7 @@ import {
   ScaleIcon,
   TruckIcon,
   UserIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
@@ -144,7 +144,7 @@ export function GuiaRemisionDetalleContent({
         <button
           type="button"
           onClick={() => router.back()}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="inline-flex items-center gap-2 rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800"
         >
           ← Volver
         </button>
@@ -209,7 +209,7 @@ export function GuiaRemisionDetalleContent({
                       type="button"
                       onClick={onConsultarCdr}
                       disabled={consultingCdr || downloadingKind !== null}
-                      className="inline-flex items-center gap-2 rounded-lg border border-cyan-300 bg-cyan-50 px-3 py-1.5 text-xs font-semibold text-cyan-700 transition-colors hover:bg-cyan-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-cyan-700/50 dark:bg-cyan-900/20 dark:text-cyan-300"
+                      className="inline-flex items-center gap-2 rounded-lg border border-brand-line bg-brand-surface px-3 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-surface disabled:cursor-not-allowed disabled:opacity-60 dark:border-brand-accent/50 dark:bg-brand-surface/20 dark:text-brand-ink"
                     >
                       <ArrowPathIcon className={`h-4 w-4 ${consultingCdr ? "animate-spin" : ""}`} />
                       {consultingCdr ? "Consultando..." : "Consultar CDR"}
@@ -231,7 +231,7 @@ export function GuiaRemisionDetalleContent({
                       type="button"
                       onClick={() => { void handleDownloadDocument("cdr-xml") }}
                       disabled={downloadingKind !== null}
-                      className="inline-flex items-center gap-2 rounded-lg bg-blue-500 px-3 py-1.5 font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex items-center gap-2 rounded-lg bg-brand px-3 py-1.5 font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isDownloadingCdrXml ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <DocumentTextIcon className="h-4 w-4" />}
                       {isDownloadingCdrXml ? "Descargando..." : "Ver CDR"}
@@ -242,7 +242,7 @@ export function GuiaRemisionDetalleContent({
                       type="button"
                       onClick={() => { void handleDownloadDocument("cdr-zip") }}
                       disabled={downloadingKind !== null}
-                      className="inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-3 py-1.5 font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex items-center gap-2 rounded-lg bg-brand px-3 py-1.5 font-semibold text-white transition-colors hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isDownloadingCdrZip ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <ArrowDownTrayIcon className="h-4 w-4" />}
                       {isDownloadingCdrZip ? "Descargando..." : "Descargar CDR"}
@@ -385,7 +385,7 @@ export function GuiaRemisionDetalleContent({
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[480px] text-sm">
                       <thead>
-                        <tr className="bg-slate-800 text-xs font-semibold uppercase tracking-wide text-white dark:bg-slate-700">
+                        <tr className="bg-stone-800 text-xs font-semibold uppercase tracking-wide text-white dark:bg-stone-700">
                           <th className="px-3 py-3 text-center">Cant</th>
                           <th className="px-3 py-3 text-left">Unidad</th>
                           <th className="px-3 py-3 text-left">Codigo</th>

@@ -4,7 +4,7 @@ import {
     ArrowUpTrayIcon,
     PhotoIcon,
     TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import {
     memo,
     useCallback,

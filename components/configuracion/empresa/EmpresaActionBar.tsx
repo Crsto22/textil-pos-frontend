@@ -1,5 +1,5 @@
 import { memo } from "react"
-import { Loader2, RotateCcw, Save } from "lucide-react"
+import { Loader2, RotateCcw, Save } from "@/components/icons/lucide"
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"

@@ -8,7 +8,7 @@ import {
   type ChangeEvent,
 } from "react"
 import Image from "next/image"
-import { PhotoIcon, TrashIcon } from "@heroicons/react/24/outline"
+import { PhotoIcon, TrashIcon } from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -157,7 +157,7 @@ export function ProductoSizeGuideDialog({
               <button
                 type="button"
                 onClick={handleOpenPicker}
-                className="flex h-full min-h-[260px] w-full flex-col items-center justify-center gap-3 text-muted-foreground transition-colors hover:text-blue-600 sm:min-h-[420px]"
+                className="flex h-full min-h-[260px] w-full flex-col items-center justify-center gap-3 text-muted-foreground transition-colors hover:text-brand-ink sm:min-h-[420px]"
               >
                 <PhotoIcon className="h-14 w-14" />
                 <span className="text-sm font-semibold">Subir guia de tallas</span>

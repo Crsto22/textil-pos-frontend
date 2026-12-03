@@ -6,7 +6,7 @@ import {
   IdentificationIcon,
   KeyIcon,
   PhoneIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

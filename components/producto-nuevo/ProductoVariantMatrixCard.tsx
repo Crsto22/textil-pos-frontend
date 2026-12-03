@@ -12,8 +12,8 @@ import {
   Squares2X2Icon,
   TagIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
-import { Barcode, Store, Warehouse } from "lucide-react"
+} from "@/components/icons/heroicons"
+import { Barcode, Store, Warehouse } from "@/components/icons/lucide"
 
 import { ShirtHangerIcon } from "@/components/icons/ShirtHangerIcon"
 import { ProductoVariantStockEditor } from "@/components/producto-nuevo/ProductoVariantStockEditor"
@@ -89,10 +89,10 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
-function resolveContrastTextColor(hexColor: string): "#111827" | "#ffffff" {
+function resolveContrastTextColor(hexColor: string): "#171717" | "#ffffff" {
   const clean = hexColor.replace("#", "")
   const expanded =
     clean.length === 3
@@ -107,7 +107,7 @@ function resolveContrastTextColor(hexColor: string): "#111827" | "#ffffff" {
   const blue = Number.parseInt(expanded.slice(4, 6), 16)
   const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
 
-  return luminance > 170 ? "#111827" : "#ffffff"
+  return luminance > 170 ? "#171717" : "#ffffff"
 }
 
 function VariantCombinationPreview({
@@ -261,9 +261,9 @@ function getReadonlyOfferClass(offerState: EstadoVigenciaOferta): string {
       return "border-amber-200 bg-amber-50/80 text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/25 dark:text-amber-300"
     case "vencida":
     case "invalida":
-      return "border-slate-200 bg-slate-50/80 text-slate-700 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-300"
+      return "border-stone-200 bg-stone-50/80 text-stone-700 dark:border-stone-800 dark:bg-stone-900/40 dark:text-stone-300"
     default:
-      return "border-slate-200 bg-slate-50/80 text-slate-700 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-300"
+      return "border-stone-200 bg-stone-50/80 text-stone-700 dark:border-stone-800 dark:bg-stone-900/40 dark:text-stone-300"
   }
 }
 
@@ -323,13 +323,13 @@ function StockSucursalAccordion({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-all",
                 allSelected
-                  ? "border-slate-400 bg-slate-100 text-slate-700 shadow-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200"
-                  : "border-dashed border-slate-300 text-muted-foreground hover:border-slate-400 hover:text-foreground"
+                  ? "border-stone-400 bg-stone-100 text-stone-700 shadow-sm dark:border-stone-600 dark:bg-stone-700 dark:text-stone-200"
+                  : "border-dashed border-stone-300 text-muted-foreground hover:border-stone-400 hover:text-foreground"
               )}
             >
               <span className={cn(
                 "h-1.5 w-1.5 rounded-full",
-                allSelected ? "bg-slate-500 dark:bg-slate-300" : "bg-slate-300"
+                allSelected ? "bg-stone-500 dark:bg-stone-300" : "bg-stone-300"
               )} />
               Todas
             </button>
@@ -352,14 +352,14 @@ function StockSucursalAccordion({
                   isSelected
                     ? isAlmacen
                       ? "border-amber-300 bg-amber-50 text-amber-700 shadow-sm dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-300"
-                      : "border-blue-300 bg-blue-50 text-blue-700 shadow-sm dark:border-blue-700 dark:bg-blue-900/20 dark:text-blue-300"
-                    : "border-dashed border-slate-300 text-muted-foreground hover:border-slate-400 hover:text-foreground"
+                      : "border-brand-line bg-brand-surface text-brand-ink shadow-sm dark:border-brand-accent dark:bg-brand-surface/20 dark:text-brand-ink"
+                    : "border-dashed border-stone-300 text-muted-foreground hover:border-stone-400 hover:text-foreground"
                 )}
               >
                 <PillIcon className="h-3 w-3 shrink-0" />
                 {sucursal.nombreSucursal.replace(/^almacen\s+/i, "Alm. ")}
                 {sinStock && !isSelected && (
-                  <span className="rounded-full bg-slate-200 px-1 py-px text-[9px] font-bold uppercase tracking-wide text-slate-500 dark:bg-slate-700 dark:text-slate-400">
+                  <span className="rounded-full bg-stone-200 px-1 py-px text-[9px] font-bold uppercase tracking-wide text-stone-500 dark:bg-stone-700 dark:text-stone-400">
                     0
                   </span>
                 )}
@@ -388,7 +388,7 @@ function StockSucursalAccordion({
                     {sucursal.nombreSucursal}
                   </p>
                   {sinStock && (
-                    <span className="rounded-full border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500">
+                    <span className="rounded-full border border-stone-200 bg-stone-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-stone-400 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-500">
                       Sin stock
                     </span>
                   )}
@@ -603,12 +603,12 @@ export function ProductoVariantMatrixCard({
       <CardHeader className="px-0 pb-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <CardTitle className="flex items-center gap-2 text-xl">
-            <Squares2X2Icon className="h-5 w-5 text-blue-600" />
+            <Squares2X2Icon className="h-5 w-5 text-brand-ink" />
             Matriz de Variantes
           </CardTitle>
 
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <span className="rounded-md bg-blue-600/10 px-3 py-1 text-xs font-semibold text-blue-700 dark:text-blue-300">
+            <span className="rounded-md bg-brand/10 px-3 py-1 text-xs font-semibold text-brand-ink dark:text-brand-ink">
               {visibleVariantRows.length === variantRows.length
                 ? `${variantRows.length} combinaciones`
                 : `${visibleVariantRows.length} de ${variantRows.length} combinaciones`}
@@ -736,7 +736,7 @@ export function ProductoVariantMatrixCard({
                     className={cn(
                       "min-w-10 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
                       isActive
-                        ? "border-slate-300 bg-slate-100 text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        ? "border-stone-300 bg-stone-100 text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
                         : hasQuickFiltersActive
                           ? "border-border bg-background text-muted-foreground hover:bg-muted"
                           : "border-border bg-background text-foreground hover:bg-muted"
@@ -768,7 +768,7 @@ export function ProductoVariantMatrixCard({
                     className={cn(
                       "flex h-7 w-7 items-center justify-center rounded-full border-2 transition-all",
                       isActive
-                        ? "scale-105 border-slate-900 shadow-sm dark:border-slate-100"
+                        ? "scale-105 border-stone-900 shadow-sm dark:border-stone-100"
                         : hasQuickFiltersActive
                           ? "border-border opacity-55 hover:opacity-100"
                           : "border-border hover:scale-105"
@@ -862,7 +862,7 @@ export function ProductoVariantMatrixCard({
                       key={variant.key}
                       className={cn(
                         "relative overflow-hidden rounded-[24px] border bg-background shadow-sm transition",
-                        isInactiveVariant && "border-dashed border-slate-300"
+                        isInactiveVariant && "border-dashed border-stone-300"
                       )}
                     >
                       <div
@@ -1047,7 +1047,7 @@ export function ProductoVariantMatrixCard({
                           key={variant.key}
                           className={cn(
                             "border-b align-top last:border-b-0",
-                            isInactiveVariant && "bg-slate-50/30 dark:bg-slate-900/20"
+                            isInactiveVariant && "bg-stone-50/30 dark:bg-stone-900/20"
                           )}
                         >
                           <td className="px-4 py-4">
@@ -1064,7 +1064,7 @@ export function ProductoVariantMatrixCard({
                               />
                             </div>
                             {isInactiveVariant ? (
-                              <div className="mt-3 rounded-lg border border-dashed border-slate-300 bg-background/80 px-3 py-2 text-xs">
+                              <div className="mt-3 rounded-lg border border-dashed border-stone-300 bg-background/80 px-3 py-2 text-xs">
                                 <p className="font-semibold text-foreground">Variante inactiva</p>
                                 <p className="text-muted-foreground">
                                   {getVariantCombinationLabel(variant)}

@@ -41,8 +41,8 @@ function ComprobantesFiltersComponent({
               className={cn(
                 "inline-flex h-9 shrink-0 items-center rounded-xl border px-3.5 text-xs font-semibold transition-all",
                 active
-                  ? "border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/70 dark:bg-blue-500/10 dark:text-blue-200"
-                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  ? "border-brand-accent bg-brand-surface text-brand-ink dark:border-brand-accent/70 dark:bg-brand/10 dark:text-brand-ink"
+                  : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
               )}
             >
               {opt.label}

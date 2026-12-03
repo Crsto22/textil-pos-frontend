@@ -44,7 +44,7 @@ function SidebarSectionButton({
       className={cn(
         "flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors",
         active
-          ? "border-blue-600 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/30 dark:text-blue-300"
+          ? "border-brand-accent bg-brand-surface text-brand-ink dark:border-brand-accent dark:bg-brand-surface/30 dark:text-brand-ink"
           : "border-border bg-background hover:bg-muted/60"
       )}
       aria-pressed={active}
@@ -54,7 +54,7 @@ function SidebarSectionButton({
         className={cn(
           "inline-flex min-w-8 items-center justify-center rounded-full px-2 py-0.5 text-xs font-semibold",
           active
-            ? "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-200"
+            ? "bg-brand-surface text-brand-ink dark:bg-brand-surface/50 dark:text-brand-ink"
             : "bg-muted text-muted-foreground"
         )}
       >

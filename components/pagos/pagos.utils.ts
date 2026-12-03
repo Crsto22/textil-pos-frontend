@@ -4,7 +4,7 @@ import {
   BuildingLibraryIcon,
   CreditCardIcon,
   DevicePhoneMobileIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 export const ALL_PAGO_METHOD_FILTER = "ALL"
 
@@ -68,15 +68,15 @@ export function getMetodoPagoBadgeClasses(method: string) {
     case "EFECTIVO":
       return "bg-amber-50 text-amber-700 dark:bg-amber-600 dark:text-white"
     case "YAPE":
-      return "bg-cyan-50 text-cyan-700 dark:bg-cyan-600 dark:text-white"
+      return "bg-brand-surface text-brand-ink dark:bg-brand dark:text-white"
     case "PLIN":
       return "bg-teal-50 text-teal-700 dark:bg-teal-600 dark:text-white"
     case "TRANSFERENCIA":
-      return "bg-indigo-50 text-indigo-700 dark:bg-indigo-600 dark:text-white"
+      return "bg-brand-surface text-brand-ink dark:bg-brand dark:text-white"
     case "TARJETA":
-      return "bg-blue-50 text-blue-700 dark:bg-blue-600 dark:text-white"
+      return "bg-brand-surface text-brand-ink dark:bg-brand dark:text-white"
     default:
-      return "bg-slate-100 text-slate-700 dark:bg-slate-600 dark:text-white"
+      return "bg-stone-100 text-stone-700 dark:bg-stone-600 dark:text-white"
   }
 }
 

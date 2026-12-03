@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowPathIcon, BuildingStorefrontIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, BuildingStorefrontIcon } from "@/components/icons/heroicons"
 
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox"
 import type { ProductoReporteFiltro } from "@/lib/types/producto-reporte"
@@ -56,8 +56,8 @@ export function ProductosReporteFilters({
                   onClick={() => onFilterChange(option.key)}
                   className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
                     activeFilter === option.key
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                      ? "bg-brand text-white shadow-sm"
+                      : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
                   }`}
                 >
                   {option.label}
@@ -88,8 +88,8 @@ export function ProductosReporteFilters({
               />
             </div>
           ) : (
-            <div className="flex h-[46px] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-              <BuildingStorefrontIcon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <div className="flex h-[46px] items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
+              <BuildingStorefrontIcon className="h-4 w-4 text-brand-ink dark:text-brand-ink" />
               <span className="truncate font-medium">
                 {currentSucursalLabel ?? "Sin sucursal asignada"}
               </span>
@@ -100,7 +100,7 @@ export function ProductosReporteFilters({
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="inline-flex h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex h-[46px] items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-4 text-sm font-medium text-stone-700 shadow-sm transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
           >
             <ArrowPathIcon className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             {loading ? "Actualizando..." : "Actualizar"}

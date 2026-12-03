@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import {
     ArrowPathIcon,
     MagnifyingGlassIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -370,7 +370,7 @@ export function ClienteEditDialog({
                                 className={`text-sm font-medium ${
                                     form.estado === "ACTIVO"
                                         ? "text-emerald-600"
-                                        : "text-slate-500"
+                                        : "text-stone-500"
                                 }`}
                             >
                                 {form.estado === "ACTIVO" ? "Activo" : "Inactivo"}
@@ -390,7 +390,7 @@ export function ClienteEditDialog({
                     </div>
                 </div>
             </div>
-            <div className="shrink-0 border-t border-slate-100 px-4 py-4 dark:border-slate-700/60 sm:px-6">
+            <div className="shrink-0 border-t border-stone-100 px-4 py-4 dark:border-stone-700/60 sm:px-6">
                 {isMobile ? (
                     <SheetFooter className="mt-0">
                         <SheetClose asChild>
@@ -435,7 +435,7 @@ export function ClienteEditDialog({
         return (
             <Dialog open={open} onOpenChange={handleOpenChange}>
                 <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl">
-                    <DialogHeader className="shrink-0 border-b border-slate-100 px-6 pb-4 pt-6 dark:border-slate-700/60">
+                    <DialogHeader className="shrink-0 border-b border-stone-100 px-6 pb-4 pt-6 dark:border-stone-700/60">
                         <DialogTitle>Editar Cliente</DialogTitle>
                         <DialogDescription>
                             Modifica los datos del cliente seleccionado.
@@ -453,7 +453,7 @@ export function ClienteEditDialog({
                 side="bottom"
                 className="flex h-[92dvh] flex-col gap-0 p-0"
             >
-                <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+                <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
                     <SheetTitle className="text-sm">Editar Cliente</SheetTitle>
                     <SheetDescription className="text-xs sm:text-sm">
                         Modifica los datos del cliente seleccionado.

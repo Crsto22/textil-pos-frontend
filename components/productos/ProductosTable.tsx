@@ -3,7 +3,7 @@ import {
   GlobeAltIcon,
   PencilSquareIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { LoaderSpinner } from "@/components/ui/loader-spinner"
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { Switch } from "@/components/ui/switch"
@@ -25,7 +25,7 @@ function normalizeHexColor(code: string | null | undefined): string {
   const trimmed = String(code ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 function isLightColor(hex: string): boolean {
@@ -137,7 +137,7 @@ function ProductoRow({
       {/* Producto (imagen + nombre) */}
       <td className="px-4 py-3">
         <div className="flex min-w-[220px] items-center gap-3">
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-slate-50 dark:bg-slate-900/40">
+          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-stone-50 dark:bg-stone-900/40">
             {imagenSrc && !imgError ? (
               <img
                 src={imagenSrc}
@@ -163,13 +163,13 @@ function ProductoRow({
                 SKU: {producto.sku || "-"} &middot; {totalSkus} variante{totalSkus !== 1 ? "s" : ""}
               </span>
               {producto.publicarEcommerce && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-sky-700 dark:bg-sky-900/30 dark:text-sky-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-surface px-2 py-0.5 text-[10px] font-semibold uppercase text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
                   <GlobeAltIcon className="h-3 w-3" />
                   Ecommerce
                 </span>
               )}
               {producto.preventa && (
-                <span className="inline-flex rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-violet-700 dark:bg-violet-900/30 dark:text-violet-300">
+                <span className="inline-flex rounded-full bg-brand-surface px-2 py-0.5 text-[10px] font-semibold uppercase text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink">
                   Preventa {formatPreventaDate(producto.fechaEnvioPreventa)}
                 </span>
               )}
@@ -214,7 +214,7 @@ function ProductoRow({
                   className={cn(
                     "h-5 w-5 rounded-full transition-transform",
                     colorActivoIdx === idx
-                      ? "ring-2 ring-blue-500 ring-offset-1 ring-offset-background"
+                      ? "ring-2 ring-brand-accent ring-offset-1 ring-offset-background"
                       : "opacity-85 hover:scale-110",
                     light ? "border border-gray-300 dark:border-gray-500" : "border border-transparent"
                   )}
@@ -233,7 +233,7 @@ function ProductoRow({
                   className={cn(
                     "rounded-md border px-2 py-0.5 text-[10px] font-medium transition-colors",
                     tallaActivaIdx === idx
-                      ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
+                      ? "border-brand-accent bg-brand-surface text-brand-ink dark:bg-brand-surface/30 dark:text-brand-ink"
                       : "border-muted bg-muted/30 text-muted-foreground hover:bg-muted/60"
                   )}
                 >
@@ -318,7 +318,7 @@ function ProductoRow({
           <button
             type="button"
             onClick={() => onEditProducto(producto)}
-            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
+            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-brand-surface hover:text-brand-ink dark:hover:bg-brand/10 dark:hover:text-brand-ink"
             title="Editar producto"
           >
             <PencilSquareIcon className="h-4 w-4" />

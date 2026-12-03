@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react"
-import { ArrowPathIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline"
+import { ArrowPathIcon, MagnifyingGlassIcon } from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import {
